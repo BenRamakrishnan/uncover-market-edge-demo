@@ -110,8 +110,8 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
               {servicesOpen && (
                 <div className="nav-dropdown" role="menu">
                   <div style={{ padding: '6px 10px 8px', borderBottom: '1px solid var(--rule)', marginBottom: 4 }}>
-                    <div className="mono" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-muted)' }}>
-                      8 Multi-Asset Segments
+                    <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-muted)' }}>
+                      Eight Market Segments
                     </div>
                   </div>
                   {SERVICES.map((svc) => (

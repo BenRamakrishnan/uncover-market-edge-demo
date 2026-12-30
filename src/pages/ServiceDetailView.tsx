@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Phone, ShieldCheck, AlertTriangle } from 'lucide-react';
-import { SERVICES, FIRM_IDENTITY } from '../data/firmData';
+import { CheckCircle2, Phone, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { SERVICES, FIRM_IDENTITY, type ServiceItem } from '../data/firmData';
 import { ServiceIcon } from '../components/ServiceIcon';
 
 interface Props {
@@ -9,11 +9,34 @@ interface Props {
   onSelectPlan: (serviceName: string, tier: 'Regular' | 'Premium') => void;
 }
 
+const getSegmentPhoto = (category: ServiceItem['category']) => {
+  if (category === 'commodities') {
+    return {
+      src: './assets/images/desk-commodities-bullion.webp',
+      srcSet: './assets/images/desk-commodities-bullion-800.webp 800w, ./assets/images/desk-commodities-bullion.webp 1344w',
+      alt: 'Gold bullion bars, brushed copper ingot, and slate representing MCX commodities, bullions, base metals, and energy markets',
+    };
+  }
+  if (category === 'hni') {
+    return {
+      src: './assets/images/desk-hni-advisory.webp',
+      srcSet: './assets/images/desk-hni-advisory-800.webp 800w, ./assets/images/desk-hni-advisory.webp 1344w',
+      alt: 'Private wealth advisory boardroom with dark walnut table and heritage green chairs',
+    };
+  }
+  return {
+    src: './assets/images/desk-equities-charts.webp',
+    srcSet: './assets/images/desk-equities-charts-800.webp 800w, ./assets/images/desk-equities-charts.webp 1344w',
+    alt: 'Matte analytical monitor displaying equity candlestick structures and support-resistance zones',
+  };
+};
+
 export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectPlan }) => {
   const service = SERVICES.find((s) => s.slug === slug) ?? SERVICES[0];
+  const photo = getSegmentPhoto(service.category);
 
   return (
-    <section className="band graph-canvas" style={{ padding: '48px 0 72px' }}>
+    <section className="band" style={{ padding: '44px 0 72px' }}>
       <div className="container">
         <div className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)', marginBottom: 16 }}>
           <button
@@ -28,13 +51,28 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
 
         <div className="service-detail-layout">
           <div className="ledger-card" style={{ padding: '32px 30px' }}>
+            <figure className="photo-frame photo-frame--wide" style={{ marginBottom: 24 }}>
+              <img
+                src={photo.src}
+                srcSet={photo.srcSet}
+                sizes="(max-width: 900px) 100vw, 62vw"
+                width={1344}
+                height={756}
+                loading="lazy"
+                decoding="async"
+                data-source="commissioned"
+                data-subject={service.slug}
+                alt={photo.alt}
+              />
+            </figure>
+
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span
                   style={{
                     width: 46,
                     height: 46,
-                    borderRadius: 4,
+                    borderRadius: 6,
                     background: 'var(--bg-forest-soft)',
                     color: 'var(--accent-forest)',
                     display: 'inline-flex',
@@ -45,10 +83,10 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                   <ServiceIcon name={service.iconName} size={23} />
                 </span>
                 <div>
-                  <div className="mono" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--ink-muted)' }}>
+                  <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--accent-forest)' }}>
                     {service.categoryLabel}
                   </div>
-                  <h1 className="display-serif" style={{ fontSize: 'clamp(1.9rem, 3vw, 2.5rem)', fontWeight: 500, margin: 0, lineHeight: 1.15 }}>
+                  <h1 className="display-serif" style={{ fontSize: 'clamp(1.9rem, 3vw, 2.5rem)', fontWeight: 600, margin: 0, lineHeight: 1.15 }}>
                     {service.title}
                   </h1>
                 </div>
@@ -72,25 +110,19 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                 padding: 16,
                 background: 'var(--bg-paper)',
                 border: '1px solid var(--rule)',
-                borderRadius: 4,
+                borderRadius: 6,
               }}
             >
               <div>
-                <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
-                  Horizon
-                </div>
-                <div style={{ fontWeight: 600, fontSize: 14, marginTop: 3 }}>{service.horizon}</div>
+                <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>Horizon</div>
+                <div style={{ fontWeight: 700, fontSize: 14, marginTop: 3 }}>{service.horizon}</div>
               </div>
               <div>
-                <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
-                  Cadence
-                </div>
-                <div style={{ fontWeight: 600, fontSize: 14, marginTop: 3 }}>{service.cadence}</div>
+                <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>Cadence</div>
+                <div style={{ fontWeight: 700, fontSize: 14, marginTop: 3 }}>{service.cadence}</div>
               </div>
               <div>
-                <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
-                  Entry Tier
-                </div>
+                <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>Entry Tier</div>
                 <div className="mono" style={{ fontWeight: 600, fontSize: 14, marginTop: 3, color: 'var(--accent-forest)' }}>
                   {service.startingPrice}
                 </div>
@@ -98,7 +130,7 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
             </div>
 
             <div style={{ marginTop: 28 }}>
-              <h2 style={{ fontSize: 17, fontWeight: 600, margin: '0 0 14px' }}>
+              <h2 style={{ fontSize: 17, fontWeight: 700, margin: '0 0 14px' }}>
                 This Service Typically Includes:
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 12 }}>
@@ -111,7 +143,7 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                       gap: 9,
                       padding: '11px 14px',
                       border: '1px solid var(--rule)',
-                      borderRadius: 4,
+                      borderRadius: 6,
                       background: 'var(--bg-surface)',
                       fontSize: 14,
                       fontWeight: 500,
@@ -129,8 +161,8 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                 marginTop: 26,
                 padding: '14px 16px',
                 background: 'var(--sem-very-high-bg)',
-                border: '1px solid rgba(154, 41, 28, 0.25)',
-                borderRadius: 4,
+                border: '1px solid rgba(150, 38, 26, 0.25)',
+                borderRadius: 6,
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: 10,
@@ -148,7 +180,7 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                 className="btn btn--primary"
                 onClick={() => onSelectPlan(service.title, 'Regular')}
               >
-                Enquire About This Service <ArrowRight size={15} />
+                Enquire About This Service
               </button>
               <button type="button" className="btn btn--outline" onClick={() => onNavigate('/pricing')}>
                 Compare Regular vs Premium Pricing
@@ -157,11 +189,10 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
           </div>
 
           <aside style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-            {/* Fixed SEBI Details Card (replaces blank field bug on legacy site) */}
             <div className="ledger-card" style={{ padding: 22, background: 'var(--bg-forest)', color: '#FFFFFF' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
                 <ShieldCheck size={18} style={{ color: 'var(--accent-brass-bright)' }} />
-                <span className="mono" style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.09em', color: 'var(--accent-brass-bright)' }}>
+                <span className="mono" style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent-brass-bright)' }}>
                   SEBI Details
                 </span>
               </div>
@@ -183,14 +214,14 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                   <strong>{FIRM_IDENTITY.baslStatus}</strong>
                 </div>
               </div>
-              <p style={{ margin: '14px 0 0', fontSize: 11.5, color: 'var(--ink-on-dark-muted)', lineHeight: 1.5 }}>
+              <p style={{ margin: '14px 0 0', fontSize: 11.5, color: 'var(--ink-on-dark-muted)', lineHeight: 1.55 }}>
                 {FIRM_IDENTITY.disclaimers.sidebar}
               </p>
             </div>
 
             <div className="ledger-card" style={{ padding: 20 }}>
-              <div className="mono" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.09em', color: 'var(--ink-muted)', marginBottom: 12 }}>
-                All 8 Research Segments
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink-muted)', marginBottom: 12 }}>
+                All Eight Research Segments
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 {SERVICES.map((item) => (
@@ -203,11 +234,11 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '9px 11px',
-                      borderRadius: 4,
+                      borderRadius: 6,
                       border: '1px solid',
                       borderColor: item.slug === service.slug ? 'var(--accent-forest)' : 'transparent',
                       background: item.slug === service.slug ? 'var(--bg-forest-soft)' : 'transparent',
-                      fontWeight: item.slug === service.slug ? 600 : 500,
+                      fontWeight: item.slug === service.slug ? 700 : 500,
                       fontSize: 13.5,
                       color: item.slug === service.slug ? 'var(--accent-forest)' : 'var(--ink-secondary)',
                       cursor: 'pointer',
@@ -215,14 +246,13 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                     }}
                   >
                     <span>{item.title}</span>
-                    <ArrowRight size={13} />
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="ledger-card" style={{ padding: 20 }}>
-              <div style={{ fontWeight: 600, fontSize: 15, marginBottom: 6 }}>Need Assistance?</div>
+              <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 6 }}>Need Assistance?</div>
               <p style={{ margin: '0 0 14px', fontSize: 13.5, color: 'var(--ink-secondary)' }}>
                 Speak directly with our advisory desk during market hours.
               </p>
@@ -230,7 +260,7 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                 <Phone size={15} /> {FIRM_IDENTITY.phoneDisplay}
               </a>
               <button type="button" className="btn btn--outline btn--sm" style={{ width: '100%' }} onClick={() => onNavigate('/contact')}>
-                Contact Us <ArrowRight size={14} />
+                Contact Desk
               </button>
             </div>
           </aside>

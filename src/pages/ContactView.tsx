@@ -32,13 +32,12 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
 
   return (
     <>
-      <section className="band graph-canvas" style={{ padding: '48px 0 36px' }}>
+      <section className="band" style={{ padding: '48px 0 36px' }}>
         <div className="container">
-          <span className="eyebrow">Consultation Desk</span>
-          <h1 className="hero-h1" style={{ marginTop: 10 }}>
-            Speak With Our <em>Advisory Team</em>
+          <h1 className="hero-h1">
+            Speak With Our Advisory Desk
           </h1>
-          <p style={{ marginTop: 12, color: 'var(--ink-secondary)', maxWidth: '60ch', fontSize: 16 }}>
+          <p className="section-lead">
             We typically respond within one business day. Reach out for segment guidance, subscription transitions, or institutional HNI onboarding.
           </p>
         </div>

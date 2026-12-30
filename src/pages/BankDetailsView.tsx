@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check, AlertTriangle, Landmark, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Copy, Check, AlertTriangle, Landmark, ShieldCheck } from 'lucide-react';
 import { BANK_DETAILS, FIRM_IDENTITY } from '../data/firmData';
 
 interface Props {
@@ -26,13 +26,12 @@ export const BankDetailsView: React.FC<Props> = ({ onNavigate }) => {
 
   return (
     <>
-      <section className="band graph-canvas" style={{ padding: '48px 0 36px' }}>
+      <section className="band" style={{ padding: '48px 0 36px' }}>
         <div className="container">
-          <span className="eyebrow">Verified Payment Channels</span>
-          <h1 className="hero-h1" style={{ marginTop: 10 }}>
-            Official Company <em>Bank &amp; UPI Details</em>
+          <h1 className="hero-h1">
+            Official Company Bank &amp; UPI Details
           </h1>
-          <p style={{ marginTop: 14, color: 'var(--ink-secondary)', maxWidth: '64ch', fontSize: 16 }}>
+          <p className="section-lead">
             All subscription fees for {FIRM_IDENTITY.brandName} ({FIRM_IDENTITY.sebiRegNo}) must be remitted exclusively to our verified Corporate Current Account or official Company UPI ID below.
           </p>
         </div>
@@ -147,7 +146,7 @@ export const BankDetailsView: React.FC<Props> = ({ onNavigate }) => {
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <button type="button" className="btn btn--primary" onClick={() => onNavigate('/consent')}>
-                  Open Client Consent Form <ArrowRight size={15} />
+                  Open Client Consent Form
                 </button>
                 <button type="button" className="btn btn--outline" onClick={() => onNavigate('/refund-policy')}>
                   Read Refund Policy

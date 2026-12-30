@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, Info } from 'lucide-react';
+import { Check, Info } from 'lucide-react';
 import { REGULAR_PLANS, PREMIUM_PLANS, FIRM_IDENTITY } from '../data/firmData';
 
 interface Props {
@@ -190,10 +190,10 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
                   <button
                     type="button"
                     className="btn btn--outline btn--sm"
-                    style={{ padding: '7px 11px', fontSize: 12.5 }}
+                    style={{ padding: '7px 12px', fontSize: 12.5 }}
                     onClick={() => onSelectPlan(row.service, tier === 'regular' ? 'Regular' : 'Premium')}
                   >
-                    Enquire <ArrowRight size={13} />
+                    Enquire
                   </button>
                 </td>
               </tr>

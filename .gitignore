@@ -3,3 +3,8 @@ dist/
 .DS_Store
 *.local
 tsconfig.tsbuildinfo
+.agents/skills/taste-skill/assets/
+.taste-skill/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/config.local.json

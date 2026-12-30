@@ -21,8 +21,8 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
                 />
               </div>
               <div>
-                <div className="display-serif" style={{ fontSize: 22, fontWeight: 500, color: '#FFFFFF', lineHeight: 1.15 }}>
-                  UncoverMarket<span style={{ color: 'var(--accent-brass-bright)', fontStyle: 'italic' }}>Edge</span> Research
+                <div className="display-serif" style={{ fontSize: 22, fontWeight: 600, color: '#FFFFFF', lineHeight: 1.15 }}>
+                  UncoverMarket<span style={{ color: 'var(--accent-brass-bright)' }}>Edge</span> Research
                 </div>
                 <div className="mono" style={{ fontSize: 11, color: 'var(--accent-brass-bright)', marginTop: 4 }}>
                   SEBI Reg. No.: {FIRM_IDENTITY.sebiRegNo} · BSE {FIRM_IDENTITY.bseEnlistmentNo}
@@ -39,7 +39,7 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
                 <MapPin size={15} style={{ marginTop: 3, flexShrink: 0, color: 'var(--accent-brass-bright)' }} />
                 <span>{FIRM_IDENTITY.registeredAddress}</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
                 <Mail size={15} style={{ flexShrink: 0, color: 'var(--accent-brass-bright)' }} />
                 <a href={`mailto:${FIRM_IDENTITY.supportEmail}`} style={{ color: '#FFFFFF' }}>
                   {FIRM_IDENTITY.supportEmail}
@@ -49,7 +49,7 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
                   {FIRM_IDENTITY.complianceEmail}
                 </a>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
                 <Phone size={15} style={{ flexShrink: 0, color: 'var(--accent-brass-bright)' }} />
                 <a href={FIRM_IDENTITY.phoneHref} className="mono" style={{ color: '#FFFFFF' }}>
                   {FIRM_IDENTITY.phoneDisplay}

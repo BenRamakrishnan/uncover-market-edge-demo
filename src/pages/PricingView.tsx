@@ -11,7 +11,7 @@ interface Props {
 export const PricingView: React.FC<Props> = ({ initialTier, onNavigate, onSelectPlan }) => {
   return (
     <>
-      <section className="band graph-canvas" style={{ padding: '48px 0 40px' }}>
+      <section className="band" style={{ padding: '48px 0 40px' }}>
         <div className="container">
           <div className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)', marginBottom: 12 }}>
             <button
@@ -23,12 +23,11 @@ export const PricingView: React.FC<Props> = ({ initialTier, onNavigate, onSelect
             </button>{' '}
             / Subscription Plans
           </div>
-          <span className="eyebrow">Transparent Pricing</span>
-          <h1 className="hero-h1" style={{ marginTop: 10 }}>
-            Research <em>Subscription Plans</em>
+          <h1 className="hero-h1" style={{ marginTop: 8 }}>
+            Research Subscription Plans
           </h1>
-          <p style={{ marginTop: 14, color: 'var(--ink-secondary)', maxWidth: '62ch', fontSize: 16 }}>
-            Choose the plan aligned with your trading segment. Every tier includes SEBI-registered research ({FIRM_IDENTITY.sebiRegNo}) with clear entry, exit, and stop-loss recommendations.
+          <p className="section-lead">
+            Choose the plan aligned with your trading segment. Every tier includes SEBI-registered research ({FIRM_IDENTITY.sebiRegNo}) with clear entry, exit, and stop-loss levels.
           </p>
         </div>
       </section>

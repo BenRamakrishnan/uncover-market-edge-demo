@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ShieldCheck, CheckCircle2, Award } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, Award } from 'lucide-react';
 import { FIRM_IDENTITY, ABOUT_PILLARS, CORE_STRENGTHS } from '../data/firmData';
 
 interface Props {
@@ -9,35 +9,47 @@ interface Props {
 export const AboutView: React.FC<Props> = ({ onNavigate }) => {
   return (
     <>
-      <section className="band graph-canvas" style={{ padding: '56px 0' }}>
-        <div className="container">
-          <span className="eyebrow">About Us</span>
-          <h1 className="hero-h1" style={{ marginTop: 12, maxWidth: '18ch' }}>
-            Structured Market Research Built on <em>SEBI Discipline</em>.
-          </h1>
-          <p style={{ marginTop: 18, fontSize: 17.5, color: 'var(--ink-secondary)', maxWidth: '64ch', lineHeight: 1.65 }}>
-            UncoverMarketEdge Research is a market research and analysis firm specialising in gathering and interpreting data about equities, derivatives, commodities, and sector dynamics — equipping clients to make disciplined, risk-managed decisions.
-          </p>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22 }}>
-            <span className="badge badge--forest">
-              <ShieldCheck size={14} /> SEBI Reg: {FIRM_IDENTITY.sebiRegNo}
-            </span>
-            <span className="badge badge--brass">BSE Enlistment #{FIRM_IDENTITY.bseEnlistmentNo}</span>
-            <span className="badge badge--forest">
-              {FIRM_IDENTITY.baslStatus} · {FIRM_IDENTITY.nismStatus}
-            </span>
+      <section className="band band--white" style={{ padding: '52px 0' }}>
+        <div className="container split-2">
+          <div>
+            <h1 className="hero-h1">
+              Structured Market Research Built on SEBI Discipline.
+            </h1>
+            <p className="section-lead" style={{ marginTop: 18 }}>
+              UncoverMarketEdge Research is a market research and analysis firm specialising in equities, derivatives, commodities, and sector intelligence — equipping subscribers to act with documented risk limits.
+            </p>
+            <div style={{ marginTop: 18, fontSize: 13.5, color: 'var(--accent-forest)', fontWeight: 600 }}>
+              <ShieldCheck size={15} style={{ display: 'inline', verticalAlign: '-3px', marginRight: 6 }} />
+              <span className="mono">
+                {FIRM_IDENTITY.sebiRegNo} · BSE #{FIRM_IDENTITY.bseEnlistmentNo} · {FIRM_IDENTITY.baslStatus} · {FIRM_IDENTITY.nismStatus}
+              </span>
+            </div>
           </div>
+
+          <figure className="photo-frame photo-frame--feature">
+            <img
+              src="./assets/images/hero-market-desk.webp"
+              srcSet="./assets/images/hero-market-desk-800.webp 800w, ./assets/images/hero-market-desk.webp 1344w"
+              sizes="(max-width: 900px) 100vw, 48vw"
+              width={1344}
+              height={756}
+              loading="lazy"
+              decoding="async"
+              data-source="commissioned"
+              data-subject="institutional-research-desk"
+              alt="Sunlit Indian market research workstation overlooking modern glass financial district towers"
+            />
+          </figure>
         </div>
       </section>
 
-      <section className="band band--white">
+      <section className="band">
         <div className="container split-2">
-          <div className="ledger-card" style={{ padding: 28, background: 'var(--bg-paper)' }}>
-            <div className="mono" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--accent-forest)' }}>
+          <div className="ledger-card" style={{ padding: 28 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-forest)' }}>
               Principal &amp; Research Analyst Record
             </div>
-            <h2 className="display-serif" style={{ fontSize: 28, fontWeight: 500, margin: '8px 0 6px' }}>
+            <h2 className="display-serif" style={{ fontSize: 28, fontWeight: 600, margin: '8px 0 6px' }}>
               {FIRM_IDENTITY.proprietorAndAnalyst}
             </h2>
             <div style={{ fontSize: 14, color: 'var(--ink-muted)', marginBottom: 18 }}>
@@ -64,16 +76,16 @@ export const AboutView: React.FC<Props> = ({ onNavigate }) => {
           </div>
 
           <div>
-            <h2 className="section-heading" style={{ fontSize: '2.1rem', marginTop: 0 }}>
-              Why Choose <em>UncoverMarketEdge</em>
+            <h2 className="section-heading" style={{ fontSize: '2.1rem' }}>
+              Why Choose UncoverMarketEdge
             </h2>
             <p style={{ marginTop: 14, color: 'var(--ink-secondary)', fontSize: 15.5, lineHeight: 1.7 }}>
-              UncoverMarketEdge Research provides investment research and advisory services grounded in structured technical and fundamental workflows. Investments involve market risk, and past performance is never indicative of future results. Clients are encouraged to review all statutory disclosures carefully before subscribing.
+              UncoverMarketEdge Research delivers investment research grounded in structured technical and fundamental workflows. Securities investments carry market risk, and past performance never guarantees future outcomes. Clients are advised to review all statutory disclosures carefully prior to subscribing.
             </p>
 
             <div style={{ marginTop: 22 }}>
-              <div className="mono" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.09em', color: 'var(--ink-muted)', marginBottom: 10 }}>
-                Six Core Capabilities
+              <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-primary)', marginBottom: 10 }}>
+                Six Core Firm Capabilities
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
                 {CORE_STRENGTHS.map((s) => (
@@ -88,18 +100,17 @@ export const AboutView: React.FC<Props> = ({ onNavigate }) => {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band band--white">
         <div className="container">
           <div style={{ marginBottom: 28 }}>
-            <span className="eyebrow">Practice Pillars</span>
             <h2 className="section-heading">Six Commitments Behind Every Report</h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
             {ABOUT_PILLARS.map((pillar) => (
-              <div key={pillar.title} className="ledger-card" style={{ padding: 24 }}>
+              <div key={pillar.title} className="ledger-card" style={{ padding: 24, background: 'var(--bg-paper)' }}>
                 <Award size={20} style={{ color: 'var(--accent-brass)', marginBottom: 10 }} />
-                <h3 style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px' }}>{pillar.title}</h3>
+                <h3 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 8px' }}>{pillar.title}</h3>
                 <p style={{ margin: 0, fontSize: 14, color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
                   {pillar.description}
                 </p>
@@ -122,16 +133,16 @@ export const AboutView: React.FC<Props> = ({ onNavigate }) => {
             }}
           >
             <div>
-              <h3 className="display-serif" style={{ fontSize: 28, fontWeight: 500, margin: 0 }}>
+              <h3 className="display-serif" style={{ fontSize: 28, fontWeight: 600, margin: 0 }}>
                 Ready to Start Your Research Journey?
               </h3>
               <p style={{ margin: '6px 0 0', color: 'var(--ink-on-dark-muted)', fontSize: 14.5 }}>
-                Explore our subscription tiers and select the segment aligned with your capital plan.
+                Explore our subscription tiers and select the segment aligned with your capital horizon.
               </p>
             </div>
             <div style={{ display: 'flex', gap: 12 }}>
               <button type="button" className="btn btn--brass" onClick={() => onNavigate('/pricing')}>
-                View Pricing <ArrowRight size={15} />
+                View Pricing
               </button>
               <button type="button" className="btn btn--outline-dark" onClick={() => onNavigate('/contact')}>
                 Get In Touch

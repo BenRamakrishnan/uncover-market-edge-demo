@@ -31,13 +31,12 @@ const TABS: { id: ComplianceSectionId; label: string }[] = [
 export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) => {
   return (
     <>
-      <section className="band graph-canvas" style={{ padding: '44px 0 32px' }}>
+      <section className="band" style={{ padding: '44px 0 32px' }}>
         <div className="container">
-          <span className="eyebrow">Regulatory &amp; Statutory Center</span>
-          <h1 className="hero-h1" style={{ marginTop: 10 }}>
-            SEBI Compliance &amp; <em>Disclosures</em>
+          <h1 className="hero-h1">
+            SEBI Compliance &amp; Disclosures
           </h1>
-          <p style={{ marginTop: 12, color: 'var(--ink-secondary)', maxWidth: '66ch', fontSize: 15.5 }}>
+          <p className="section-lead">
             Complete statutory governance for {FIRM_IDENTITY.brandName} ({FIRM_IDENTITY.sebiEntityName} · SEBI Reg. No. <strong className="mono">{FIRM_IDENTITY.sebiRegNo}</strong> · BSE Enlistment <strong className="mono">{FIRM_IDENTITY.bseEnlistmentNo}</strong>).
           </p>
 

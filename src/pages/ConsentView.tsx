@@ -32,11 +32,10 @@ export const ConsentView: React.FC = () => {
 
   return (
     <>
-      <section className="band graph-canvas" style={{ padding: '48px 0 36px' }}>
+      <section className="band" style={{ padding: '48px 0 36px' }}>
         <div className="container">
-          <span className="eyebrow">Legal &amp; Onboarding</span>
-          <h1 className="hero-h1" style={{ marginTop: 10 }}>
-            Client <em>Consent &amp; KYC Form</em>
+          <h1 className="hero-h1">
+            Client Consent &amp; KYC Form
           </h1>
           <p style={{ marginTop: 12, color: 'var(--ink-secondary)', fontSize: 15.5 }}>
             {FIRM_IDENTITY.brandName} ({FIRM_IDENTITY.sebiEntityName}) · Registration No.:{' '}
@@ -196,7 +195,7 @@ export const ConsentView: React.FC = () => {
                     type="text"
                     required
                     className="form-input display-serif"
-                    style={{ fontSize: 18, fontStyle: 'italic' }}
+                    style={{ fontSize: 18 }}
                     placeholder="Type full legal name as digital signature"
                     value={signature}
                     onChange={(e) => setSignature(e.target.value)}
