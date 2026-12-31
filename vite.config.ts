@@ -7,5 +7,15 @@ export default defineConfig(({ command }) => ({
   build: {
     outDir: 'docs',
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'vendor-motion': ['framer-motion'],
+          'vendor-globe': ['cobe'],
+          'vendor-icons': ['lucide-react'],
+        },
+      },
+    },
   },
 }));

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { HomeView } from './components/HomeView';
@@ -10,6 +11,7 @@ import { BankDetailsView } from './pages/BankDetailsView';
 import { ConsentView } from './pages/ConsentView';
 import { ContactView } from './pages/ContactView';
 import { ComplianceLegalView, type ComplianceSectionId } from './pages/ComplianceLegalView';
+import { MARKET_EASE } from './components/MotionPrimitives';
 
 const getInitialHashPath = (): string => {
   const hash = window.location.hash.replace(/^#/, '');
@@ -97,11 +99,25 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <SiteHeader currentPath={path} onNavigate={navigate} />
-      <main style={{ flex: 1 }}>{renderPage()}</main>
-      <SiteFooter onNavigate={navigate} />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <SiteHeader currentPath={path} onNavigate={navigate} />
+        <main style={{ flex: 1 }}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={path}
+              initial={{ opacity: 0.92, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0.92 }}
+              transition={{ duration: 0.2, ease: MARKET_EASE }}
+            >
+              {renderPage()}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+        <SiteFooter onNavigate={navigate} />
+      </div>
+    </MotionConfig>
   );
 };
 

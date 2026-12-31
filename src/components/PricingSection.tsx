@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Check, Info } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Check, Info, ShieldAlert, Clock, PhoneCall, Layers, Calendar } from 'lucide-react';
 import { REGULAR_PLANS, PREMIUM_PLANS, FIRM_IDENTITY } from '../data/firmData';
+import { MARKET_EASE } from './MotionPrimitives';
 
 interface Props {
   initialTier?: 'regular' | 'premium';
@@ -28,7 +30,7 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 22,
+          marginBottom: 20,
         }}
       >
         <div
@@ -36,48 +38,54 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
           aria-label="Subscription Tier"
           style={{
             display: 'inline-flex',
+            flexWrap: 'wrap',
             border: '1px solid var(--rule-strong)',
-            borderRadius: 4,
+            borderRadius: 6,
             background: 'var(--bg-surface)',
-            padding: 3,
+            overflow: 'hidden',
           }}
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tier === 'regular'}
-            onClick={() => setTier('regular')}
-            style={{
-              padding: '9px 18px',
-              borderRadius: 3,
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: 13.5,
-              fontWeight: 600,
-              background: tier === 'regular' ? 'var(--bg-forest)' : 'transparent',
-              color: tier === 'regular' ? '#FFFFFF' : 'var(--ink-secondary)',
-            }}
-          >
-            Regular (Basic) · SMS Delivery
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tier === 'premium'}
-            onClick={() => setTier('premium')}
-            style={{
-              padding: '9px 18px',
-              borderRadius: 3,
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: 13.5,
-              fontWeight: 600,
-              background: tier === 'premium' ? 'var(--bg-forest)' : 'transparent',
-              color: tier === 'premium' ? '#FFFFFF' : 'var(--ink-secondary)',
-            }}
-          >
-            Premium · Executive Chat &amp; Voice
-          </button>
+          {(
+            [
+              { id: 'regular', label: 'Regular (Basic) · SMS Delivery' },
+              { id: 'premium', label: 'Premium · Executive Chat & Voice' },
+            ] as const
+          ).map((item) => {
+            const active = tier === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTier(item.id)}
+                style={{
+                  position: 'relative',
+                  padding: '10px 18px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  background: 'transparent',
+                  color: active ? '#FFFFFF' : 'var(--ink-secondary)',
+                }}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="pricing-tier-pill"
+                    transition={{ duration: 0.24, ease: MARKET_EASE }}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background: 'var(--bg-forest)',
+                      zIndex: 0,
+                    }}
+                  />
+                )}
+                <span style={{ position: 'relative', zIndex: 1 }}>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         <label
@@ -85,11 +93,12 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
             display: 'inline-flex',
             alignItems: 'center',
             gap: 8,
-            padding: '8px 14px',
+            padding: '9px 14px',
             background: 'var(--bg-surface)',
             border: '1px solid var(--rule)',
-            borderRadius: 4,
+            borderRadius: 6,
             fontSize: 13,
+            fontWeight: 500,
             cursor: 'pointer',
           }}
         >
@@ -107,9 +116,9 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
         className="ledger-card"
         style={{
           padding: '16px 20px',
-          marginBottom: 18,
+          marginBottom: 22,
           background: tier === 'premium' ? 'var(--accent-brass-soft)' : 'var(--bg-forest-soft)',
-          borderColor: tier === 'premium' ? 'rgba(156, 116, 32, 0.35)' : 'rgba(13, 68, 51, 0.22)',
+          borderColor: tier === 'premium' ? 'rgba(150, 111, 29, 0.35)' : 'rgba(13, 68, 51, 0.22)',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -133,78 +142,229 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
         </span>
       </div>
 
-      <div className="data-table-wrap">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Research Segment</th>
-              <th>Risk</th>
-              <th>Horizon &amp; Delivery</th>
-              <th>Monthly {showGstEstimate ? '(incl. GST)' : '(* +GST)'}</th>
-              <th>Quarterly {showGstEstimate ? '(incl. GST)' : '(* +GST)'}</th>
-              <th>Half Yearly {showGstEstimate ? '(incl. GST)' : '(* +GST)'}</th>
-              <th style={{ textAlign: 'right' }}>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            {plans.map((row) => (
-              <tr key={`${tier}-${row.service}`}>
-                <td>
-                  <div style={{ fontWeight: 600, color: 'var(--ink-primary)', fontSize: 15 }}>
+      {/* Desktop FTMO-Inspired Aligned Comparison Matrix */}
+      <div className="ftmo-matrix-scroll">
+        <div
+          className="ftmo-matrix-grid"
+          style={{ '--tier-cols': plans.length } as React.CSSProperties}
+        >
+          <div className="ftmo-labels-col" aria-hidden="true">
+            <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink-muted)' }}>
+              PLAN PARAMETERS
+            </div>
+            <div className="ftmo-metric-label">
+              <ShieldAlert size={15} style={{ color: 'var(--accent-forest)' }} />
+              <span>Risk Profile</span>
+            </div>
+            <div className="ftmo-metric-label">
+              <Clock size={15} style={{ color: 'var(--accent-forest)' }} />
+              <span>Trade Horizon</span>
+            </div>
+            <div className="ftmo-metric-label">
+              <Layers size={15} style={{ color: 'var(--accent-forest)' }} />
+              <span>Call Frequency</span>
+            </div>
+            <div className="ftmo-metric-label">
+              <PhoneCall size={15} style={{ color: 'var(--accent-forest)' }} />
+              <span>Delivery Mode</span>
+            </div>
+            <div className="ftmo-metric-label">
+              <Calendar size={15} style={{ color: 'var(--accent-forest)' }} />
+              <span>Monthly {showGstEstimate ? '(incl. GST)' : '(* +GST)'}</span>
+            </div>
+            <div className="ftmo-metric-label">
+              <Calendar size={15} style={{ color: 'var(--accent-forest)' }} />
+              <span>Quarterly {showGstEstimate ? '(incl. GST)' : '(* +GST)'}</span>
+            </div>
+            <div className="ftmo-metric-label" style={{ borderBottom: 'none' }}>
+              <Calendar size={15} style={{ color: 'var(--accent-forest)' }} />
+              <span>Half Yearly {showGstEstimate ? '(incl. GST)' : '(* +GST)'}</span>
+            </div>
+            <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>SEBI Reg. {FIRM_IDENTITY.sebiRegNo}</div>
+          </div>
+
+          {plans.map((row) => {
+            const isFeatured = row.service.includes('Options');
+            return (
+              <div
+                key={`${tier}-${row.service}`}
+                className={`ftmo-tier-card ${isFeatured ? 'ftmo-tier-card--featured' : ''}`}
+              >
+                <div className="ftmo-tier-head">
+                  {isFeatured && (
+                    <span
+                      className="mono"
+                      style={{
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                        color: 'var(--accent-brass-bright)',
+                        marginBottom: 4,
+                      }}
+                    >
+                      POPULAR DESK
+                    </span>
+                  )}
+                  <div style={{ fontWeight: 700, fontSize: 15.5, lineHeight: 1.25 }}>
                     {row.service}
                   </div>
-                  <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 2 }}>
-                    {row.subtitle} · {row.callsPerDay}
+                  <div
+                    style={{
+                      fontSize: 12,
+                      marginTop: 4,
+                      color: isFeatured ? 'var(--ink-on-dark-muted)' : 'var(--ink-muted)',
+                    }}
+                  >
+                    {row.subtitle}
                   </div>
-                </td>
-                <td>
-                  <span className={`badge ${row.risk === 'High' ? 'badge--high' : 'badge--very-high'}`}>
+                </div>
+
+                <div className="ftmo-tier-cell">
+                  <span
+                    className={`badge ${row.risk === 'High' ? 'badge--high' : 'badge--very-high'}`}
+                    style={
+                      isFeatured
+                        ? {
+                            background: 'rgba(255, 255, 255, 0.12)',
+                            color: '#F2DFAC',
+                            borderColor: 'rgba(242, 223, 172, 0.3)',
+                          }
+                        : undefined
+                    }
+                  >
                     {row.risk}
                   </span>
-                </td>
-                <td>
-                  <div style={{ fontSize: 13.5, fontWeight: 500 }}>{row.duration}</div>
-                  <div className="mono" style={{ fontSize: 11.5, color: 'var(--ink-muted)', marginTop: 2 }}>
-                    {row.delivery}
-                  </div>
-                </td>
-                <td className="mono" style={{ fontWeight: 600, fontSize: 15, color: 'var(--ink-primary)' }}>
+                </div>
+
+                <div className="ftmo-tier-cell" style={{ fontWeight: 500 }}>
+                  {row.duration}
+                </div>
+
+                <div className="ftmo-tier-cell mono" style={{ fontSize: 13 }}>
+                  {row.callsPerDay}
+                </div>
+
+                <div className="ftmo-tier-cell" style={{ fontSize: 12.5 }}>
+                  {row.delivery}
+                </div>
+
+                <div className="ftmo-tier-cell mono" style={{ fontWeight: 700, fontSize: 15.5 }}>
                   {formatINR(row.monthly, showGstEstimate)}
                   {!showGstEstimate && row.monthly !== null && (
-                    <span style={{ fontSize: 11, color: 'var(--ink-muted)', fontWeight: 400 }}>* +GST</span>
+                    <span style={{ fontSize: 11, opacity: 0.72, marginLeft: 3 }}>*</span>
                   )}
-                </td>
-                <td className="mono" style={{ fontWeight: 600, fontSize: 15, color: 'var(--ink-primary)' }}>
+                </div>
+
+                <div className="ftmo-tier-cell mono" style={{ fontWeight: 600, fontSize: 14.5 }}>
                   {formatINR(row.quarterly, showGstEstimate)}
                   {!showGstEstimate && row.quarterly !== null && (
-                    <span style={{ fontSize: 11, color: 'var(--ink-muted)', fontWeight: 400 }}>* +GST</span>
+                    <span style={{ fontSize: 11, opacity: 0.72, marginLeft: 3 }}>*</span>
                   )}
-                </td>
-                <td className="mono" style={{ fontWeight: 600, fontSize: 15, color: 'var(--ink-primary)' }}>
+                </div>
+
+                <div className="ftmo-tier-cell mono" style={{ fontWeight: 600, fontSize: 14.5, borderBottom: 'none' }}>
                   {formatINR(row.halfYearly, showGstEstimate)}
                   {!showGstEstimate && row.halfYearly !== null && (
-                    <span style={{ fontSize: 11, color: 'var(--ink-muted)', fontWeight: 400 }}>* +GST</span>
+                    <span style={{ fontSize: 11, opacity: 0.72, marginLeft: 3 }}>*</span>
                   )}
-                </td>
-                <td style={{ textAlign: 'right' }}>
+                </div>
+
+                <div className="ftmo-tier-footer">
                   <button
                     type="button"
-                    className="btn btn--outline btn--sm"
-                    style={{ padding: '7px 12px', fontSize: 12.5 }}
+                    className={`btn btn--sm ${isFeatured ? 'btn--brass' : 'btn--primary'}`}
+                    style={{ width: '100%' }}
                     onClick={() => onSelectPlan(row.service, tier === 'regular' ? 'Regular' : 'Premium')}
                   >
-                    Enquire
+                    Enquire Now
                   </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Tablet & Mobile Clean Card Grid */}
+      <div className="ftmo-mobile-cards">
+        {plans.map((row) => {
+          const isFeatured = row.service.includes('Options');
+          return (
+            <div
+              key={`mob-${tier}-${row.service}`}
+              className="ledger-card"
+              style={{
+                padding: 20,
+                background: isFeatured ? 'var(--bg-forest)' : 'var(--bg-surface)',
+                color: isFeatured ? '#FFFFFF' : 'var(--ink-primary)',
+                borderColor: isFeatured ? 'var(--accent-brass-bright)' : 'var(--rule)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: 14,
+              }}
+            >
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: 17 }}>{row.service}</div>
+                    <div style={{ fontSize: 12.5, color: isFeatured ? 'var(--ink-on-dark-muted)' : 'var(--ink-muted)' }}>
+                      {row.subtitle} · {row.delivery}
+                    </div>
+                  </div>
+                  <span
+                    className={`badge ${row.risk === 'High' ? 'badge--high' : 'badge--very-high'}`}
+                    style={
+                      isFeatured
+                        ? {
+                            background: 'rgba(255, 255, 255, 0.12)',
+                            color: '#F2DFAC',
+                            borderColor: 'rgba(242, 223, 172, 0.3)',
+                          }
+                        : undefined
+                    }
+                  >
+                    {row.risk}
+                  </span>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 16, paddingTop: 14, borderTop: isFeatured ? '1px solid var(--rule-on-dark)' : '1px solid var(--rule)' }}>
+                  <div>
+                    <div style={{ fontSize: 11, opacity: 0.75 }}>Monthly</div>
+                    <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>
+                      {formatINR(row.monthly, showGstEstimate)}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 11, opacity: 0.75 }}>Quarterly</div>
+                    <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>
+                      {formatINR(row.quarterly, showGstEstimate)}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 11, opacity: 0.75 }}>Half Yearly</div>
+                    <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>
+                      {formatINR(row.halfYearly, showGstEstimate)}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                className={`btn btn--sm ${isFeatured ? 'btn--brass' : 'btn--primary'}`}
+                style={{ width: '100%' }}
+                onClick={() => onSelectPlan(row.service, tier === 'regular' ? 'Regular' : 'Premium')}
+              >
+                Enquire Now
+              </button>
+            </div>
+          );
+        })}
       </div>
 
       <div
         style={{
-          marginTop: 14,
+          marginTop: 16,
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -216,7 +376,7 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
       >
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <Info size={14} style={{ color: 'var(--accent-brass)' }} />
-          * Subject to regulatory limits and guidelines prescribed by SEBI (Research Analysts) Regulations, 2014. All sales are governed by our non-refundable policy post-activation.
+          * Subject to regulatory limits and guidelines prescribed by SEBI (Research Analysts) Regulations, 2014. Prices exclude 18% GST unless preview toggle is enabled.
         </span>
         <span className="mono">{FIRM_IDENTITY.sebiRegNo}</span>
       </div>

@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Menu, X, ShieldCheck, Phone, Mail, AlertTriangle } from 'lucide-react';
 import { FIRM_IDENTITY, SERVICES } from '../data/firmData';
 import { ServiceIcon } from './ServiceIcon';
+import { MARKET_EASE } from './MotionPrimitives';
 
 interface Props {
   currentPath: string;
@@ -21,8 +23,19 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
         setComplianceOpen(false);
       }
     };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setServicesOpen(false);
+        setComplianceOpen(false);
+        setMobileOpen(false);
+      }
+    };
     document.addEventListener('mousedown', handleOutside);
-    return () => document.removeEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const go = (path: string) => {
@@ -107,36 +120,45 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
                 Services <ChevronDown size={14} />
               </button>
 
-              {servicesOpen && (
-                <div className="nav-dropdown" role="menu">
-                  <div style={{ padding: '6px 10px 8px', borderBottom: '1px solid var(--rule)', marginBottom: 4 }}>
-                    <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-muted)' }}>
-                      Eight Market Segments
+              <AnimatePresence>
+                {servicesOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 4 }}
+                    transition={{ duration: 0.16, ease: MARKET_EASE }}
+                    className="nav-dropdown"
+                    role="menu"
+                  >
+                    <div style={{ padding: '6px 10px 8px', borderBottom: '1px solid var(--rule)', marginBottom: 4 }}>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-muted)' }}>
+                        Eight Market Segments
+                      </div>
                     </div>
-                  </div>
-                  {SERVICES.map((svc) => (
-                    <button
-                      key={svc.slug}
-                      type="button"
-                      onClick={() => go(`/services/${svc.slug}`)}
-                      className="nav-dropdown-item"
-                      role="menuitem"
-                    >
-                      <span style={{ color: 'var(--accent-forest)', marginTop: 2 }}>
-                        <ServiceIcon name={svc.iconName} size={17} />
-                      </span>
-                      <span>
-                        <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
-                          {svc.title}
+                    {SERVICES.map((svc) => (
+                      <button
+                        key={svc.slug}
+                        type="button"
+                        onClick={() => go(`/services/${svc.slug}`)}
+                        className="nav-dropdown-item"
+                        role="menuitem"
+                      >
+                        <span style={{ color: 'var(--accent-forest)', marginTop: 2 }}>
+                          <ServiceIcon name={svc.iconName} size={17} />
                         </span>
-                        <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-muted)' }}>
-                          {svc.categoryLabel} · Risk: {svc.riskLevel}
+                        <span>
+                          <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
+                            {svc.title}
+                          </span>
+                          <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                            {svc.categoryLabel} · Risk: {svc.riskLevel}
+                          </span>
                         </span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             <button
@@ -174,36 +196,46 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
                 Compliance <ChevronDown size={14} />
               </button>
 
-              {complianceOpen && (
-                <div className="nav-dropdown" style={{ width: 280 }} role="menu">
-                  {[
-                    { label: 'Investor Charter & MITC', path: '/investor-charter', sub: 'SEBI RA statutory charter & terms' },
-                    { label: 'Complaint Board & Data', path: '/complaint-board', sub: 'Monthly & annual SEBI ledger' },
-                    { label: 'Grievance Redressal', path: '/grievance', sub: '4-Step escalation + SCORES / ODR' },
-                    { label: 'Disclosures & Disclaimers', path: '/disclosure', sub: 'RA conflicts & standard warnings' },
-                    { label: 'Official Bank & UPI Details', path: '/bank-details', sub: 'IndusInd Bank Current Account' },
-                    { label: 'Client Consent & KYC', path: '/consent', sub: 'Digital onboarding agreement' },
-                  ].map((item) => (
-                    <button
-                      key={item.path}
-                      type="button"
-                      onClick={() => go(item.path)}
-                      className="nav-dropdown-item"
-                      role="menuitem"
-                    >
-                      <ShieldCheck size={16} style={{ color: 'var(--accent-forest)', marginTop: 2, flexShrink: 0 }} />
-                      <span>
-                        <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
-                          {item.label}
+              <AnimatePresence>
+                {complianceOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 4 }}
+                    transition={{ duration: 0.16, ease: MARKET_EASE }}
+                    className="nav-dropdown"
+                    style={{ width: 280 }}
+                    role="menu"
+                  >
+                    {[
+                      { label: 'Investor Charter & MITC', path: '/investor-charter', sub: 'SEBI RA statutory charter & terms' },
+                      { label: 'Complaint Board & Data', path: '/complaint-board', sub: 'Monthly & annual SEBI ledger' },
+                      { label: 'Grievance Redressal', path: '/grievance', sub: '4-Step escalation + SCORES / ODR' },
+                      { label: 'Disclosures & Disclaimers', path: '/disclosure', sub: 'RA conflicts & standard warnings' },
+                      { label: 'Official Bank & UPI Details', path: '/bank-details', sub: 'IndusInd Bank Current Account' },
+                      { label: 'Client Consent & KYC', path: '/consent', sub: 'Digital onboarding agreement' },
+                    ].map((item) => (
+                      <button
+                        key={item.path}
+                        type="button"
+                        onClick={() => go(item.path)}
+                        className="nav-dropdown-item"
+                        role="menuitem"
+                      >
+                        <ShieldCheck size={16} style={{ color: 'var(--accent-forest)', marginTop: 2, flexShrink: 0 }} />
+                        <span>
+                          <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
+                            {item.label}
+                          </span>
+                          <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                            {item.sub}
+                          </span>
                         </span>
-                        <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-muted)' }}>
-                          {item.sub}
-                        </span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             <button
@@ -234,39 +266,49 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
           </div>
         </div>
 
-        {mobileOpen && (
-          <div className="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
-            <button type="button" className="mobile-drawer-link" onClick={() => go('/')}>
-              Overview
-            </button>
-            <button type="button" className="mobile-drawer-link" onClick={() => go('/about')}>
-              About Firm
-            </button>
-            <button type="button" className="mobile-drawer-link" onClick={() => go('/services/stock-cash')}>
-              Services (All 8 Segments)
-            </button>
-            <button type="button" className="mobile-drawer-link" onClick={() => go('/pricing')}>
-              Pricing Plans (Regular &amp; Premium)
-            </button>
-            <button type="button" className="mobile-drawer-link" onClick={() => go('/mentorship')}>
-              1-on-1 Mentorship Program
-            </button>
-            <button type="button" className="mobile-drawer-link" onClick={() => go('/bank-details')}>
-              Official Bank &amp; UPI Details
-            </button>
-            <button type="button" className="mobile-drawer-link" onClick={() => go('/consent')}>
-              Client Consent &amp; KYC Form
-            </button>
-            <button type="button" className="mobile-drawer-link" onClick={() => go('/investor-charter')}>
-              Investor Charter, Complaint Board &amp; Legal
-            </button>
-            <div style={{ marginTop: 12, display: 'flex', gap: 10 }}>
-              <button type="button" className="btn btn--primary" style={{ width: '100%' }} onClick={() => go('/contact')}>
-                Book Consultation
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: MARKET_EASE }}
+              className="mobile-drawer"
+              role="dialog"
+              aria-label="Mobile Navigation"
+            >
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/')}>
+                Overview
               </button>
-            </div>
-          </div>
-        )}
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/about')}>
+                About Firm
+              </button>
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/services/stock-cash')}>
+                Services (All 8 Segments)
+              </button>
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/pricing')}>
+                Pricing Plans (Regular &amp; Premium)
+              </button>
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/mentorship')}>
+                1-on-1 Mentorship Program
+              </button>
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/bank-details')}>
+                Official Bank &amp; UPI Details
+              </button>
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/consent')}>
+                Client Consent &amp; KYC Form
+              </button>
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/investor-charter')}>
+                Investor Charter, Complaint Board &amp; Legal
+              </button>
+              <div style={{ marginTop: 12, display: 'flex', gap: 10 }}>
+                <button type="button" className="btn btn--primary" style={{ width: '100%' }} onClick={() => go('/contact')}>
+                  Book Consultation
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </>
   );
