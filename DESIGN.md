@@ -1,23 +1,164 @@
-# Design System — UncoverMarketEdge Research
+---
+name: "UncoverMarketEdge Research"
+description: "SEBI-registered multi-asset Indian equity, derivatives, commodity, and HNI market research hub built on a crisp light-paper institutional design system."
+colors:
+  heritage-forest: "#0D4433"
+  heritage-forest-hover: "#082D22"
+  heritage-forest-soft: "#EAF2EE"
+  bullion-brass: "#966F1D"
+  bullion-brass-bright: "#C59B38"
+  bullion-brass-soft: "#FBF6EA"
+  pure-surface: "#FFFFFF"
+  mineral-paper: "#F7F8F7"
+  stone-band: "#EFF2F0"
+  stone-deep: "#DFE5E1"
+  stone-footer: "#F4F6F5"
+  ink-primary: "#111613"
+  ink-secondary: "#424D47"
+  ink-muted: "#5C6861"
+  ink-on-dark: "#F7F8F7"
+  ink-on-dark-muted: "#C6D5CD"
+  rule-hairline: "#E4E8E5"
+  rule-strong: "#CBD3CD"
+  gain-green: "#126A41"
+  gain-bg: "#E8F4EE"
+  high-amber: "#964412"
+  high-bg: "#FDF2EA"
+  very-high-crimson: "#96261A"
+  very-high-bg: "#FCECE9"
+typography:
+  display:
+    fontFamily: "Manrope, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontSize: "clamp(2.1rem, 4.1vw, 3.25rem)"
+    fontWeight: 700
+    lineHeight: 1.09
+    letterSpacing: "-0.032em"
+  headline:
+    fontFamily: "Manrope, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontSize: "clamp(1.75rem, 2.9vw, 2.35rem)"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.028em"
+  title:
+    fontFamily: "Manrope, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "Manrope, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "0em"
+  mono:
+    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "0em"
+  serif-accent:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0em"
+rounded:
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  pill: "999px"
+spacing:
+  xs: "8px"
+  sm: "12px"
+  md: "18px"
+  lg: "24px"
+  xl: "36px"
+  band: "68px"
+components:
+  button-primary:
+    backgroundColor: "{colors.heritage-forest}"
+    textColor: "{colors.pure-surface}"
+    rounded: "{rounded.sm}"
+    padding: "11px 22px"
+  button-primary-hover:
+    backgroundColor: "{colors.heritage-forest-hover}"
+    textColor: "{colors.pure-surface}"
+    rounded: "{rounded.sm}"
+    padding: "11px 22px"
+  button-outline:
+    backgroundColor: "{colors.pure-surface}"
+    textColor: "{colors.ink-primary}"
+    rounded: "{rounded.sm}"
+    padding: "11px 22px"
+  button-soft:
+    backgroundColor: "{colors.mineral-paper}"
+    textColor: "{colors.ink-primary}"
+    rounded: "{rounded.sm}"
+    padding: "11px 22px"
+  badge-forest:
+    backgroundColor: "{colors.heritage-forest-soft}"
+    textColor: "{colors.heritage-forest}"
+    rounded: "{rounded.pill}"
+    padding: "4px 10px"
+  badge-high:
+    backgroundColor: "{colors.high-bg}"
+    textColor: "{colors.high-amber}"
+    rounded: "{rounded.pill}"
+    padding: "4px 10px"
+  badge-very-high:
+    backgroundColor: "{colors.very-high-bg}"
+    textColor: "{colors.very-high-crimson}"
+    rounded: "{rounded.pill}"
+    padding: "4px 10px"
+  card-ledger:
+    backgroundColor: "{colors.pure-surface}"
+    textColor: "{colors.ink-primary}"
+    rounded: "{rounded.md}"
+    padding: "24px"
+  card-pricing-popular:
+    backgroundColor: "{colors.pure-surface}"
+    textColor: "{colors.ink-primary}"
+    rounded: "{rounded.lg}"
+    padding: "26px 22px 22px"
+  input-field:
+    backgroundColor: "{colors.pure-surface}"
+    textColor: "{colors.ink-primary}"
+    rounded: "{rounded.sm}"
+    padding: "10px 13px"
+---
 
-## Visual World & Palette
-- **Direction:** Crisp White Institutional Indian Market Research Hub (`Persuade` centered showcase landing & fixed-fee plan cards + `Operate` KYC consent & bank verification workflows), inspired by the clarity and light atmosphere of the supplied layout reference while anchored 100% in UncoverMarketEdge Research's authentic brand colors.
-- **Color Palette (Strictly Applied to Light Canvas):**
-  - Primary canvas: Pure surface white (`#FFFFFF`), soft mineral tint (`#F7F8F7`), and light stone footer (`#F4F6F5`), accented by whisper-soft emerald/brass radial washes on the opening hero stage.
-  - Ink tokens: `#111613` primary ink, `#424D47` secondary copy, `#5C6861` captions/muted text (`>=4.5:1` AA/AAA contrast on light surfaces).
-  - Brand accents: Heritage Forest (`#0D4433` primary action, active tabs, step badges, featured tier borders & top pill, `#082D22` hover, `#EAF2EE` soft wash) paired with Bullion Brass (`#966F1D` / `#C59B38` emblem highlights).
-- **Zero-Fabrication & Anti-Slop Discipline:** Zero invented AUM/CAGR/win-rate figures, zero competitor branding or cobalt-blue accents, zero decorative CSS grid lines, zero generic emoji icons, and clear labeling on illustrative methodology diagrams.
+# Design System: UncoverMarketEdge Research
 
-## Typography
-- **Display & UI Sans:** `Manrope` (self-hosted WOFF2 variable font, `400–700`, `-0.03em` display tracking, `text-wrap: balance`, `16px` body floor).
-- **Tabular Figures & Regulatory IDs:** `JetBrains Mono` (self-hosted WOFF2, strictly for SEBI Registration `INH000026859`, BSE `#7134`, account/IFSC/UPI numbers, and INR pricing).
-- **Signature Accent Serif:** `Source Serif 4` reserved for the digital signature input inside Client Consent & KYC.
-
-## Hero Centerpiece & Motion Choreography
-- **Floating Research Showcase Card:** Centered 2-column showcase card inside the luminous hero stage with interactive segment pills (`Equities · Stock Cash`, `Derivatives · Nifty & Stock F&O`, `MCX Commodities · HNI Desk`), illustrative risk-defined target/stop-loss SVG curve, and verified desk parameter panel (`Horizon`, `Cadence`, `Delivery`, `Risk Level`, `Regular Plan`).
-- **Four-Tier Section Rhythm:** Hero Showcase -> Floating 4-Column Regulatory Verification Bar -> 3-Column Strategy Style Cards + Filterable 8-Segment Ledger -> 4-Step Horizontal Numbered Timeline -> Fixed-Fee Subscription Cards (Regular SMS / Premium Executive with `MOST POPULAR` highlight & 18% GST preview) -> Principal Methodology & Research Photography -> Verified Banking & 4-Tier Grievance Cards -> FAQ Split & Crisp Light Footer.
-- **Motion System (`framer-motion`):** Global `<MotionConfig reducedMotion="user">`, weighted `cubic-bezier(0.22, 1, 0.36, 1)` transitions (`0.16s–0.42s`), shared `layoutId="pricing-tier-pill"`, and visible default headings for reliable viewport painting.
-
-## Brand & Commissioned Imagery Assets
-- **Brand Emblem:** Official circular magnifying-glass logo (`public/assets/logo.jpg`, transparent PNG `public/assets/logo-emblem.png`, `public/favicon.ico`).
-- **Commissioned Daylight Imagery (`public/assets/images/*.webp`):** Natural light `.webp` files (`hero-market-desk.webp`, `desk-equities-charts.webp`, `desk-commodities-bullion.webp`, `desk-hni-advisory.webp` + `-800.webp` responsive sets).
+<!-- impeccable:design-map -->
+Name: UncoverMarketEdge Research
+Colors: primary: heritage-forest #0D4433; secondary: bullion-brass #966F1D; neutral: pure-surface #FFFFFF; semantic: very-high-crimson #96261A; neutral: mineral-paper #F7F8F7 (+1 more in the sidecar)
+Fonts: Manrope (display, headline, title, body); JetBrains Mono (mono); Source Serif 4 (serif-accent)
+Type sizes: display clamp(2.1rem, 4.1vw, 3.25rem), headline clamp(1.75rem, 2.9vw, 2.35rem), title 1.125rem, body 1rem, mono 0.8125rem, serif-accent 1.125rem
+Spacing: xs 8px, sm 12px, md 18px, lg 24px, xl 36px, band 68px
+Radius: sm 8px, md 12px, lg 16px, pill 999px
+North Star: "The Institutional Light Desk"
+Rules:
+- The Brand Ink Separation Rule. Reserve Saturated Heritage Forest (`#0D4433`) strictly for interactive controls, active states, SVG curve paths, and verified compliance callouts, keeping at least 90 percent of viewport pixels neutral white or mineral stone.
+- The Honest Illustration Rule. Never render green trend lines or dashboard cards with invented rupee P&L, AUM, or CAGR percentages; label structural methodology graphics transparently as illustrative models.
+Elevation:
+- Standard Card Shadow: 0 2px 10px rgba(17, 22, 19, 0.035)
+- Hero Showcase Shadow: 0 18px 46px rgba(13, 68, 51, 0.07), 0 4px 14px rgba(17, 22, 19, 0.04)
+- Featured Pricing Shadow: 0 14px 36px rgba(13, 68, 51, 0.10)
+Don't:
+- Don't introduce cobalt/electric blue (`#2563EB`), purple, or glowing dark terminal themes from external SaaS references.
+- Don't fabricate CAGR percentages, AUM totals, active subscriber counts, or past win rates anywhere in UI copy or SVG graphics.
+- Don't stack uppercase eyebrow kickers above section headings or drop opacity to `0` on unscrolled viewport headings.
+- Don't allow risk badges or entry fees to wrap vertically on mobile (`white-space: nowrap` stays enforced on `.badge` and tabular fee columns).
+Do:
+- Do use pure white (`#FFFFFF`) and mineral stone (`#F7F8F7`) surfaces with `1px solid #E4E8E5` hairlines across pages and sub-routes.
+- Do keep every risk classification (`High`, `Very High`), SEBI Registration (`INH000026859`), BSE Enlistment (`7134`), and `+18% GST` notice legible next to fee numbers.
+- Do format monetary figures, dates, and account codes (`259650174842`, `INDB0000145`) using `JetBrains Mono` with `tabular-nums`.
+- (+1 more)
+Components (8): Buttons, Badges, Pricing Cards, Form Inputs, Navigation & Footer, Primary Button, Outline Button, Soft Surface Button
+Map: public/assets/logo-emblem.png
+Map: public/assets/images/hero-market-desk.webp
+Map: public/assets/images/desk-equities-charts.webp
+Map: public/assets/images/desk-commodities-bullion.webp
+Map: public/assets/images/desk-hni-advisory.webp
+Full: .impeccable/design-full.md (read a section when you need its detail)

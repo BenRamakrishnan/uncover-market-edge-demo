@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T22:20:00+05:30",
+  "title": "Design System: UncoverMarketEdge Research",
+  "extensions": {
+    "colorMeta": {
+      "heritage-forest": {
+        "role": "primary",
+        "displayName": "Heritage Forest",
+        "canonical": "#0D4433",
+        "tonalRamp": [
+          "oklch(18% 0.04 162)",
+          "oklch(24% 0.06 162)",
+          "oklch(32% 0.075 162)",
+          "oklch(42% 0.08 162)",
+          "oklch(54% 0.07 162)",
+          "oklch(68% 0.05 162)",
+          "oklch(82% 0.03 162)",
+          "oklch(95% 0.015 162)"
+        ]
+      },
+      "bullion-brass": {
+        "role": "secondary",
+        "displayName": "Bullion Brass",
+        "canonical": "#966F1D",
+        "tonalRamp": [
+          "oklch(22% 0.05 84)",
+          "oklch(32% 0.08 84)",
+          "oklch(45% 0.10 84)",
+          "oklch(56% 0.115 84)",
+          "oklch(68% 0.11 84)",
+          "oklch(78% 0.08 84)",
+          "oklch(88% 0.05 84)",
+          "oklch(96% 0.02 84)"
+        ]
+      },
+      "pure-surface": {
+        "role": "neutral",
+        "displayName": "Pure Surface",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(16% 0.008 155)",
+          "oklch(28% 0.008 155)",
+          "oklch(42% 0.008 155)",
+          "oklch(56% 0.006 155)",
+          "oklch(70% 0.005 155)",
+          "oklch(84% 0.004 155)",
+          "oklch(94% 0.003 155)",
+          "oklch(99% 0.001 155)"
+        ]
+      },
+      "mineral-paper": {
+        "role": "neutral",
+        "displayName": "Mineral Paper",
+        "canonical": "#F7F8F7",
+        "tonalRamp": [
+          "oklch(18% 0.008 155)",
+          "oklch(30% 0.008 155)",
+          "oklch(44% 0.008 155)",
+          "oklch(58% 0.006 155)",
+          "oklch(72% 0.005 155)",
+          "oklch(86% 0.004 155)",
+          "oklch(93% 0.003 155)",
+          "oklch(97.5% 0.002 155)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Obsidian Forest Ink",
+        "canonical": "#111613",
+        "tonalRamp": [
+          "oklch(14% 0.012 155)",
+          "oklch(24% 0.012 155)",
+          "oklch(36% 0.012 155)",
+          "oklch(48% 0.010 155)",
+          "oklch(62% 0.008 155)",
+          "oklch(76% 0.006 155)",
+          "oklch(88% 0.004 155)",
+          "oklch(96% 0.002 155)"
+        ]
+      },
+      "very-high-crimson": {
+        "role": "semantic",
+        "displayName": "Very High Risk Crimson",
+        "canonical": "#96261A",
+        "tonalRamp": [
+          "oklch(20% 0.06 28)",
+          "oklch(30% 0.09 28)",
+          "oklch(42% 0.13 28)",
+          "oklch(52% 0.15 28)",
+          "oklch(64% 0.12 28)",
+          "oklch(76% 0.08 28)",
+          "oklch(88% 0.04 28)",
+          "oklch(95% 0.02 28)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and sub-page h1 titles with balanced wrapping."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary section headings across white and mineral bands."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings, tier names, and timeline step titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Editorial prose, policy explanations, and FAQ answers."
+      },
+      "mono": {
+        "displayName": "Monospace Tabular",
+        "purpose": "SEBI registration IDs, BSE numbers, INR fees, IFSC, and PAN input."
+      },
+      "serif-accent": {
+        "displayName": "Signature Serif",
+        "purpose": "Digital client signature field in Consent KYC view only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 2px 10px rgba(17, 22, 19, 0.035)",
+        "purpose": "Ledger, pricing, strategy, and compliance cards."
+      },
+      {
+        "name": "showcase",
+        "value": "0 18px 46px rgba(13, 68, 51, 0.07), 0 4px 14px rgba(17, 22, 19, 0.04)",
+        "purpose": "Centerpiece hero Research Desk Showcase container."
+      },
+      {
+        "name": "featured",
+        "value": "0 14px 36px rgba(13, 68, 51, 0.10)",
+        "purpose": "MOST POPULAR Stock / Index Options card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "market-ease",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Weighted hover, drawer, and shared layout pill transitions (160ms–420ms)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "480px"
+      },
+      {
+        "name": "mobile",
+        "value": "640px"
+      },
+      {
+        "name": "table",
+        "value": "820px"
+      },
+      {
+        "name": "tablet",
+        "value": "960px"
+      },
+      {
+        "name": "nav",
+        "value": "1080px"
+      },
+      {
+        "name": "pricing",
+        "value": "1120px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main conversion action for pricing plans, consultation booking, and KYC submission.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Explore Advisory Plans <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 8px; border: 1px solid #0D4433; background: #0D4433; color: #FFFFFF; font: 600 14px/1 'Manrope', sans-serif; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 120ms ease; } .ds-btn-primary:hover { background: #082D22; border-color: #082D22; } .ds-btn-primary:focus-visible { outline: 2px solid #0D4433; outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.985); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action for verifying SEBI registration, opening bank details, and secondary links.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Verify SEBI &amp; Bank Details</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 8px; border: 1px solid #CBD3CD; background: #FFFFFF; color: #111613; font: 600 14px/1 'Manrope', sans-serif; cursor: pointer; transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease; } .ds-btn-outline:hover { border-color: #0D4433; color: #0D4433; background: #F7F8F7; } .ds-btn-outline:focus-visible { outline: 2px solid #0D4433; outline-offset: 2px; } .ds-btn-outline:active { transform: scale(0.985); }"
+    },
+    {
+      "name": "Soft Surface Button",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "Standard card CTA shifting from mineral paper into soft forest wash on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-soft\">Enquire Now</button>",
+      "css": ".ds-btn-soft { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px 22px; border-radius: 8px; border: 1px solid #E4E8E5; background: #F7F8F7; color: #111613; font: 600 14px/1 'Manrope', sans-serif; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; } .ds-btn-soft:hover { background: #EAF2EE; border-color: rgba(13, 68, 51, 0.25); color: #0D4433; } .ds-btn-soft:focus-visible { outline: 2px solid #0D4433; outline-offset: 2px; } .ds-btn-soft:active { transform: scale(0.985); }"
+    },
+    {
+      "name": "Risk & Verification Badge",
+      "kind": "chip",
+      "refersTo": "badge-very-high",
+      "description": "Non-wrapping status pill used for risk classifications and SEBI verified markers.",
+      "html": "<span class=\"ds-badge-vh\">Very High</span>",
+      "css": ".ds-badge-vh { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font: 600 12px/1.2 'Manrope', sans-serif; white-space: nowrap; background: #FCECE9; color: #96261A; border: 1px solid rgba(150, 38, 26, 0.22); }"
+    },
+    {
+      "name": "Featured Pricing Tier Card",
+      "kind": "card",
+      "refersTo": "card-pricing-popular",
+      "description": "Highlighted options tier card with forest perimeter, top badge pill, and tabular rupee fee.",
+      "html": "<div class=\"ds-price-card\"><span class=\"ds-popular-pill\">MOST POPULAR</span><div class=\"ds-price-title\">Stock / Index Options</div><div class=\"ds-price-sub\">Greeks &amp; Expiry Strategies</div><div class=\"ds-price-val\">₹35,555<span>* / mo</span></div></div>",
+      "css": ".ds-price-card { position: relative; background: #FFFFFF; border: 2px solid #0D4433; border-radius: 16px; padding: 26px 22px 22px; box-shadow: 0 14px 36px rgba(13, 68, 51, 0.10); font-family: 'Manrope', sans-serif; color: #111613; } .ds-popular-pill { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; background: #0D4433; color: #FFFFFF; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; } .ds-price-title { font-size: 16.5px; font-weight: 700; } .ds-price-sub { font-size: 12.5px; color: #5C6861; margin-top: 3px; } .ds-price-val { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; margin-top: 16px; } .ds-price-val span { font-family: 'Manrope', sans-serif; font-size: 13px; color: #5C6861; font-weight: 500; }"
+    },
+    {
+      "name": "KYC & Form Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Clean high-contrast field for PAN entry, consent forms, and consultation messages.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"ABCDE1234F\" />",
+      "css": ".ds-input { width: 100%; padding: 10px 13px; border: 1px solid #CBD3CD; border-radius: 8px; background: #FFFFFF; color: #111613; font: 400 14.5px/1.4 'Manrope', sans-serif; } .ds-input:focus { outline: none; border-color: #0D4433; box-shadow: 0 0 0 3px rgba(13, 68, 51, 0.10); } .ds-input:disabled { background: #F7F8F7; color: #5C6861; cursor: not-allowed; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Institutional Light Desk",
+    "overview": "UncoverMarketEdge Research pairs a luminous daylight institutional canvas with disciplined regulatory clarity so active Indian equity, derivatives, MCX commodity, and private HNI investors can inspect plans, risk profiles, SEBI credentials, and official corporate payment channels without speculative visual clutter. Primary surface warmth gives way to pure white workstations anchored by whisper-soft mineral alternating bands, letting tabular rupee pricing, compliance ledgers, and daylight market photography lead.\n\nThe visual identity rejects external competitor blue palettes, dark terminal glow effects, decorative purple/neon gradients, stacked eyebrow kickers, and synthetic performance claims. Every interface element inherits directly from the firm's black-and-gold magnifying glass emblem and deep forest brand authority while staying approachable in high-contrast daylight.",
+    "keyCharacteristics": [
+      "Pure white opening canvas (`#FFFFFF`) accented solely by subtle forest and bullion-brass hero washes (`rgba(13, 68, 51, 0.055)` and `rgba(197, 155, 56, 0.065)`).",
+      "Strict separation between UI sans (`Manrope`) for hierarchy and monospace (`JetBrains Mono`) strictly for regulatory IDs, IFSC/account numbers, and INR pricing.",
+      "Open 1px hairline boundaries (`#E4E8E5`) paired with focused emerald/brass actions (`#0D4433` and `#966F1D`) and honest risk labeling (`High` and `Very High`)."
+    ],
+    "rules": [
+      {
+        "name": "The Brand Ink Separation Rule",
+        "body": "Reserve Saturated Heritage Forest (`#0D4433`) strictly for interactive controls, active states, SVG curve paths, and verified compliance callouts, keeping at least 90 percent of viewport pixels neutral white or mineral stone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Illustration Rule",
+        "body": "Never render green trend lines or dashboard cards with invented rupee P&L, AUM, or CAGR percentages; label structural methodology graphics transparently as illustrative models.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use pure white (`#FFFFFF`) and mineral stone (`#F7F8F7`) surfaces with `1px solid #E4E8E5` hairlines across pages and sub-routes.",
+      "Do keep every risk classification (`High`, `Very High`), SEBI Registration (`INH000026859`), BSE Enlistment (`7134`), and `+18% GST` notice legible next to fee numbers.",
+      "Do format monetary figures, dates, and account codes (`259650174842`, `INDB0000145`) using `JetBrains Mono` with `tabular-nums`.",
+      "Do keep commissioned photography (`public/assets/images/hero-market-desk.webp`, `public/assets/images/desk-equities-charts.webp`, `public/assets/images/desk-commodities-bullion.webp`, `public/assets/images/desk-hni-advisory.webp`) in crisp `8px`–`12px` bordered daylight frames with `loading=\"eager\"`."
+    ],
+    "donts": [
+      "Don't introduce cobalt/electric blue (`#2563EB`), purple, or glowing dark terminal themes from external SaaS references.",
+      "Don't fabricate CAGR percentages, AUM totals, active subscriber counts, or past win rates anywhere in UI copy or SVG graphics.",
+      "Don't stack uppercase eyebrow kickers above section headings or drop opacity to `0` on unscrolled viewport headings.",
+      "Don't allow risk badges or entry fees to wrap vertically on mobile (`white-space: nowrap` stays enforced on `.badge` and tabular fee columns)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "ee2bc6a4241811cd302551f86dd41b150b98a772018539f51e4337031c2aa44f"
+  }
+}
