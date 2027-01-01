@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckCircle2, Phone, ShieldCheck, AlertTriangle } from 'lucide-react';
-import { SERVICES, FIRM_IDENTITY, type ServiceItem } from '../data/firmData';
+import { SERVICES, FIRM_IDENTITY } from '../data/firmData';
 import { ServiceIcon } from '../components/ServiceIcon';
 
 interface Props {
@@ -9,31 +9,55 @@ interface Props {
   onSelectPlan: (serviceName: string, tier: 'Regular' | 'Premium') => void;
 }
 
-const getSegmentPhoto = (category: ServiceItem['category']) => {
-  if (category === 'commodities') {
-    return {
-      src: './assets/images/desk-commodities-bullion.webp',
-      srcSet: './assets/images/desk-commodities-bullion-800.webp 800w, ./assets/images/desk-commodities-bullion.webp 1344w',
-      alt: 'Gold bullion bars, brushed copper ingot, and slate representing MCX commodities, bullions, base metals, and energy markets',
-    };
-  }
-  if (category === 'hni') {
-    return {
-      src: './assets/images/desk-hni-advisory.webp',
-      srcSet: './assets/images/desk-hni-advisory-800.webp 800w, ./assets/images/desk-hni-advisory.webp 1344w',
-      alt: 'Private wealth advisory boardroom with dark walnut table and heritage green chairs',
-    };
-  }
-  return {
-    src: './assets/images/desk-equities-charts.webp',
-    srcSet: './assets/images/desk-equities-charts-800.webp 800w, ./assets/images/desk-equities-charts.webp 1344w',
-    alt: 'Matte analytical monitor displaying equity candlestick structures and support-resistance zones',
+const getSegmentPhoto = (slug: string) => {
+  const photos: Record<string, { src: string; srcSet: string; alt: string }> = {
+    'stock-cash': {
+      src: './assets/images/svc-stock-cash.webp',
+      srcSet: './assets/images/svc-stock-cash-800.webp 800w, ./assets/images/svc-stock-cash.webp 1280w',
+      alt: 'National Stock Exchange building exterior in Bandra-Kurla Complex Mumbai',
+    },
+    futures: {
+      src: './assets/images/svc-futures.webp',
+      srcSet: './assets/images/svc-futures-800.webp 800w, ./assets/images/svc-futures.webp 1280w',
+      alt: 'Multi-screen institutional derivatives desk displaying live index and equity futures',
+    },
+    options: {
+      src: './assets/images/svc-options.webp',
+      srcSet: './assets/images/svc-options-800.webp 800w, ./assets/images/svc-options.webp 1280w',
+      alt: 'Structured research journal and setup plan for options Greeks and expiry strategies',
+    },
+    commodity: {
+      src: './assets/images/svc-commodity.webp',
+      srcSet: './assets/images/svc-commodity-800.webp 800w, ./assets/images/svc-commodity.webp 1280w',
+      alt: 'Golden wheat grain harvest representing MCX and NCDEX commodity research',
+    },
+    bullions: {
+      src: './assets/images/svc-bullions.webp',
+      srcSet: './assets/images/svc-bullions-800.webp 800w, ./assets/images/svc-bullions.webp 1280w',
+      alt: 'Stacked investment-grade gold bullion bars representing precious metals advisory',
+    },
+    'base-metals': {
+      src: './assets/images/svc-base-metals.webp',
+      srcSet: './assets/images/svc-base-metals-800.webp 800w, ./assets/images/svc-base-metals.webp 1280w',
+      alt: 'Industrial metal smelting and refining facility representing base metals research',
+    },
+    energy: {
+      src: './assets/images/svc-energy.webp',
+      srcSet: './assets/images/svc-energy-800.webp 800w, ./assets/images/svc-energy.webp 1280w',
+      alt: 'Refinery towers and energy storage facility for Crude Oil and Natural Gas research',
+    },
+    hni: {
+      src: './assets/images/svc-hni.webp',
+      srcSet: './assets/images/svc-hni-800.webp 800w, ./assets/images/svc-hni.webp 1280w',
+      alt: 'Sunlit architectural boardroom for dedicated HNI wealth advisory consultations',
+    },
   };
+  return photos[slug] ?? photos['stock-cash'];
 };
 
 export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectPlan }) => {
   const service = SERVICES.find((s) => s.slug === slug) ?? SERVICES[0];
-  const photo = getSegmentPhoto(service.category);
+  const photo = getSegmentPhoto(service.slug);
 
   return (
     <section className="band" style={{ padding: '44px 0 72px' }}>

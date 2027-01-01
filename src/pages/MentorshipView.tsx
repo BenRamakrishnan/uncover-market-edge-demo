@@ -27,16 +27,16 @@ export const MentorshipView: React.FC<Props> = ({ onSelectPlan }) => {
 
           <figure className="photo-frame photo-frame--feature">
             <img
-              src="./assets/images/desk-hni-advisory.webp"
-              srcSet="./assets/images/desk-hni-advisory-800.webp 800w, ./assets/images/desk-hni-advisory.webp 1344w"
+              src="./assets/images/mentorship-desk.webp"
+              srcSet="./assets/images/mentorship-desk-800.webp 800w, ./assets/images/mentorship-desk.webp 1280w"
               sizes="(max-width: 900px) 100vw, 48vw"
-              width={1344}
-              height={756}
+              width={1280}
+              height={800}
               loading="eager"
-              decoding="async"
-              data-source="commissioned"
-              data-subject="mentorship-advisory-room"
-              alt="Sunlit private advisory conference room for personalised one-on-one market mentorship"
+              decoding="sync"
+              data-source="stand-in"
+              data-subject="mentorship-study-workstation"
+              alt="Clean daylight financial analyst workstation with laptop and reference books"
             />
           </figure>
         </div>

@@ -45,8 +45,8 @@
   --font-serif-accent: 'Source Serif 4', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Layout & Radii */
-  --container-max: 1180px;
+  /* Layout & Radii (Full Balanced Viewport Span) */
+  --container-max: 1360px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;

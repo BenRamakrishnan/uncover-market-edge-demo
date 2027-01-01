@@ -1,75 +1,85 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, type HTMLMotionProps } from 'framer-motion';
 
-export const MARKET_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+export const MARKET_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-interface RevealProps {
+interface RevealBlockProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
   delay?: number;
-  className?: string;
-  style?: React.CSSProperties;
 }
 
-export const RevealBlock: React.FC<RevealProps> = ({ children, delay = 0, className, style }) => {
+export const RevealBlock: React.FC<RevealBlockProps> = ({
+  children,
+  delay = 0,
+  style,
+  ...rest
+}) => {
   return (
     <motion.div
-      initial={{ opacity: 1, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.38, delay, ease: MARKET_EASE }}
-      className={className}
+      initial={{ opacity: 0.92, y: 20, scale: 0.988 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.48, delay, ease: MARKET_EASE }}
       style={style}
+      {...rest}
     >
       {children}
     </motion.div>
   );
 };
 
-interface StaggerGridProps {
+interface StaggerGridProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
 }
 
-export const StaggerGrid: React.FC<StaggerGridProps> = ({ children, className, style }) => {
+export const StaggerGrid: React.FC<StaggerGridProps> = ({
+  children,
+  className,
+  style,
+  ...rest
+}) => {
   return (
     <motion.div
-      initial="visible"
+      initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: true, amount: 0.06 }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.05,
+            staggerChildren: 0.06,
           },
         },
       }}
       className={className}
       style={style}
+      {...rest}
     >
       {children}
     </motion.div>
   );
 };
 
-export const StaggerItem: React.FC<{ children: React.ReactNode; className?: string; style?: React.CSSProperties }> = ({
+export const StaggerItem: React.FC<HTMLMotionProps<'div'>> = ({
   children,
   className,
   style,
+  ...rest
 }) => {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 1, y: 8 },
+        hidden: { opacity: 0.9, y: 22, scale: 0.985 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.32, ease: MARKET_EASE },
+          scale: 1,
+          transition: { duration: 0.42, ease: MARKET_EASE },
         },
       }}
       className={className}
       style={style}
+      {...rest}
     >
       {children}
     </motion.div>

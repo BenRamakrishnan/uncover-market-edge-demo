@@ -28,16 +28,16 @@ export const AboutView: React.FC<Props> = ({ onNavigate }) => {
 
           <figure className="photo-frame photo-frame--feature">
             <img
-              src="./assets/images/hero-market-desk.webp"
-              srcSet="./assets/images/hero-market-desk-800.webp 800w, ./assets/images/hero-market-desk.webp 1344w"
+              src="./assets/images/about-bkc.webp"
+              srcSet="./assets/images/about-bkc-800.webp 800w, ./assets/images/about-bkc.webp 1280w"
               sizes="(max-width: 900px) 100vw, 48vw"
-              width={1344}
-              height={756}
+              width={1280}
+              height={800}
               loading="eager"
-              decoding="async"
-              data-source="commissioned"
-              data-subject="institutional-research-desk"
-              alt="Sunlit Indian market research workstation overlooking modern glass financial district towers"
+              decoding="sync"
+              data-source="editorial"
+              data-subject="mumbai-financial-district"
+              alt="Corporate financial tower in Bandra-Kurla Complex Mumbai financial district"
             />
           </figure>
         </div>

@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Menu, X, ShieldCheck, Phone, Mail, AlertTriangle } from 'lucide-react';
+import { ChevronDown, Menu, X, Phone, Mail, AlertTriangle } from 'lucide-react';
 import { FIRM_IDENTITY, SERVICES } from '../data/firmData';
 import { ServiceIcon } from './ServiceIcon';
 import { MARKET_EASE } from './MotionPrimitives';
@@ -12,7 +12,7 @@ interface Props {
 
 export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [complianceOpen, setComplianceOpen] = useState(false);
+  const [pricingOpen, setPricingOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -20,13 +20,13 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
     const handleOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setServicesOpen(false);
-        setComplianceOpen(false);
+        setPricingOpen(false);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setServicesOpen(false);
-        setComplianceOpen(false);
+        setPricingOpen(false);
         setMobileOpen(false);
       }
     };
@@ -40,7 +40,7 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
 
   const go = (path: string) => {
     setServicesOpen(false);
-    setComplianceOpen(false);
+    setPricingOpen(false);
     setMobileOpen(false);
     onNavigate(path);
   };
@@ -93,17 +93,33 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
           </button>
 
           <nav className="desktop-nav" aria-label="Primary Navigation">
+            <button
+              type="button"
+              onClick={() => go('/')}
+              className={`nav-link ${currentPath === '/' ? 'nav-link--active' : ''}`}
+            >
+              Home
+            </button>
+
+            <button
+              type="button"
+              onClick={() => go('/about')}
+              className={`nav-link ${currentPath === '/about' ? 'nav-link--active' : ''}`}
+            >
+              About Us
+            </button>
+
             <div className="nav-item">
               <button
                 type="button"
                 onClick={() => {
                   setServicesOpen((o) => !o);
-                  setComplianceOpen(false);
+                  setPricingOpen(false);
                 }}
                 className={`nav-link ${currentPath.startsWith('/services') ? 'nav-link--active' : ''}`}
                 aria-expanded={servicesOpen}
               >
-                Strategies &amp; Desks <ChevronDown size={14} />
+                Services <ChevronDown size={14} />
               </button>
 
               <AnimatePresence>
@@ -118,7 +134,7 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
                   >
                     <div style={{ padding: '6px 10px 8px', borderBottom: '1px solid var(--rule)', marginBottom: 4 }}>
                       <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-muted)' }}>
-                        Eight Market Segments
+                        Eight Covered Market Segments
                       </div>
                     </div>
                     {SERVICES.map((svc) => (
@@ -147,82 +163,62 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
               </AnimatePresence>
             </div>
 
-            <button
-              type="button"
-              onClick={() => go('/pricing')}
-              className={`nav-link ${currentPath.startsWith('/pricing') ? 'nav-link--active' : ''}`}
-            >
-              Pricing
-            </button>
-
-            <button
-              type="button"
-              onClick={() => go('/mentorship')}
-              className={`nav-link ${currentPath === '/mentorship' ? 'nav-link--active' : ''}`}
-            >
-              Mentorship
-            </button>
-
             <div className="nav-item">
               <button
                 type="button"
                 onClick={() => {
-                  setComplianceOpen((o) => !o);
+                  setPricingOpen((o) => !o);
                   setServicesOpen(false);
                 }}
-                className={`nav-link ${
-                  ['/compliance', '/complaint-board', '/investor-charter', '/grievance', '/disclosure', '/disclaimer', '/privacy-policy', '/terms-conditions', '/refund-policy'].includes(
-                    currentPath
-                  )
-                    ? 'nav-link--active'
-                    : ''
-                }`}
-                aria-expanded={complianceOpen}
+                className={`nav-link ${currentPath.startsWith('/pricing') ? 'nav-link--active' : ''}`}
+                aria-expanded={pricingOpen}
               >
-                Compliance <ChevronDown size={14} />
+                Pricing <ChevronDown size={14} />
               </button>
 
               <AnimatePresence>
-                {complianceOpen && (
+                {pricingOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.16, ease: MARKET_EASE }}
                     className="nav-dropdown"
-                    style={{ width: 280 }}
+                    style={{ width: 250 }}
                     role="menu"
                   >
-                    {[
-                      { label: 'Investor Charter & MITC', path: '/investor-charter', sub: 'SEBI RA statutory charter & terms' },
-                      { label: 'Complaint Board & Data', path: '/complaint-board', sub: 'Monthly & annual SEBI ledger' },
-                      { label: 'Grievance Redressal', path: '/grievance', sub: '4-Step escalation + SCORES / ODR' },
-                      { label: 'Disclosures & Disclaimers', path: '/disclosure', sub: 'RA conflicts & standard warnings' },
-                      { label: 'Official Bank & UPI Details', path: '/bank-details', sub: 'IndusInd Bank Current Account' },
-                      { label: 'Client Consent & KYC', path: '/consent', sub: 'Digital onboarding agreement' },
-                    ].map((item) => (
-                      <button
-                        key={item.path}
-                        type="button"
-                        onClick={() => go(item.path)}
-                        className="nav-dropdown-item"
-                        role="menuitem"
-                      >
-                        <ShieldCheck size={16} style={{ color: 'var(--accent-forest)', marginTop: 2, flexShrink: 0 }} />
-                        <span>
-                          <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
-                            {item.label}
-                          </span>
-                          <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-muted)' }}>
-                            {item.sub}
-                          </span>
+                    <button type="button" onClick={() => go('/pricing/regular')} className="nav-dropdown-item" role="menuitem">
+                      <span>
+                        <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
+                          Regular Plans
                         </span>
-                      </button>
-                    ))}
+                        <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                          SMS research delivery (Monthly–Half Yearly)
+                        </span>
+                      </span>
+                    </button>
+                    <button type="button" onClick={() => go('/pricing/premium')} className="nav-dropdown-item" role="menuitem">
+                      <span>
+                        <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
+                          Premium Plans
+                        </span>
+                        <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                          Direct Chat &amp; Voice with Executive
+                        </span>
+                      </span>
+                    </button>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
+
+            <button
+              type="button"
+              onClick={() => go('/mentorship')}
+              className={`nav-link ${currentPath === '/mentorship' ? 'nav-link--active' : ''}`}
+            >
+              Mentorship Program
+            </button>
 
             <button
               type="button"
@@ -231,22 +227,14 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
             >
               Bank Details
             </button>
-
-            <button
-              type="button"
-              onClick={() => go('/about')}
-              className={`nav-link ${currentPath === '/about' ? 'nav-link--active' : ''}`}
-            >
-              About Us
-            </button>
           </nav>
 
           <div className="header-actions">
             <button type="button" onClick={() => go('/consent')} className="btn btn--outline btn--sm">
-              Client KYC
+              Consent KYC
             </button>
             <button type="button" onClick={() => go('/contact')} className="btn btn--primary btn--sm">
-              Consult Desk
+              Contact Us
             </button>
             <button
               type="button"
@@ -272,32 +260,32 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
               aria-label="Mobile Navigation"
             >
               <button type="button" className="mobile-drawer-link" onClick={() => go('/')}>
-                Overview
+                Home
               </button>
               <button type="button" className="mobile-drawer-link" onClick={() => go('/about')}>
                 About Us
               </button>
               <button type="button" className="mobile-drawer-link" onClick={() => go('/services/stock-cash')}>
-                Strategies &amp; All 8 Segments
+                Services (All 8 Segments)
               </button>
-              <button type="button" className="mobile-drawer-link" onClick={() => go('/pricing')}>
-                Pricing Plans (Regular &amp; Premium)
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/pricing/regular')}>
+                Regular Pricing
+              </button>
+              <button type="button" className="mobile-drawer-link" onClick={() => go('/pricing/premium')}>
+                Premium Pricing
               </button>
               <button type="button" className="mobile-drawer-link" onClick={() => go('/mentorship')}>
-                1-on-1 Mentorship Program
+                Mentorship Program
               </button>
               <button type="button" className="mobile-drawer-link" onClick={() => go('/bank-details')}>
-                Official Bank &amp; UPI Details
+                Bank Details
               </button>
               <button type="button" className="mobile-drawer-link" onClick={() => go('/consent')}>
-                Client Consent &amp; KYC Form
-              </button>
-              <button type="button" className="mobile-drawer-link" onClick={() => go('/investor-charter')}>
-                Investor Charter, Complaint Board &amp; Legal
+                Consent Form
               </button>
               <div style={{ marginTop: 12, display: 'flex', gap: 10 }}>
                 <button type="button" className="btn btn--primary" style={{ width: '100%' }} onClick={() => go('/contact')}>
-                  Book Consultation
+                  Contact Us
                 </button>
               </div>
             </motion.div>
