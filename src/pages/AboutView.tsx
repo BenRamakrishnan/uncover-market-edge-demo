@@ -123,8 +123,8 @@ export const AboutView: React.FC<Props> = ({ onNavigate }) => {
             style={{
               marginTop: 32,
               padding: 28,
-              background: 'var(--bg-forest)',
-              color: '#FFFFFF',
+              background: 'var(--bg-forest-soft)',
+              borderColor: 'rgba(13, 68, 51, 0.22)',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
@@ -133,18 +133,18 @@ export const AboutView: React.FC<Props> = ({ onNavigate }) => {
             }}
           >
             <div>
-              <h3 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', margin: 0 }}>
+              <h3 style={{ fontSize: 23, fontWeight: 700, letterSpacing: '-0.02em', margin: 0, color: 'var(--ink-primary)' }}>
                 Ready to Start Your Research Journey?
               </h3>
-              <p style={{ margin: '6px 0 0', color: 'var(--ink-on-dark-muted)', fontSize: 14.5 }}>
+              <p style={{ margin: '6px 0 0', color: 'var(--ink-secondary)', fontSize: 14.5 }}>
                 Explore our subscription tiers and select the segment aligned with your capital horizon.
               </p>
             </div>
             <div style={{ display: 'flex', gap: 12 }}>
-              <button type="button" className="btn btn--brass" onClick={() => onNavigate('/pricing')}>
+              <button type="button" className="btn btn--primary" onClick={() => onNavigate('/pricing')}>
                 View Pricing
               </button>
-              <button type="button" className="btn btn--outline-dark" onClick={() => onNavigate('/contact')}>
+              <button type="button" className="btn btn--outline" onClick={() => onNavigate('/contact')}>
                 Get In Touch
               </button>
             </div>

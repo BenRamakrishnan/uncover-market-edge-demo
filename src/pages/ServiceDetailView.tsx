@@ -189,32 +189,32 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
           </div>
 
           <aside style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-            <div className="ledger-card" style={{ padding: 22, background: 'var(--bg-forest)', color: '#FFFFFF' }}>
+            <div className="ledger-card" style={{ padding: 22, background: 'var(--bg-forest-soft)', borderColor: 'rgba(13, 68, 51, 0.2)', color: 'var(--ink-primary)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-                <ShieldCheck size={18} style={{ color: 'var(--accent-brass-bright)' }} />
-                <span className="mono" style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent-brass-bright)' }}>
+                <ShieldCheck size={18} style={{ color: 'var(--accent-forest)' }} />
+                <span className="mono" style={{ fontSize: 12, fontWeight: 600, color: 'var(--accent-forest)' }}>
                   SEBI Details
                 </span>
               </div>
               <div style={{ display: 'grid', gap: 10, fontSize: 13.5 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--rule-on-dark)', paddingBottom: 8 }}>
-                  <span style={{ color: 'var(--ink-on-dark-muted)' }}>Reg. No.</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(13, 68, 51, 0.14)', paddingBottom: 8 }}>
+                  <span style={{ color: 'var(--ink-secondary)' }}>Reg. No.</span>
                   <strong className="mono">{FIRM_IDENTITY.sebiRegNo}</strong>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--rule-on-dark)', paddingBottom: 8 }}>
-                  <span style={{ color: 'var(--ink-on-dark-muted)' }}>Type</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(13, 68, 51, 0.14)', paddingBottom: 8 }}>
+                  <span style={{ color: 'var(--ink-secondary)' }}>Type</span>
                   <strong>Research Analyst</strong>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--rule-on-dark)', paddingBottom: 8 }}>
-                  <span style={{ color: 'var(--ink-on-dark-muted)' }}>BSE Enlistment</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(13, 68, 51, 0.14)', paddingBottom: 8 }}>
+                  <span style={{ color: 'var(--ink-secondary)' }}>BSE Enlistment</span>
                   <strong className="mono">{FIRM_IDENTITY.bseEnlistmentNo}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ color: 'var(--ink-on-dark-muted)' }}>Membership</span>
+                  <span style={{ color: 'var(--ink-secondary)' }}>Membership</span>
                   <strong>{FIRM_IDENTITY.baslStatus}</strong>
                 </div>
               </div>
-              <p style={{ margin: '14px 0 0', fontSize: 11.5, color: 'var(--ink-on-dark-muted)', lineHeight: 1.55 }}>
+              <p style={{ margin: '14px 0 0', fontSize: 11.5, color: 'var(--ink-secondary)', lineHeight: 1.55 }}>
                 {FIRM_IDENTITY.disclaimers.sidebar}
               </p>
             </div>

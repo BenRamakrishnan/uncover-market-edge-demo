@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  CheckCircle2,
+  ShieldCheck,
+  ArrowRight,
   Landmark,
   FileCheck2,
   ChevronDown,
   Lock,
   GraduationCap,
-  ShieldCheck,
 } from 'lucide-react';
 import {
   FIRM_IDENTITY,
@@ -18,7 +18,6 @@ import {
   ESCALATION_MATRIX,
 } from '../data/firmData';
 import { PricingSection } from './PricingSection';
-import { IndiaMarketGlobe } from './IndiaMarketGlobe';
 import { MARKET_EASE, RevealBlock } from './MotionPrimitives';
 
 interface Props {
@@ -26,377 +25,570 @@ interface Props {
   onSelectPlan: (serviceName: string, tier: 'Regular' | 'Premium') => void;
 }
 
-const HUB_TABS = [
+const SHOWCASE_DESKS = [
   {
     id: 'cash',
-    label: 'Cash Equity & Swing',
+    pill: 'EQUITIES · STOCK CASH',
+    deskTitle: 'Stock Cash & Positional',
     slug: 'stock-cash',
-    title: 'NSE Equity Cash & Positional Delivery',
-    risk: 'High',
-    cadence: '1–2 Calls / Day',
+    category: 'NSE / BSE Equity Delivery',
+    risk: 'High' as const,
     horizon: 'Intraday / Positional',
-    regularRate: '₹29,000* +GST / mo',
-    premiumRate: '₹69,000* +GST / mo',
-    image: './assets/images/hero-market-desk.webp',
-    srcSet: './assets/images/hero-market-desk-800.webp 800w, ./assets/images/hero-market-desk.webp 1344w',
-    alt: 'Sunlit institutional equity research desk overlooking glass financial district towers with candlestick charts',
+    cadence: '1–2 Calls / Day',
+    delivery: 'SMS & Executive Desk',
+    entryFee: '₹29,000* +GST / mo',
     summary:
-      'Stock selection and swing setups built around liquidity flows, clear entry zones, and predefined stop-loss discipline.',
-    bullets: [
-      'Stock selection with predefined entry and exit bands',
-      'Portfolio alignment and position-sizing guidance',
-      'Customised positional and BTST / STBT coverage',
-    ],
+      'Disciplined stock selection around liquidity structures, predefined entry bands, target ranges, and strict stop-loss invalidation levels.',
+    curvePath: 'M 6 124 C 52 121, 90 108, 128 100 C 166 92, 198 68, 240 64 C 282 60, 316 40, 360 22',
+    fillPath: 'M 6 124 C 52 121, 90 108, 128 100 C 166 92, 198 68, 240 64 C 282 60, 316 40, 360 22 L 360 144 L 6 144 Z',
+    stopY: 112,
+    targetY: 28,
   },
   {
     id: 'fno',
-    label: 'Index & Stock F&O',
+    pill: 'DERIVATIVES · NIFTY & STOCK F&O',
+    deskTitle: 'Index & Stock Options',
     slug: 'options',
-    title: 'Futures & Options Greeks Research',
-    risk: 'Very High',
-    cadence: '1–2 Calls / Day',
+    category: 'NSE Futures & Options',
+    risk: 'Very High' as const,
     horizon: 'Intraday & Expiry Cycles',
-    regularRate: 'From ₹35,555* +GST / mo',
-    premiumRate: 'From ₹75,555* +GST / mo',
-    image: './assets/images/desk-equities-charts.webp',
-    srcSet: './assets/images/desk-equities-charts-800.webp 800w, ./assets/images/desk-equities-charts.webp 1344w',
-    alt: 'Matte display showing candlestick price action, support and resistance bands, and volatility curves',
+    cadence: '1–2 Calls / Day',
+    delivery: 'Real-Time SMS / Executive',
+    entryFee: '₹35,555* +GST / mo',
     summary:
-      'Defined-risk futures and options setups factoring implied volatility regimes, Greeks decay, rollover timing, and live adjustments.',
-    bullets: [
-      'Defined-risk option spreads and Greeks framing',
-      'Weekly and monthly expiry adjustment alerts',
-      'Margin discipline on NSE index and stock futures',
-    ],
+      'Defined-risk futures and options structures incorporating Greeks sensitivity, weekly/monthly expiry momentum, and active adjustment discipline.',
+    curvePath: 'M 6 118 C 48 112, 74 88, 114 94 C 154 100, 190 52, 236 48 C 282 44, 318 28, 360 18',
+    fillPath: 'M 6 118 C 48 112, 74 88, 114 94 C 154 100, 190 52, 236 48 C 282 44, 318 28, 360 18 L 360 144 L 6 144 Z',
+    stopY: 106,
+    targetY: 24,
   },
   {
     id: 'mcx',
-    label: 'MCX Commodities & Energy',
+    pill: 'MCX COMMODITIES · HNI DESK',
+    deskTitle: 'Commodities & Bullions',
     slug: 'commodity',
-    title: 'Bullions, Base Metals & Energy',
-    risk: 'Very High',
-    cadence: '1–2 Calls / Day',
+    category: 'Gold, Metals & Energy',
+    risk: 'Very High' as const,
     horizon: 'Intraday / Positional',
-    regularRate: '₹39,999* +GST / mo',
-    premiumRate: '₹78,000* +GST / mo',
-    image: './assets/images/desk-commodities-bullion.webp',
-    srcSet: './assets/images/desk-commodities-bullion-800.webp 800w, ./assets/images/desk-commodities-bullion.webp 1344w',
-    alt: 'Gold bullion bars, brushed copper ingot, and raw dark slate on travertine stone in natural light',
+    cadence: '1–2 Calls / Day',
+    delivery: 'SMS & Executive Desk',
+    entryFee: '₹39,999* +GST / mo',
     summary:
-      'Cross-exchange intelligence linking COMEX Gold/Silver, LME metals, OPEC+ Crude Oil, and US EIA inventories to MCX execution.',
-    bullets: [
-      'Gold & Silver macro and USD/INR correlation',
-      'Copper, Aluminium, Zinc, Nickel, Lead & Tin coverage',
-      'Crude Oil & Natural Gas inventory event alerts',
-    ],
+      'MCX & NCDEX research correlating COMEX Bullion, LME Base Metals, and Crude Oil EIA releases with structured rupee-adjusted risk zones.',
+    curvePath: 'M 6 128 C 60 120, 96 114, 144 90 C 192 66, 226 74, 274 50 C 312 32, 338 26, 360 16',
+    fillPath: 'M 6 128 C 60 120, 96 114, 144 90 C 192 66, 226 74, 274 50 C 312 32, 338 26, 360 16 L 360 144 L 6 144 Z',
+    stopY: 114,
+    targetY: 22,
+  },
+];
+
+const STRATEGY_CARDS = [
+  {
+    slug: 'stock-cash',
+    title: 'Equity Cash & Swing',
+    tag: 'Cash · BTST',
+    description:
+      'Stock selection and positional swing workflows aligned around institutional liquidity bands and clear risk sizing.',
+    meta: 'Intraday / Positional · 1–2 Calls/Day · High Risk',
+    cta: 'Explore Stock Cash',
+    path: 'M 0 46 Q 28 34 48 40 T 94 26 T 138 32 T 184 14 T 226 20 T 268 8',
   },
   {
-    id: 'hni',
-    label: 'Private HNI & Mentorship',
+    slug: 'options',
+    title: 'Index & Stock F&O',
+    tag: 'NSE F&O',
+    description:
+      'High-conviction NSE Futures and Options Greeks setups built around strict margin sizing and defined invalidation stops.',
+    meta: 'Greeks & Expiry · 1–2 Calls/Day · Very High Risk',
+    cta: 'Explore Derivatives',
+    path: 'M 0 42 Q 34 44 64 30 T 118 28 T 168 16 T 214 18 T 268 6',
+  },
+  {
     slug: 'hni',
-    title: 'Dedicated HNI Desk & 1-on-1 Mentorship',
-    risk: 'High',
-    cadence: 'Priority Direct Desk',
-    horizon: 'Multi-Asset Strategic',
-    regularRate: 'Direct Relationship Desk',
-    premiumRate: 'Quarterly Reviews + Coaching',
-    image: './assets/images/desk-hni-advisory.webp',
-    srcSet: './assets/images/desk-hni-advisory-800.webp 800w, ./assets/images/desk-hni-advisory.webp 1344w',
-    alt: 'Private wealth advisory boardroom with warm walnut conference table and heritage green chairs',
-    summary:
-      'High-touch institutional coordination with direct analyst access, quarterly reviews, and four-stage personalised trading mentorship.',
-    bullets: [
-      'Dedicated Relationship Manager and priority desk',
-      'Multi-asset coordination and tax-efficiency planning',
-      'Four-stage 1-on-1 curriculum from mechanics to execution',
-    ],
+    title: 'MCX Metals & HNI',
+    tag: 'MCX · HNI',
+    description:
+      'Multi-commodity bullions, base metals, and crude intelligence alongside direct Relationship Manager HNI coordination.',
+    meta: 'MCX / NCDEX + Private HNI · Priority Research Desk',
+    cta: 'Explore Commodities & HNI',
+    path: 'M 0 48 C 60 44, 120 38, 178 24 C 216 15, 244 10, 268 6',
   },
 ];
 
 export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
-  const [activeHubId, setActiveHubId] = useState<string>('cash');
+  const [activeDeskId, setActiveDeskId] = useState<string>('cash');
   const [serviceFilter, setServiceFilter] = useState<'all' | 'equities' | 'commodities' | 'hni'>('all');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const activeHub = HUB_TABS.find((t) => t.id === activeHubId) ?? HUB_TABS[0];
+  const activeDesk = SHOWCASE_DESKS.find((d) => d.id === activeDeskId) ?? SHOWCASE_DESKS[0];
   const filteredServices =
     serviceFilter === 'all' ? SERVICES : SERVICES.filter((s) => s.category === serviceFilter);
 
   return (
     <>
-      {/* 1. OPENING HORIZON — Deep Heritage Forest + Unboxed Rotating India Market Globe */}
-      <section className="hero-forest-stage">
-        <div className="container hero-grid">
+      {/* 1. CENTERED AIRY WHITE HERO + FLOATING RESEARCH DESK SHOWCASE */}
+      <section className="hero-light-stage">
+        <div className="container hero-center-stack">
           <motion.div
             initial={{ opacity: 0.94, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: MARKET_EASE }}
+            transition={{ duration: 0.36, ease: MARKET_EASE }}
+            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}
           >
-            <div className="hero-credential-line hero-credential-line--on-dark">
-              SEBI Registered Research Analyst · {FIRM_IDENTITY.sebiRegNo} · BSE {FIRM_IDENTITY.bseEnlistmentNo}
+            <div className="hero-pill-badge">
+              <ShieldCheck size={14} style={{ color: 'var(--accent-forest)' }} />
+              <span className="mono" style={{ fontSize: 11.5, letterSpacing: '0.02em' }}>
+                SEBI-REGISTERED RESEARCH ANALYST · {FIRM_IDENTITY.sebiRegNo} · BSE #{FIRM_IDENTITY.bseEnlistmentNo}
+              </span>
             </div>
 
-            <h1 className="hero-h1 hero-h1--on-dark">
-              Market intelligence for disciplined Indian traders.
+            <h1 className="hero-h1">
+              Institutional Equity &amp; F&amp;O Research for Indian Traders.
             </h1>
 
-            <p className="hero-lead hero-lead--on-dark">
-              Actionable equity cash, index F&amp;O, MCX commodity, and private HNI research — structured with defined entry, target, and stop-loss levels.
+            <p className="hero-lead-center">
+              Data-backed stock cash, index derivatives, MCX commodities, and private HNI research — structured with defined entry, target, and stop-loss discipline across NSE &amp; BSE.
             </p>
 
-            <div className="hero-actions">
-              <button type="button" className="btn btn--brass" onClick={() => onNavigate('/pricing')}>
-                Explore Advisory Plans
+            <div className="hero-actions-center">
+              <button type="button" className="btn btn--primary btn--lg" onClick={() => onNavigate('/pricing')}>
+                Explore Advisory Plans <ArrowRight size={16} />
               </button>
-              <button type="button" className="hero-link-secondary" onClick={() => onNavigate('/investor-charter')}>
-                Verify SEBI Registration
+              <button type="button" className="btn btn--outline btn--lg" onClick={() => onNavigate('/investor-charter')}>
+                Verify SEBI &amp; Bank Details
               </button>
             </div>
 
-            <p className="hero-footnote">
-              Registered under {FIRM_IDENTITY.sebiEntityName} (Prop. {FIRM_IDENTITY.proprietorAndAnalyst}, {FIRM_IDENTITY.sebiRegNo}, BSE {FIRM_IDENTITY.bseEnlistmentNo}). {FIRM_IDENTITY.disclaimers.sidebar}
-            </p>
+            <div className="hero-trust-caption">
+              Registered Entity: <strong>{FIRM_IDENTITY.sebiEntityName}</strong> · Prop. {FIRM_IDENTITY.proprietorAndAnalyst} (IIT Kanpur) · {FIRM_IDENTITY.baslStatus} · {FIRM_IDENTITY.nismStatus}
+            </div>
           </motion.div>
 
+          {/* Reference-Inspired Floating Showcase Card */}
           <motion.div
-            initial={{ opacity: 0.94, y: 12 }}
+            initial={{ opacity: 0.95, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.06, ease: MARKET_EASE }}
+            transition={{ duration: 0.42, delay: 0.06, ease: MARKET_EASE }}
+            className="hero-showcase-card"
           >
-            <IndiaMarketGlobe />
+            <div className="showcase-tabs-bar" role="tablist" aria-label="Research Desk Showcase">
+              {SHOWCASE_DESKS.map((desk) => {
+                const isActive = desk.id === activeDeskId;
+                return (
+                  <button
+                    key={desk.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveDeskId(desk.id)}
+                    className={`showcase-pill ${isActive ? 'showcase-pill--active' : ''}`}
+                  >
+                    <span
+                      style={{
+                        width: 7,
+                        height: 7,
+                        borderRadius: '50%',
+                        background: isActive ? 'var(--accent-forest)' : 'var(--accent-brass)',
+                      }}
+                    />
+                    <span className="mono" style={{ fontSize: 11.5 }}>{desk.pill}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeDesk.id}
+                initial={{ opacity: 0.92 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0.92 }}
+                transition={{ duration: 0.18, ease: MARKET_EASE }}
+                className="showcase-grid"
+              >
+                {/* Left Pane: Methodology Structure Diagram (Strictly non-fabricated illustration) */}
+                <div className="showcase-chart-pane">
+                  <div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                      <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--ink-primary)' }}>
+                        {activeDesk.deskTitle} — Trade Structure Framework
+                      </div>
+                      <span className="badge badge--forest" style={{ fontSize: 11 }}>
+                        Risk-Defined Model
+                      </span>
+                    </div>
+                    <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 4 }}>
+                      {activeDesk.summary}
+                    </div>
+                  </div>
+
+                  <div style={{ margin: '6px 0 2px' }}>
+                    <svg
+                      viewBox="0 0 366 150"
+                      role="img"
+                      aria-label={`Illustrative structured entry, target, and stop-loss model for ${activeDesk.deskTitle}`}
+                      style={{ width: '100%', height: 152, display: 'block' }}
+                    >
+                      <defs>
+                        <linearGradient id={`grad-${activeDesk.id}`} x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#0D4433" stopOpacity="0.18" />
+                          <stop offset="100%" stopColor="#0D4433" stopOpacity="0.01" />
+                        </linearGradient>
+                      </defs>
+
+                      {/* Target Threshold Line */}
+                      <line
+                        x1="6"
+                        y1={activeDesk.targetY}
+                        x2="360"
+                        y2={activeDesk.targetY}
+                        stroke="#0D4433"
+                        strokeOpacity="0.28"
+                        strokeDasharray="4 4"
+                      />
+                      <text x="8" y={activeDesk.targetY - 5} fontSize="9.5" fill="#0D4433" fontWeight="600">
+                        Defined Target Zone
+                      </text>
+
+                      {/* Stop-Loss Invalidation Line */}
+                      <line
+                        x1="6"
+                        y1={activeDesk.stopY}
+                        x2="360"
+                        y2={activeDesk.stopY}
+                        stroke="#966F1D"
+                        strokeOpacity="0.38"
+                        strokeDasharray="3 4"
+                      />
+                      <text x="8" y={activeDesk.stopY + 12} fontSize="9.5" fill="#966F1D" fontWeight="600">
+                        Stop-Loss Invalidation Floor
+                      </text>
+
+                      <path d={activeDesk.fillPath} fill={`url(#grad-${activeDesk.id})`} />
+                      <path
+                        d={activeDesk.curvePath}
+                        fill="none"
+                        stroke="#0D4433"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </div>
+
+                  <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
+                    Illustrative trade framing diagram only · Past outcomes do not indicate future returns.
+                  </div>
+                </div>
+
+                {/* Right Pane: Verified Desk Parameters */}
+                <div className="showcase-side-pane">
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                      <span className="mono" style={{ fontSize: 10.5, letterSpacing: '0.07em', color: 'var(--ink-muted)', fontWeight: 600 }}>
+                        COVERED DESK SPEC
+                      </span>
+                      <span className="badge badge--forest" style={{ fontSize: 10.5, padding: '2px 8px' }}>
+                        SEBI {FIRM_IDENTITY.sebiRegNo}
+                      </span>
+                    </div>
+
+                    <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink-primary)', marginTop: 8 }}>
+                      {activeDesk.deskTitle}
+                    </div>
+                    <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 2 }}>
+                      {activeDesk.category}
+                    </div>
+
+                    <div style={{ marginTop: 14, display: 'grid', gap: 9, fontSize: 13, borderTop: '1px solid var(--rule)', paddingTop: 12 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                        <span style={{ color: 'var(--ink-muted)' }}>Risk Level</span>
+                        <span className={`badge ${activeDesk.risk === 'High' ? 'badge--high' : 'badge--very-high'}`} style={{ fontSize: 11, padding: '2px 9px' }}>
+                          {activeDesk.risk}
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                        <span style={{ color: 'var(--ink-muted)' }}>Horizon</span>
+                        <span style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>{activeDesk.horizon}</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                        <span style={{ color: 'var(--ink-muted)' }}>Cadence</span>
+                        <span className="mono" style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>{activeDesk.cadence}</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                        <span style={{ color: 'var(--ink-muted)' }}>Delivery</span>
+                        <span style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>{activeDesk.delivery}</span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                        <span style={{ color: 'var(--ink-muted)' }}>Regular Plan</span>
+                        <span className="mono" style={{ fontWeight: 700, color: 'var(--accent-forest)' }}>{activeDesk.entryFee}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="btn btn--soft btn--sm"
+                    style={{ width: '100%', justifyContent: 'space-between' }}
+                    onClick={() => onNavigate(`/services/${activeDesk.slug}`)}
+                  >
+                    <span>Inspect Desk Dossier</span>
+                    <ArrowRight size={14} />
+                  </button>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="showcase-footer-bar">
+              <span>
+                <strong>Verified Coverage:</strong> NSE Cash · NSE F&amp;O · BSE · MCX Bullions · Base Metals · Energy · NCDEX
+              </span>
+              <span className="mono" style={{ color: 'var(--accent-forest)', fontWeight: 600 }}>
+                Settlement A/c: {BANK_DETAILS.accountNumber} ({BANK_DETAILS.ifscCode})
+              </span>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* 2. STATUTORY KPI BAR & EXCHANGE STRIP */}
-      <section className="kpi-strip" aria-label="Regulatory Verification Summary">
-        <div className="container kpi-grid">
-          <div className="kpi-cell">
-            <div className="kpi-value">{FIRM_IDENTITY.sebiRegNo}</div>
-            <div className="kpi-label">SEBI Registered Research Analyst</div>
-          </div>
-          <div className="kpi-cell">
-            <div className="kpi-value">BSE #{FIRM_IDENTITY.bseEnlistmentNo}</div>
-            <div className="kpi-label">BASL Member &amp; NISM Certified</div>
-          </div>
-          <div className="kpi-cell">
-            <div className="kpi-value">8 Market Desks</div>
-            <div className="kpi-label">Equities, F&amp;O, MCX &amp; Private HNI</div>
-          </div>
-          <div className="kpi-cell">
-            <div className="kpi-value">24–48 Hrs</div>
-            <div className="kpi-label">Support Desk Response SLA</div>
+      {/* 2. 4-COLUMN REGULATORY VERIFICATION BAR (Floating Card directly under Hero) */}
+      <section className="trust-metrics-section" aria-label="Regulatory Verification Summary">
+        <div className="container">
+          <div className="trust-metrics-card">
+            <div className="trust-metric-cell">
+              <div className="trust-metric-value mono">{FIRM_IDENTITY.sebiRegNo}</div>
+              <div className="trust-metric-label">SEBI Registered Research Analyst</div>
+            </div>
+            <div className="trust-metric-cell">
+              <div className="trust-metric-value">BSE #{FIRM_IDENTITY.bseEnlistmentNo}</div>
+              <div className="trust-metric-label">BASL Member &amp; NISM Certified</div>
+            </div>
+            <div className="trust-metric-cell">
+              <div className="trust-metric-value">8 Market Desks</div>
+              <div className="trust-metric-label">Equities, F&amp;O, MCX &amp; Private HNI</div>
+            </div>
+            <div className="trust-metric-cell">
+              <div className="trust-metric-value">24–48 Hrs</div>
+              <div className="trust-metric-label">Desk &amp; Grievance SLA</div>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="exchange-rail">
-        <div className="container exchange-rail-inner">
-          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink-muted)' }}>
-            Covered Exchanges &amp; Segments
-          </span>
-          <div className="exchange-rail-items">
-            <span>NSE Cash</span>
-            <span style={{ opacity: 0.35 }}>·</span>
-            <span>NSE F&amp;O</span>
-            <span style={{ opacity: 0.35 }}>·</span>
-            <span>BSE</span>
-            <span style={{ opacity: 0.35 }}>·</span>
-            <span>MCX Bullions</span>
-            <span style={{ opacity: 0.35 }}>·</span>
-            <span>MCX Base Metals</span>
-            <span style={{ opacity: 0.35 }}>·</span>
-            <span>MCX Energy</span>
-            <span style={{ opacity: 0.35 }}>·</span>
-            <span>NCDEX</span>
-            <span style={{ opacity: 0.35 }}>·</span>
-            <span>HNI Mandates</span>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. TRADEZELLA-INSPIRED TABBED RESEARCH HUB (Open Editorial Layout) */}
-      <section className="band band--white">
+      {/* 3. ADVISORY STRATEGIES & COVERED SEGMENTS (3-Column Reference Cards + Filterable 8-Segment Directory) */}
+      <section className="band band--white" id="services">
         <div className="container">
           <RevealBlock>
-            <div style={{ maxWidth: '62ch', marginBottom: 24 }}>
-              <h2 className="section-heading">Four core disciplines. One research desk.</h2>
+            <div className="section-header-center">
+              <h2 className="section-heading">Advisory Desks Tailored to Your Trading Style</h2>
               <p className="section-lead">
-                Inspect each covered market workflow, delivery cadence, and subscription fee tier side by side.
+                Rigorous research workflows, clear entry-target-stop frameworks, and multi-asset execution guidance.
               </p>
             </div>
           </RevealBlock>
 
-          <div className="hub-tabs" role="tablist" aria-label="Research Disciplines">
-            {HUB_TABS.map((tab) => {
-              const active = tab.id === activeHubId;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveHubId(tab.id)}
-                  className={`hub-tab-btn ${active ? 'hub-tab-btn--active' : ''}`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="research-hub-tab"
-                      transition={{ duration: 0.24, ease: MARKET_EASE }}
-                      className="hub-tab-bg"
-                    />
-                  )}
-                  <span className="hub-tab-label">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeHub.id}
-              initial={{ opacity: 0.9, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0.9, y: -4 }}
-              transition={{ duration: 0.22, ease: MARKET_EASE }}
-              className="hub-open-split"
-            >
-              <div>
-                <h3 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 10px', lineHeight: 1.2 }}>
-                  {activeHub.title}
-                </h3>
-                <p style={{ margin: '0 0 18px', fontSize: 15.5, color: 'var(--ink-secondary)', lineHeight: 1.65 }}>
-                  {activeHub.summary}
-                </p>
-
-                <div style={{ display: 'grid', gap: 9 }}>
-                  {activeHub.bullets.map((b) => (
-                    <div key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: 9, fontSize: 14, color: 'var(--ink-primary)' }}>
-                      <CheckCircle2 size={16} style={{ color: 'var(--accent-forest)', marginTop: 3, flexShrink: 0 }} />
-                      <span>{b}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="spec-rows">
-                  <div className="spec-row">
-                    <span style={{ color: 'var(--ink-muted)' }}>Risk classification</span>
-                    <span className={`badge ${activeHub.risk === 'High' ? 'badge--high' : 'badge--very-high'}`}>
-                      {activeHub.risk}
-                    </span>
+          <div className="strategy-cards-grid">
+            {STRATEGY_CARDS.map((card, idx) => (
+              <div key={card.slug} className="strategy-card">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                    <h3 style={{ fontSize: 18, fontWeight: 700, margin: 0, color: 'var(--ink-primary)' }}>
+                      {card.title}
+                    </h3>
+                    <span className="badge badge--neutral">{card.tag}</span>
                   </div>
-                  <div className="spec-row">
-                    <span style={{ color: 'var(--ink-muted)' }}>Horizon &amp; frequency</span>
-                    <span style={{ fontWeight: 600 }}>{activeHub.horizon} · {activeHub.cadence}</span>
-                  </div>
-                  <div className="spec-row">
-                    <span style={{ color: 'var(--ink-muted)' }}>Regular (SMS)</span>
-                    <span className="mono" style={{ fontWeight: 600 }}>{activeHub.regularRate}</span>
-                  </div>
-                  <div className="spec-row">
-                    <span style={{ color: 'var(--ink-muted)' }}>Premium Executive Desk</span>
-                    <span className="mono" style={{ fontWeight: 600, color: 'var(--accent-forest)' }}>{activeHub.premiumRate}</span>
+                  <p style={{ margin: '10px 0 12px', fontSize: 13.5, color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
+                    {card.description}
+                  </p>
+                  <div style={{ fontSize: 12, color: 'var(--ink-muted)', fontWeight: 500 }}>
+                    {card.meta}
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                  <button type="button" className="btn btn--primary" onClick={() => onNavigate(`/services/${activeHub.slug}`)}>
-                    Inspect Desk Dossier
-                  </button>
-                  <button type="button" className="btn btn--outline" onClick={() => onSelectPlan(activeHub.title, 'Regular')}>
-                    Enquire Now
+                <div style={{ margin: '6px 0 2px' }}>
+                  <svg viewBox="0 0 268 56" preserveAspectRatio="none" role="presentation" style={{ width: '100%', height: 54, display: 'block' }}>
+                    <defs>
+                      <linearGradient id={`mini-grad-${idx}`} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#0D4433" stopOpacity="0.16" />
+                        <stop offset="100%" stopColor="#0D4433" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path d={`${card.path} L 268 56 L 0 56 Z`} fill={`url(#mini-grad-${idx})`} />
+                    <path d={card.path} fill="none" stroke="#0D4433" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                  </svg>
+                </div>
+
+                <div style={{ display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid var(--rule)', paddingTop: 10 }}>
+                  <button
+                    type="button"
+                    className="strategy-card-action"
+                    onClick={() => onNavigate(`/services/${card.slug}`)}
+                  >
+                    {card.cta} <ArrowRight size={14} />
                   </button>
                 </div>
               </div>
+            ))}
+          </div>
 
-              <figure className="photo-frame photo-frame--wide">
-                <img
-                  src={activeHub.image}
-                  srcSet={activeHub.srcSet}
-                  sizes="(max-width: 900px) 100vw, 50vw"
-                  width={1344}
-                  height={756}
-                  loading="eager"
-                  decoding="async"
-                  data-source="commissioned"
-                  data-subject={activeHub.id}
-                  alt={activeHub.alt}
-                />
-              </figure>
-            </motion.div>
-          </AnimatePresence>
+          {/* Complete 8-Segment Ledger Filterable Directory */}
+          <div style={{ marginTop: 48 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 18 }}>
+              <div>
+                <h3 style={{ fontSize: 21, fontWeight: 700, margin: 0, letterSpacing: '-0.02em' }}>
+                  All eight covered research segments
+                </h3>
+                <p style={{ margin: '4px 0 0', fontSize: 14, color: 'var(--ink-secondary)' }}>
+                  Inspect individual risk ratings, asset coverage, and base subscription tiers across NSE, BSE &amp; MCX.
+                </p>
+              </div>
+
+              <div className="filter-pills" role="group" aria-label="Filter Research Segments">
+                {[
+                  { id: 'all', label: 'All (8)' },
+                  { id: 'equities', label: 'Equities & F&O' },
+                  { id: 'commodities', label: 'Commodities' },
+                  { id: 'hni', label: 'Private HNI' },
+                ].map((pill) => (
+                  <button
+                    key={pill.id}
+                    type="button"
+                    onClick={() => setServiceFilter(pill.id as typeof serviceFilter)}
+                    className={`filter-pill ${serviceFilter === pill.id ? 'filter-pill--active' : ''}`}
+                  >
+                    {pill.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="data-table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Segment</th>
+                    <th className="hide-mobile">Category</th>
+                    <th className="hide-mobile">Key Coverage</th>
+                    <th>Risk Level</th>
+                    <th className="hide-sm">Entry Tier</th>
+                    <th style={{ textAlign: 'right' }}>Dossier</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredServices.map((svc) => (
+                    <tr key={svc.slug}>
+                      <td style={{ fontWeight: 700, color: 'var(--ink-primary)' }}>{svc.title}</td>
+                      <td className="hide-mobile" style={{ color: 'var(--ink-secondary)', whiteSpace: 'nowrap' }}>
+                        {svc.categoryLabel}
+                      </td>
+                      <td className="hide-mobile" style={{ color: 'var(--ink-secondary)', fontSize: 13.5, maxWidth: 340 }}>
+                        {svc.highlights.slice(0, 3).join(' · ')}
+                      </td>
+                      <td>
+                        <span className={`badge ${svc.riskLevel === 'High' ? 'badge--high' : 'badge--very-high'}`}>
+                          {svc.riskLevel}
+                        </span>
+                      </td>
+                      <td className="mono hide-sm" style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap' }}>
+                        {svc.startingPrice}
+                      </td>
+                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        <button
+                          type="button"
+                          onClick={() => onNavigate(`/services/${svc.slug}`)}
+                          className="btn btn--outline btn--sm"
+                        >
+                          View Scope
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 4. OPEN 3-STEP ONBOARDING & EXECUTION WORKFLOW (No nested boxes) */}
+      {/* 4. 4-STEP HORIZONTAL ONBOARDING WORKFLOW (Reference Numbered Timeline) */}
       <section className="band band--paper">
         <div className="container">
           <RevealBlock>
-            <div style={{ maxWidth: '60ch', marginBottom: 32 }}>
-              <h2 className="section-heading">How advisory onboarding and delivery work</h2>
+            <div className="section-header-center">
+              <h2 className="section-heading">Get Started in 4 Verified Steps</h2>
               <p className="section-lead">
-                Every subscription follows a clear regulatory sequence prior to trade alert activation.
+                Mandatory SEBI KYC verification and official Company settlement prior to research activation.
               </p>
             </div>
           </RevealBlock>
 
-          <div className="steps-open-grid">
-            <div className="step-column">
-              <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--accent-forest)', marginBottom: 6 }}>
-                1. KYC &amp; digital consent
+          <div className="steps-timeline">
+            {[
+              {
+                num: '01',
+                title: 'Complete PAN & KYC Consent',
+                desc: 'Verify PAN format, Aadhaar-matched name signature, and statutory disclosures online.',
+                action: 'Open Consent Form',
+                path: '/consent',
+              },
+              {
+                num: '02',
+                title: 'Choose Segment & Plan',
+                desc: 'Select Regular (SMS) or Premium (Executive Desk) subscription across NSE, BSE or MCX.',
+                action: 'Compare Plans',
+                path: '/pricing',
+              },
+              {
+                num: '03',
+                title: 'Remit to Company Account',
+                desc: `Pay strictly to ${BANK_DETAILS.bankName} A/c ${BANK_DETAILS.accountNumber} or ${BANK_DETAILS.upiId}.`,
+                action: 'Verify Bank Details',
+                path: '/bank-details',
+              },
+              {
+                num: '04',
+                title: 'Receive Research Alerts',
+                desc: 'Access 1–2 structured daily calls with explicit entry, target & stop-loss thresholds.',
+                action: 'Book Consultation',
+                path: '/contact',
+              },
+            ].map((step) => (
+              <div key={step.num} className="timeline-step">
+                <div className="timeline-badge">{step.num}</div>
+                <h3 style={{ fontSize: 15.5, fontWeight: 700, margin: '0 0 6px', color: 'var(--ink-primary)' }}>
+                  {step.title}
+                </h3>
+                <p style={{ margin: '0 0 12px', fontSize: 13, color: 'var(--ink-secondary)', lineHeight: 1.55, maxWidth: '28ch' }}>
+                  {step.desc}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(step.path)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    fontSize: 12.5,
+                    fontWeight: 600,
+                    color: 'var(--accent-forest)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {step.action} →
+                </button>
               </div>
-              <h3 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 10px' }}>
-                Verify identity and SEBI terms
-              </h3>
-              <p style={{ margin: '0 0 14px', fontSize: 14.5, color: 'var(--ink-secondary)', lineHeight: 1.65 }}>
-                Complete PAN format validation, Aadhaar-matched name signature, and mandatory SEBI risk disclosures online before onboarding.
-              </p>
-              <button type="button" className="btn btn--outline btn--sm" onClick={() => onNavigate('/consent')}>
-                Open Consent Form
-              </button>
-            </div>
-
-            <div className="step-column">
-              <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--accent-forest)', marginBottom: 6 }}>
-                2. Corporate settlement
-              </div>
-              <h3 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 10px' }}>
-                Pay strictly to Company Current Account
-              </h3>
-              <p style={{ margin: '0 0 14px', fontSize: 14.5, color: 'var(--ink-secondary)', lineHeight: 1.65 }}>
-                Remit subscription fees exclusively via NEFT, RTGS, IMPS, or Company UPI (<span className="mono">{BANK_DETAILS.upiId}</span>) to {BANK_DETAILS.accountHolder}.
-              </p>
-              <button type="button" className="btn btn--outline btn--sm" onClick={() => onNavigate('/bank-details')}>
-                Verify Bank Details
-              </button>
-            </div>
-
-            <div className="step-column">
-              <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--accent-forest)', marginBottom: 6 }}>
-                3. Defined setup alerts
-              </div>
-              <h3 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 10px' }}>
-                Receive entry, target &amp; stop-loss levels
-              </h3>
-              <p style={{ margin: '0 0 14px', fontSize: 14.5, color: 'var(--ink-secondary)', lineHeight: 1.65 }}>
-                Receive 1–2 researched calls daily via SMS (Regular) or direct executive voice/chat (Premium) with explicit risk limits.
-              </p>
-              <button type="button" className="btn btn--outline btn--sm" onClick={() => onNavigate('/pricing')}>
-                Compare Plan Tiers
-              </button>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. FTMO-INSPIRED ALIGNED SUBSCRIPTION TIER MATRIX */}
+      {/* 5. TRANSPARENT FIXED-FEE SUBSCRIPTION PLANS (Reference Highlighted Card Grid) */}
       <section className="band band--white">
         <div className="container">
           <RevealBlock>
-            <div style={{ maxWidth: '62ch', marginBottom: 26 }}>
-              <h2 className="section-heading">Subscription fee and tier comparison</h2>
+            <div className="section-header-center" style={{ marginBottom: 26 }}>
+              <h2 className="section-heading">Transparent, Fixed-Fee Subscription Plans</h2>
               <p className="section-lead">
-                Compare Regular (SMS) and Premium (Dedicated Executive Chat &amp; Voice) segments side by side across risk profile, horizon, and billing tenure.
+                Flat subscription fees. Zero commissions. Zero profit sharing. Strict SEBI Research Analyst compliance.
               </p>
             </div>
           </RevealBlock>
@@ -405,87 +597,8 @@ export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
         </div>
       </section>
 
-      {/* 6. FILTERABLE 8-SEGMENT LEDGER TABLE (Replaces 8 repetitive boxes) */}
-      <section className="band band--paper" id="services">
-        <div className="container">
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 24 }}>
-            <div style={{ maxWidth: 540 }}>
-              <h2 className="section-heading">All eight covered research segments</h2>
-              <p className="section-lead" style={{ marginTop: 8 }}>
-                Filter by asset class to review risk classification, horizon, entry tier, and full scope.
-              </p>
-            </div>
-
-            <div className="filter-pills" role="group" aria-label="Filter Research Segments">
-              {[
-                { id: 'all', label: 'All (8)' },
-                { id: 'equities', label: 'Equities & F&O' },
-                { id: 'commodities', label: 'Commodities' },
-                { id: 'hni', label: 'Private HNI' },
-              ].map((pill) => (
-                <button
-                  key={pill.id}
-                  type="button"
-                  onClick={() => setServiceFilter(pill.id as typeof serviceFilter)}
-                  className={`filter-pill ${serviceFilter === pill.id ? 'filter-pill--active' : ''}`}
-                >
-                  {pill.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="data-table-wrap">
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Segment</th>
-                  <th className="hide-mobile">Category</th>
-                  <th className="hide-mobile">Key Coverage</th>
-                  <th>Risk Level</th>
-                  <th className="hide-sm">Entry Tier</th>
-                  <th style={{ textAlign: 'right' }}>Dossier</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredServices.map((svc) => (
-                  <tr key={svc.slug}>
-                    <td style={{ fontWeight: 700, color: 'var(--ink-primary)' }}>
-                      {svc.title}
-                    </td>
-                    <td className="hide-mobile" style={{ color: 'var(--ink-secondary)', whiteSpace: 'nowrap' }}>
-                      {svc.categoryLabel}
-                    </td>
-                    <td className="hide-mobile" style={{ color: 'var(--ink-secondary)', fontSize: 13.5, maxWidth: 340 }}>
-                      {svc.highlights.slice(0, 3).join(' · ')}
-                    </td>
-                    <td>
-                      <span className={`badge ${svc.riskLevel === 'High' ? 'badge--high' : 'badge--very-high'}`}>
-                        {svc.riskLevel}
-                      </span>
-                    </td>
-                    <td className="mono hide-sm" style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap' }}>
-                      {svc.startingPrice}
-                    </td>
-                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate(`/services/${svc.slug}`)}
-                        className="btn btn--outline btn--sm"
-                      >
-                        View Scope
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PRINCIPAL CREDENTIALS, PRACTICE PRINCIPLES & MENTORSHIP */}
-      <section className="band band--white">
+      {/* 6. PRINCIPAL CREDENTIALS, PRACTICE PRINCIPLES & COMMISSIONED RESEARCH PHOTOGRAPHY */}
+      <section className="band band--paper">
         <div className="container split-2">
           <RevealBlock>
             <h2 className="section-heading">
@@ -498,17 +611,17 @@ export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
             <div className="principles-open-grid">
               {WHY_CHOOSE_US.map((item) => (
                 <div key={item.title}>
-                  <h3 style={{ fontSize: 16.5, fontWeight: 700, margin: '0 0 6px', color: 'var(--ink-primary)' }}>
+                  <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 5px', color: 'var(--ink-primary)' }}>
                     {item.title}
                   </h3>
-                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: 'var(--ink-secondary)' }}>
+                  <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: 'var(--ink-secondary)' }}>
                     {item.description}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <div style={{ marginTop: 26, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               <button type="button" className="btn btn--primary" onClick={() => onNavigate('/mentorship')}>
                 <GraduationCap size={17} /> Four-Stage Mentorship Program
               </button>
@@ -518,45 +631,43 @@ export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
             </div>
           </RevealBlock>
 
-          <RevealBlock delay={0.06} style={{ paddingTop: 8 }}>
+          <RevealBlock delay={0.05} style={{ paddingTop: 6 }}>
             <figure className="photo-frame photo-frame--feature">
               <img
-                src="./assets/images/desk-equities-charts.webp"
-                srcSet="./assets/images/desk-equities-charts-800.webp 800w, ./assets/images/desk-equities-charts.webp 1344w"
+                src="./assets/images/hero-market-desk.webp"
+                srcSet="./assets/images/hero-market-desk-800.webp 800w, ./assets/images/hero-market-desk.webp 1344w"
                 sizes="(max-width: 900px) 100vw, 48vw"
                 width={1344}
                 height={756}
                 loading="eager"
-                decoding="async"
+                decoding="sync"
                 data-source="commissioned"
-                data-subject="technical-price-action-charts"
-                alt="Technical market analysis display showing candlestick price action, support and resistance zones, and printed research sheets"
+                data-subject="institutional-research-desk"
+                alt="Sunlit Indian market research workstation overlooking modern financial district towers"
               />
             </figure>
           </RevealBlock>
         </div>
       </section>
 
-      {/* 8. VERIFIED CORPORATE BANKING & 4-TIER SEBI REDRESSAL BAND (Open Ruled Columns) */}
-      <section className="band band--forest">
+      {/* 7. VERIFIED CORPORATE BANKING & 4-TIER SEBI GRIEVANCE REDRESSAL (Clean White Cards on Soft Stone) */}
+      <section className="band band--white">
         <div className="container">
-          <div style={{ maxWidth: '64ch', marginBottom: 34 }}>
-            <h2 className="section-heading" style={{ color: '#FFFFFF' }}>
-              Verified settlement banking and SEBI grievance redressal
-            </h2>
-            <p style={{ marginTop: 12, color: 'var(--ink-on-dark-muted)', fontSize: 15.5, lineHeight: 1.65 }}>
-              Never remit fees to any personal savings account or individual UPI. Verify every transaction exclusively against our official Company Current Account and complete digital KYC consent prior to activation.
+          <div className="section-header-center" style={{ marginBottom: 34 }}>
+            <h2 className="section-heading">Verified Settlement Banking &amp; Grievance Redressal</h2>
+            <p className="section-lead">
+              Never remit subscription fees to any personal savings account or individual UPI. Verify every transaction strictly against our Company Current Account before completing KYC consent.
             </p>
           </div>
 
           <div className="split-2">
-            <div>
+            <div className="ledger-card" style={{ padding: 28 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                <Landmark size={20} style={{ color: 'var(--accent-brass-bright)' }} />
-                <span style={{ fontSize: 18, fontWeight: 700, color: '#FFFFFF' }}>Official Settlement Account</span>
+                <Landmark size={19} style={{ color: 'var(--accent-forest)' }} />
+                <span style={{ fontSize: 17.5, fontWeight: 700, color: 'var(--ink-primary)' }}>Official Settlement Account</span>
               </div>
 
-              <div style={{ display: 'grid', gap: 12, fontSize: 14, borderTop: '1px solid var(--rule-on-dark)', paddingTop: 14 }}>
+              <div style={{ display: 'grid', gap: 12, fontSize: 13.5, borderTop: '1px solid var(--rule)', paddingTop: 14 }}>
                 {[
                   { k: 'Account Holder', v: BANK_DETAILS.accountHolder },
                   { k: 'Bank & Branch', v: `${BANK_DETAILS.bankName} · ${BANK_DETAILS.homeBranch} (${BANK_DETAILS.accountType})` },
@@ -570,51 +681,51 @@ export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
                       display: 'flex',
                       justifyContent: 'space-between',
                       gap: 12,
-                      paddingBottom: 12,
-                      borderBottom: '1px solid var(--rule-on-dark)',
+                      paddingBottom: 11,
+                      borderBottom: '1px solid var(--rule)',
                     }}
                   >
-                    <span style={{ color: 'var(--ink-on-dark-muted)' }}>{item.k}</span>
-                    <span className={item.mono ? 'mono' : ''} style={{ fontWeight: 600, color: '#FFFFFF', textAlign: 'right' }}>
+                    <span style={{ color: 'var(--ink-muted)' }}>{item.k}</span>
+                    <span className={item.mono ? 'mono' : ''} style={{ fontWeight: 600, color: 'var(--ink-primary)', textAlign: 'right' }}>
                       {item.v}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div style={{ marginTop: 22, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                <button type="button" className="btn btn--brass btn--sm" onClick={() => onNavigate('/bank-details')}>
+              <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <button type="button" className="btn btn--primary btn--sm" onClick={() => onNavigate('/bank-details')}>
                   <Lock size={14} /> Verify Bank &amp; UPI
                 </button>
-                <button type="button" className="btn btn--outline-dark btn--sm" onClick={() => onNavigate('/consent')}>
+                <button type="button" className="btn btn--outline btn--sm" onClick={() => onNavigate('/consent')}>
                   <FileCheck2 size={14} /> Complete KYC Consent
                 </button>
               </div>
             </div>
 
-            <div>
+            <div className="ledger-card" style={{ padding: 28 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                <ShieldCheck size={20} style={{ color: 'var(--accent-brass-bright)' }} />
-                <span style={{ fontSize: 18, fontWeight: 700, color: '#FFFFFF' }}>Four-Tier Grievance Escalation</span>
+                <ShieldCheck size={19} style={{ color: 'var(--accent-forest)' }} />
+                <span style={{ fontSize: 17.5, fontWeight: 700, color: 'var(--ink-primary)' }}>Four-Tier Grievance Escalation</span>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 14, borderTop: '1px solid var(--rule-on-dark)', paddingTop: 14 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 13, borderTop: '1px solid var(--rule)', paddingTop: 14 }}>
                 {ESCALATION_MATRIX.map((step) => (
-                  <div key={step.step} style={{ paddingBottom: 12, borderBottom: '1px solid var(--rule-on-dark)' }}>
-                    <div style={{ fontSize: 13, color: 'var(--accent-brass-bright)', fontWeight: 700 }}>
+                  <div key={step.step} style={{ paddingBottom: 11, borderBottom: '1px solid var(--rule)' }}>
+                    <div style={{ fontSize: 12.5, color: 'var(--accent-forest)', fontWeight: 700 }}>
                       {step.step} — {step.role}
                     </div>
-                    <div style={{ fontSize: 14, color: '#FFFFFF', marginTop: 4, fontWeight: 500 }}>{step.contact}</div>
-                    <div style={{ fontSize: 12.5, color: 'var(--ink-on-dark-muted)', marginTop: 2 }}>{step.sla}</div>
+                    <div style={{ fontSize: 13.5, color: 'var(--ink-primary)', marginTop: 3, fontWeight: 500 }}>{step.contact}</div>
+                    <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 2 }}>{step.sla}</div>
                   </div>
                 ))}
               </div>
 
-              <div style={{ marginTop: 22, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-                <button type="button" className="btn btn--outline-dark btn--sm" onClick={() => onNavigate('/investor-charter')}>
+              <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <button type="button" className="btn btn--soft btn--sm" onClick={() => onNavigate('/investor-charter')}>
                   Investor Charter &amp; MITC
                 </button>
-                <button type="button" className="btn btn--outline-dark btn--sm" onClick={() => onNavigate('/complaint-board')}>
+                <button type="button" className="btn btn--soft btn--sm" onClick={() => onNavigate('/complaint-board')}>
                   Monthly Complaint Board
                 </button>
               </div>
@@ -623,15 +734,15 @@ export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
         </div>
       </section>
 
-      {/* 9. FAQs & CONSULTATION CLOSE */}
-      <section className="band band--white">
+      {/* 8. FAQs & CONSULTATION CLOSE */}
+      <section className="band band--paper">
         <div className="container split-2">
           <div>
             <h2 className="section-heading">Clarity before subscribing</h2>
             <p className="section-lead">
               Direct answers covering SEBI registration verification, plan transitions, market risk disclosures, and covered exchanges.
             </p>
-            <div style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <div className="faq-cta-row" style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               <button type="button" className="btn btn--primary" onClick={() => onNavigate('/contact')}>
                 Book Consultation
               </button>
@@ -641,11 +752,11 @@ export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid var(--rule)' }}>
+          <div className="ledger-card" style={{ padding: '6px 20px' }}>
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={item.q} className="accordion-item">
+                <div key={item.q} className="accordion-item" style={idx === FAQS.length - 1 ? { borderBottom: 'none' } : undefined}>
                   <button
                     type="button"
                     className="accordion-trigger"

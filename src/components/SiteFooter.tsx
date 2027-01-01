@@ -12,7 +12,7 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
               <div className="footer-seal">
                 <img
                   src="./assets/logo-emblem.png"
@@ -21,58 +21,58 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
                 />
               </div>
               <div>
-                <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.025em', color: '#FFFFFF', lineHeight: 1.15 }}>
-                  UncoverMarket<span style={{ color: 'var(--accent-brass-bright)' }}>Edge</span> Research
+                <div style={{ fontSize: 18, fontWeight: 700, letterSpacing: '-0.025em', color: 'var(--ink-primary)', lineHeight: 1.15 }}>
+                  UncoverMarket<span style={{ color: 'var(--accent-brass)' }}>Edge</span> Research
                 </div>
-                <div className="mono" style={{ fontSize: 11, color: 'var(--accent-brass-bright)', marginTop: 4 }}>
+                <div className="mono" style={{ fontSize: 11, color: 'var(--accent-forest)', marginTop: 3 }}>
                   SEBI Reg. No.: {FIRM_IDENTITY.sebiRegNo} · BSE {FIRM_IDENTITY.bseEnlistmentNo}
                 </div>
               </div>
             </div>
 
-            <p style={{ fontSize: 13.5, lineHeight: 1.65, color: 'var(--ink-on-dark-muted)', margin: '0 0 18px', maxWidth: '42ch' }}>
-              A SEBI-registered Research Analyst practice providing structured market intelligence and subscription research across equity, derivatives, commodity, and private HNI portfolios.
+            <p style={{ fontSize: 13.5, lineHeight: 1.6, color: 'var(--ink-secondary)', margin: '0 0 14px', maxWidth: '40ch' }}>
+              SEBI-registered Research Analyst practice delivering structured multi-asset market intelligence across Indian equities, derivatives, commodities, and HNI mandates.
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13, color: 'var(--ink-on-dark-muted)' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                <MapPin size={15} style={{ marginTop: 3, flexShrink: 0, color: 'var(--accent-brass-bright)' }} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12.5, color: 'var(--ink-secondary)' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 7 }}>
+                <MapPin size={14} style={{ marginTop: 3, flexShrink: 0, color: 'var(--accent-forest)' }} />
                 <span>{FIRM_IDENTITY.registeredAddress}</span>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                <Mail size={15} style={{ flexShrink: 0, color: 'var(--accent-brass-bright)' }} />
-                <a href={`mailto:${FIRM_IDENTITY.supportEmail}`} style={{ color: '#FFFFFF' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 7 }}>
+                <Mail size={14} style={{ flexShrink: 0, color: 'var(--accent-forest)' }} />
+                <a href={`mailto:${FIRM_IDENTITY.supportEmail}`} style={{ color: 'var(--ink-primary)', fontWeight: 500 }}>
                   {FIRM_IDENTITY.supportEmail}
                 </a>
-                <span style={{ opacity: 0.5 }}>·</span>
-                <a href={`mailto:${FIRM_IDENTITY.complianceEmail}`} style={{ color: '#FFFFFF' }}>
+                <span style={{ opacity: 0.45 }}>·</span>
+                <a href={`mailto:${FIRM_IDENTITY.complianceEmail}`} style={{ color: 'var(--ink-primary)', fontWeight: 500 }}>
                   {FIRM_IDENTITY.complianceEmail}
                 </a>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                <Phone size={15} style={{ flexShrink: 0, color: 'var(--accent-brass-bright)' }} />
-                <a href={FIRM_IDENTITY.phoneHref} className="mono" style={{ color: '#FFFFFF' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 7 }}>
+                <Phone size={14} style={{ flexShrink: 0, color: 'var(--accent-forest)' }} />
+                <a href={FIRM_IDENTITY.phoneHref} className="mono" style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>
                   {FIRM_IDENTITY.phoneDisplay}
                 </a>
-                <span style={{ opacity: 0.6 }}>({FIRM_IDENTITY.businessHours[0]})</span>
+                <span style={{ color: 'var(--ink-muted)' }}>({FIRM_IDENTITY.businessHours[0]})</span>
               </div>
             </div>
 
             <div
               style={{
-                marginTop: 18,
-                padding: '10px 14px',
-                borderRadius: 4,
-                border: '1px solid var(--rule-on-dark)',
-                background: 'rgba(255,255,255,0.04)',
+                marginTop: 14,
+                padding: '8px 12px',
+                borderRadius: 8,
+                border: '1px solid var(--rule)',
+                background: 'var(--bg-surface)',
                 fontSize: 11.5,
-                color: 'var(--ink-on-dark-muted)',
+                color: 'var(--ink-secondary)',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 8,
+                gap: 7,
               }}
             >
-              <ShieldCheck size={15} style={{ color: 'var(--accent-brass-bright)', flexShrink: 0 }} />
+              <ShieldCheck size={14} style={{ color: 'var(--accent-forest)', flexShrink: 0 }} />
               <span className="mono">
                 {FIRM_IDENTITY.sebiEntityName} (Prop. {FIRM_IDENTITY.proprietorAndAnalyst}) · {FIRM_IDENTITY.baslStatus} · {FIRM_IDENTITY.nismStatus}
               </span>
@@ -80,9 +80,7 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
           </div>
 
           <div>
-            <div className="mono" style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent-brass-bright)', marginBottom: 14 }}>
-              Research Desks
-            </div>
+            <div className="footer-col-title">Research Desks</div>
             {SERVICES.map((svc) => (
               <button
                 key={svc.slug}
@@ -96,9 +94,7 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
           </div>
 
           <div>
-            <div className="mono" style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent-brass-bright)', marginBottom: 14 }}>
-              Practice &amp; Onboarding
-            </div>
+            <div className="footer-col-title">Company &amp; Onboarding</div>
             {[
               { label: 'About Us', path: '/about' },
               { label: 'Regular Pricing (SMS)', path: '/pricing/regular' },
@@ -120,9 +116,7 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
           </div>
 
           <div>
-            <div className="mono" style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent-brass-bright)', marginBottom: 14 }}>
-              Regulatory &amp; Legal
-            </div>
+            <div className="footer-col-title">Legal &amp; Compliance</div>
             {[
               { label: 'Investor Charter & MITC', path: '/investor-charter' },
               { label: 'Complaint Board', path: '/complaint-board' },
@@ -143,12 +137,12 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
               </button>
             ))}
 
-            <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--rule-on-dark)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--rule)', display: 'flex', flexDirection: 'column', gap: 5 }}>
               <a
                 href="https://scores.gov.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: 12.5, color: '#F2DFAC', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--accent-forest)', display: 'inline-flex', alignItems: 'center', gap: 5 }}
               >
                 SEBI SCORES Portal <ExternalLink size={12} />
               </a>
@@ -156,7 +150,7 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
                 href="https://smartodr.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: 12.5, color: '#F2DFAC', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--accent-forest)', display: 'inline-flex', alignItems: 'center', gap: 5 }}
               >
                 SMART ODR Portal <ExternalLink size={12} />
               </a>
@@ -166,22 +160,20 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
 
         <div
           style={{
-            marginTop: 42,
-            paddingTop: 22,
-            borderTop: '1px solid var(--rule-on-dark)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            gap: 16,
-            fontSize: 12,
-            color: 'var(--ink-on-dark-muted)',
+            marginTop: 34,
+            paddingTop: 20,
+            borderTop: '1px solid var(--rule)',
+            textAlign: 'center',
+            fontSize: 11.5,
+            color: 'var(--ink-muted)',
+            lineHeight: 1.6,
           }}
         >
-          <div>
-            © 2026 {FIRM_IDENTITY.legalEntityName} · SEBI Research Analyst {FIRM_IDENTITY.sebiRegNo} ({FIRM_IDENTITY.sebiEntityName}). All rights reserved.
+          <div style={{ maxWidth: '105ch', margin: '0 auto 6px' }}>
+            SEBI Registration No.: <span className="mono">{FIRM_IDENTITY.sebiRegNo}</span> | BSE Enlistment No.: <span className="mono">{FIRM_IDENTITY.bseEnlistmentNo}</span> | Registered Name: {FIRM_IDENTITY.sebiEntityName} (Prop. {FIRM_IDENTITY.proprietorAndAnalyst}) | {FIRM_IDENTITY.disclaimers.topbar}
           </div>
-          <div style={{ maxWidth: '64ch', lineHeight: 1.5 }}>
-            {FIRM_IDENTITY.disclaimers.sidebar}
+          <div style={{ maxWidth: '105ch', margin: '0 auto' }}>
+            {FIRM_IDENTITY.disclaimers.sidebar} · © 2026 {FIRM_IDENTITY.legalEntityName}. All rights reserved.
           </div>
         </div>
       </div>

@@ -50,16 +50,18 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
       <div className="top-statutory-bar">
         <div className="container top-statutory-inner">
           <div className="top-statutory-warning">
-            <AlertTriangle size={14} strokeWidth={2} />
+            <AlertTriangle size={13} strokeWidth={2} style={{ color: 'var(--accent-brass)', flexShrink: 0 }} />
             <span>{FIRM_IDENTITY.disclaimers.topbar}</span>
           </div>
           <div className="top-statutory-meta">
-            <span>SEBI RA: {FIRM_IDENTITY.sebiRegNo} · BSE {FIRM_IDENTITY.bseEnlistmentNo}</span>
-            <a href={`mailto:${FIRM_IDENTITY.supportEmail}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Mail size={12} /> {FIRM_IDENTITY.supportEmail}
+            <span className="mono" style={{ fontSize: 11.5 }}>
+              SEBI RA: {FIRM_IDENTITY.sebiRegNo} · BSE {FIRM_IDENTITY.bseEnlistmentNo}
+            </span>
+            <a href={`mailto:${FIRM_IDENTITY.supportEmail}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <Mail size={13} style={{ flexShrink: 0 }} /> <span>{FIRM_IDENTITY.supportEmail}</span>
             </a>
-            <a href={FIRM_IDENTITY.phoneHref} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <Phone size={12} /> {FIRM_IDENTITY.phoneDisplay}
+            <a href={FIRM_IDENTITY.phoneHref} className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+              <Phone size={13} style={{ flexShrink: 0 }} /> <span>{FIRM_IDENTITY.phoneDisplay}</span>
             </a>
           </div>
         </div>
@@ -91,22 +93,6 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
           </button>
 
           <nav className="desktop-nav" aria-label="Primary Navigation">
-            <button
-              type="button"
-              onClick={() => go('/')}
-              className={`nav-link ${currentPath === '/' ? 'nav-link--active' : ''}`}
-            >
-              Overview
-            </button>
-
-            <button
-              type="button"
-              onClick={() => go('/about')}
-              className={`nav-link ${currentPath === '/about' ? 'nav-link--active' : ''}`}
-            >
-              About
-            </button>
-
             <div className="nav-item">
               <button
                 type="button"
@@ -117,7 +103,7 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
                 className={`nav-link ${currentPath.startsWith('/services') ? 'nav-link--active' : ''}`}
                 aria-expanded={servicesOpen}
               >
-                Services <ChevronDown size={14} />
+                Strategies &amp; Desks <ChevronDown size={14} />
               </button>
 
               <AnimatePresence>
@@ -245,11 +231,19 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
             >
               Bank Details
             </button>
+
+            <button
+              type="button"
+              onClick={() => go('/about')}
+              className={`nav-link ${currentPath === '/about' ? 'nav-link--active' : ''}`}
+            >
+              About Us
+            </button>
           </nav>
 
           <div className="header-actions">
             <button type="button" onClick={() => go('/consent')} className="btn btn--outline btn--sm">
-              Client Consent
+              Client KYC
             </button>
             <button type="button" onClick={() => go('/contact')} className="btn btn--primary btn--sm">
               Consult Desk
@@ -281,10 +275,10 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
                 Overview
               </button>
               <button type="button" className="mobile-drawer-link" onClick={() => go('/about')}>
-                About Firm
+                About Us
               </button>
               <button type="button" className="mobile-drawer-link" onClick={() => go('/services/stock-cash')}>
-                Services (All 8 Segments)
+                Strategies &amp; All 8 Segments
               </button>
               <button type="button" className="mobile-drawer-link" onClick={() => go('/pricing')}>
                 Pricing Plans (Regular &amp; Premium)

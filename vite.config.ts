@@ -12,7 +12,6 @@ export default defineConfig(({ command }) => ({
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
           'vendor-motion': ['framer-motion'],
-          'vendor-globe': ['cobe'],
           'vendor-icons': ['lucide-react'],
         },
       },

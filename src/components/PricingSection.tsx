@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Info, ShieldAlert, Clock, PhoneCall, Layers, Calendar } from 'lucide-react';
+import { Check, Info } from 'lucide-react';
 import { REGULAR_PLANS, PREMIUM_PLANS, FIRM_IDENTITY } from '../data/firmData';
 import { MARKET_EASE } from './MotionPrimitives';
 
@@ -23,14 +23,14 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
 
   return (
     <div>
+      {/* Centered Controls matching Reference Minimalist Filter Style */}
       <div
         style={{
           display: 'flex',
-          flexWrap: 'wrap',
+          flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 16,
-          marginBottom: 20,
+          gap: 12,
+          marginBottom: 34,
         }}
       >
         <div
@@ -39,10 +39,11 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
           style={{
             display: 'inline-flex',
             flexWrap: 'wrap',
-            border: '1px solid var(--rule-strong)',
-            borderRadius: 6,
-            background: 'var(--bg-surface)',
-            overflow: 'hidden',
+            justifyContent: 'center',
+            padding: 4,
+            border: '1px solid var(--rule)',
+            borderRadius: 'var(--radius-sm)',
+            background: 'var(--bg-paper)',
           }}
         >
           {(
@@ -61,8 +62,9 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
                 onClick={() => setTier(item.id)}
                 style={{
                   position: 'relative',
-                  padding: '10px 18px',
+                  padding: '9px 18px',
                   border: 'none',
+                  borderRadius: 6,
                   cursor: 'pointer',
                   fontSize: 13.5,
                   fontWeight: 600,
@@ -77,7 +79,8 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
                     style={{
                       position: 'absolute',
                       inset: 0,
-                      background: 'var(--bg-forest)',
+                      borderRadius: 6,
+                      background: 'var(--accent-forest)',
                       zIndex: 0,
                     }}
                   />
@@ -93,12 +96,13 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
             display: 'inline-flex',
             alignItems: 'center',
             gap: 8,
-            padding: '9px 14px',
+            padding: '7px 14px',
             background: 'var(--bg-surface)',
             border: '1px solid var(--rule)',
-            borderRadius: 6,
-            fontSize: 13,
+            borderRadius: 'var(--radius-pill)',
+            fontSize: 12.5,
             fontWeight: 500,
+            color: 'var(--ink-secondary)',
             cursor: 'pointer',
           }}
         >
@@ -106,251 +110,109 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
             type="checkbox"
             checked={showGstEstimate}
             onChange={(e) => setShowGstEstimate(e.target.checked)}
-            style={{ accentColor: 'var(--bg-forest)', width: 15, height: 15 }}
+            style={{ accentColor: 'var(--accent-forest)', width: 14, height: 14 }}
           />
           <span>Preview estimated total incl. 18% GST</span>
         </label>
       </div>
 
+      {/* Reference-Inspired Clean White Pricing Cards */}
       <div
-        className="ledger-card"
-        style={{
-          padding: '16px 20px',
-          marginBottom: 22,
-          background: tier === 'premium' ? 'var(--accent-brass-soft)' : 'var(--bg-forest-soft)',
-          borderColor: tier === 'premium' ? 'rgba(150, 111, 29, 0.35)' : 'rgba(13, 68, 51, 0.22)',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-        }}
+        className="pricing-cards-grid"
+        style={
+          plans.length > 4
+            ? { gridTemplateColumns: 'repeat(auto-fit, minmax(225px, 1fr))' }
+            : undefined
+        }
       >
-        <div style={{ fontSize: 14, color: 'var(--ink-primary)', fontWeight: 500 }}>
-          {tier === 'regular' ? (
-            <>
-              <strong>Regular (Basic) Tier:</strong> Entry-level research plans across major NSE &amp; MCX segments with real-time SMS alerts and disciplined stop-loss levels.
-            </>
-          ) : (
-            <>
-              <strong>Premium Desk Tier:</strong> Enhanced intraday &amp; dynamic BTST/STBT coverage with direct Chat &amp; Voice assistance from a dedicated executive.
-            </>
-          )}
-        </div>
-        <span className="badge badge--forest">
-          <Check size={12} /> 1–2 Calls / Day
-        </span>
-      </div>
-
-      {/* Desktop FTMO-Inspired Aligned Comparison Matrix */}
-      <div className="ftmo-matrix-scroll">
-        <div
-          className="ftmo-matrix-grid"
-          style={{ '--tier-cols': plans.length } as React.CSSProperties}
-        >
-          <div className="ftmo-labels-col" aria-hidden="true">
-            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-muted)' }}>
-              Plan Parameters
-            </div>
-            <div className="ftmo-metric-label">
-              <ShieldAlert size={15} style={{ color: 'var(--accent-forest)' }} />
-              <span>Risk Profile</span>
-            </div>
-            <div className="ftmo-metric-label">
-              <Clock size={15} style={{ color: 'var(--accent-forest)' }} />
-              <span>Trade Horizon</span>
-            </div>
-            <div className="ftmo-metric-label">
-              <Layers size={15} style={{ color: 'var(--accent-forest)' }} />
-              <span>Call Frequency</span>
-            </div>
-            <div className="ftmo-metric-label">
-              <PhoneCall size={15} style={{ color: 'var(--accent-forest)' }} />
-              <span>Delivery Mode</span>
-            </div>
-            <div className="ftmo-metric-label">
-              <Calendar size={15} style={{ color: 'var(--accent-forest)' }} />
-              <span>Monthly {showGstEstimate ? '(incl. GST)' : '(* +GST)'}</span>
-            </div>
-            <div className="ftmo-metric-label">
-              <Calendar size={15} style={{ color: 'var(--accent-forest)' }} />
-              <span>Quarterly {showGstEstimate ? '(incl. GST)' : '(* +GST)'}</span>
-            </div>
-            <div className="ftmo-metric-label" style={{ borderBottom: 'none' }}>
-              <Calendar size={15} style={{ color: 'var(--accent-forest)' }} />
-              <span>Half Yearly {showGstEstimate ? '(incl. GST)' : '(* +GST)'}</span>
-            </div>
-            <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>SEBI Reg. {FIRM_IDENTITY.sebiRegNo}</div>
-          </div>
-
-          {plans.map((row) => {
-            const isFeatured = row.service.includes('Options');
-            return (
-              <div
-                key={`${tier}-${row.service}`}
-                className={`ftmo-tier-card ${isFeatured ? 'ftmo-tier-card--featured' : ''}`}
-              >
-                <div className="ftmo-tier-head">
-                  {isFeatured && (
-                    <span
-                      style={{
-                        fontSize: 11.5,
-                        fontWeight: 700,
-                        color: 'var(--accent-brass-bright)',
-                        marginBottom: 4,
-                      }}
-                    >
-                      Popular Desk
-                    </span>
-                  )}
-                  <div style={{ fontWeight: 700, fontSize: 15.5, lineHeight: 1.25 }}>
-                    {row.service}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 12,
-                      marginTop: 4,
-                      color: isFeatured ? 'var(--ink-on-dark-muted)' : 'var(--ink-muted)',
-                    }}
-                  >
-                    {row.subtitle}
-                  </div>
-                </div>
-
-                <div className="ftmo-tier-cell">
-                  <span
-                    className={`badge ${row.risk === 'High' ? 'badge--high' : 'badge--very-high'}`}
-                    style={
-                      isFeatured
-                        ? {
-                            background: 'rgba(255, 255, 255, 0.12)',
-                            color: '#F2DFAC',
-                            borderColor: 'rgba(242, 223, 172, 0.3)',
-                          }
-                        : undefined
-                    }
-                  >
-                    {row.risk}
-                  </span>
-                </div>
-
-                <div className="ftmo-tier-cell" style={{ fontWeight: 500 }}>
-                  {row.duration}
-                </div>
-
-                <div className="ftmo-tier-cell mono" style={{ fontSize: 13 }}>
-                  {row.callsPerDay}
-                </div>
-
-                <div className="ftmo-tier-cell" style={{ fontSize: 12.5 }}>
-                  {row.delivery}
-                </div>
-
-                <div className="ftmo-tier-cell mono" style={{ fontWeight: 700, fontSize: 15.5 }}>
-                  {formatINR(row.monthly, showGstEstimate)}
-                  {!showGstEstimate && row.monthly !== null && (
-                    <span style={{ fontSize: 11, opacity: 0.72, marginLeft: 3 }}>*</span>
-                  )}
-                </div>
-
-                <div className="ftmo-tier-cell mono" style={{ fontWeight: 600, fontSize: 14.5 }}>
-                  {formatINR(row.quarterly, showGstEstimate)}
-                  {!showGstEstimate && row.quarterly !== null && (
-                    <span style={{ fontSize: 11, opacity: 0.72, marginLeft: 3 }}>*</span>
-                  )}
-                </div>
-
-                <div className="ftmo-tier-cell mono" style={{ fontWeight: 600, fontSize: 14.5, borderBottom: 'none' }}>
-                  {formatINR(row.halfYearly, showGstEstimate)}
-                  {!showGstEstimate && row.halfYearly !== null && (
-                    <span style={{ fontSize: 11, opacity: 0.72, marginLeft: 3 }}>*</span>
-                  )}
-                </div>
-
-                <div className="ftmo-tier-footer">
-                  <button
-                    type="button"
-                    className={`btn btn--sm ${isFeatured ? 'btn--brass' : 'btn--primary'}`}
-                    style={{ width: '100%' }}
-                    onClick={() => onSelectPlan(row.service, tier === 'regular' ? 'Regular' : 'Premium')}
-                  >
-                    Enquire Now
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Tablet & Mobile Clean Card Grid */}
-      <div className="ftmo-mobile-cards">
         {plans.map((row) => {
-          const isFeatured = row.service.includes('Options');
+          const isPopular = row.service === 'Stock / Index Options';
           return (
             <div
-              key={`mob-${tier}-${row.service}`}
-              className="ledger-card"
-              style={{
-                padding: 20,
-                background: isFeatured ? 'var(--bg-forest)' : 'var(--bg-surface)',
-                color: isFeatured ? '#FFFFFF' : 'var(--ink-primary)',
-                borderColor: isFeatured ? 'var(--accent-brass-bright)' : 'var(--rule)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: 14,
-              }}
+              key={`${tier}-${row.service}`}
+              className={`pricing-card ${isPopular ? 'pricing-card--popular' : ''}`}
             >
+              {isPopular && <span className="popular-pill">MOST POPULAR</span>}
+
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: 17 }}>{row.service}</div>
-                    <div style={{ fontSize: 12.5, color: isFeatured ? 'var(--ink-on-dark-muted)' : 'var(--ink-muted)' }}>
-                      {row.subtitle} · {row.delivery}
-                    </div>
-                  </div>
-                  <span
-                    className={`badge ${row.risk === 'High' ? 'badge--high' : 'badge--very-high'}`}
-                    style={
-                      isFeatured
-                        ? {
-                            background: 'rgba(255, 255, 255, 0.12)',
-                            color: '#F2DFAC',
-                            borderColor: 'rgba(242, 223, 172, 0.3)',
-                          }
-                        : undefined
-                    }
-                  >
-                    {row.risk}
-                  </span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                  <h3 style={{ fontSize: 16.5, fontWeight: 700, margin: 0, color: 'var(--ink-primary)', lineHeight: 1.25 }}>
+                    {row.service}
+                  </h3>
+                </div>
+                <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 3 }}>
+                  {row.subtitle}
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 16, paddingTop: 14, borderTop: isFeatured ? '1px solid var(--rule-on-dark)' : '1px solid var(--rule)' }}>
-                  <div>
-                    <div style={{ fontSize: 11, opacity: 0.75 }}>Monthly</div>
-                    <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>
+                <div style={{ marginTop: 18, paddingBottom: 14, borderBottom: '1px solid var(--rule)' }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
+                    <span className="mono" style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--ink-primary)' }}>
                       {formatINR(row.monthly, showGstEstimate)}
-                    </div>
+                    </span>
+                    <span style={{ fontSize: 13, color: 'var(--ink-muted)', fontWeight: 500 }}>
+                      {!showGstEstimate ? '* / mo' : ' / mo'}
+                    </span>
                   </div>
+                  <div style={{ fontSize: 11.5, color: 'var(--ink-muted)', marginTop: 4 }}>
+                    {showGstEstimate ? 'Estimated monthly total incl. 18% GST' : 'Base fee per month (+GST applicable)'}
+                  </div>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 12, paddingBottom: 14, borderBottom: '1px solid var(--rule)' }}>
                   <div>
-                    <div style={{ fontSize: 11, opacity: 0.75 }}>Quarterly</div>
-                    <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>
+                    <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>Quarterly</div>
+                    <div className="mono" style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
                       {formatINR(row.quarterly, showGstEstimate)}
+                      {!showGstEstimate && row.quarterly !== null ? '*' : ''}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: 11, opacity: 0.75 }}>Half Yearly</div>
-                    <div className="mono" style={{ fontWeight: 700, fontSize: 14 }}>
+                    <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>Half Yearly</div>
+                    <div className="mono" style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
                       {formatINR(row.halfYearly, showGstEstimate)}
+                      {!showGstEstimate && row.halfYearly !== null ? '*' : ''}
                     </div>
                   </div>
                 </div>
+
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    margin: '16px 0 0',
+                    padding: 0,
+                    display: 'grid',
+                    gap: 9,
+                    fontSize: 13,
+                    color: 'var(--ink-secondary)',
+                  }}
+                >
+                  <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Check size={14} style={{ color: 'var(--accent-forest)', flexShrink: 0 }} />
+                    <span>{row.callsPerDay} / Day Research Alerts</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Check size={14} style={{ color: 'var(--accent-forest)', flexShrink: 0 }} />
+                    <span>Horizon: {row.duration}</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Check size={14} style={{ color: 'var(--accent-forest)', flexShrink: 0 }} />
+                    <span>Delivery: {row.delivery}</span>
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Check size={14} style={{ color: 'var(--accent-forest)', flexShrink: 0 }} />
+                    <span>
+                      Risk Profile:{' '}
+                      <strong style={{ color: row.risk === 'High' ? 'var(--sem-high)' : 'var(--sem-very-high)' }}>
+                        {row.risk}
+                      </strong>
+                    </span>
+                  </li>
+                </ul>
               </div>
 
               <button
                 type="button"
-                className={`btn btn--sm ${isFeatured ? 'btn--brass' : 'btn--primary'}`}
+                className={`btn ${isPopular ? 'btn--primary' : 'btn--soft'}`}
                 style={{ width: '100%' }}
                 onClick={() => onSelectPlan(row.service, tier === 'regular' ? 'Regular' : 'Premium')}
               >
@@ -363,21 +225,21 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
 
       <div
         style={{
-          marginTop: 16,
+          marginTop: 18,
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 10,
+          justifyContent: 'center',
+          gap: 12,
           fontSize: 12.5,
           color: 'var(--ink-muted)',
+          textAlign: 'center',
         }}
       >
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <Info size={14} style={{ color: 'var(--accent-brass)' }} />
-          * Subject to regulatory limits and guidelines prescribed by SEBI (Research Analysts) Regulations, 2014. Prices exclude 18% GST unless preview toggle is enabled.
+          * Flat subscription fee subject to guidelines under SEBI (Research Analysts) Regulations, 2014 ({FIRM_IDENTITY.sebiRegNo}). {showGstEstimate ? 'GST estimate shown at 18%.' : 'Taxes (+18% GST) apply as statutory.'}
         </span>
-        <span className="mono">{FIRM_IDENTITY.sebiRegNo}</span>
       </div>
     </div>
   );
