@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import createGlobe, { type Arc, type Globe, type Marker } from 'cobe';
+import { motion } from 'framer-motion';
+import { MARKET_EASE } from './MotionPrimitives';
 
 interface HubPreset {
   id: string;
@@ -12,42 +14,41 @@ interface HubPreset {
 const HUB_PRESETS: HubPreset[] = [
   {
     id: 'india',
-    label: 'India Center',
+    label: 'India',
     subtitle: 'NSE · BSE · MCX Multi-Asset Hub',
     lat: 21.15,
     lon: 77.2,
   },
   {
     id: 'mumbai',
-    label: 'Mumbai · NSE / BSE',
+    label: 'Mumbai (NSE / BSE)',
     subtitle: '19.08° N, 72.88° E · Equity & Derivatives',
     lat: 19.076,
     lon: 72.8777,
   },
   {
     id: 'delhi',
-    label: 'Delhi · Regd. HQ',
-    subtitle: '28.61° N, 77.21° E · SEBI RA INH000026859',
+    label: 'Delhi (SEBI HQ)',
+    subtitle: '28.61° N, 77.21° E · INH000026859',
     lat: 28.6139,
     lon: 77.209,
   },
   {
     id: 'global',
-    label: 'Global MCX Link',
+    label: 'MCX Global Link',
     subtitle: 'COMEX · LME · OPEC Macro Correlation',
     lat: 24.5,
     lon: 48.0,
   },
 ];
 
-// Convert [lat, lon] to cobe phi/theta so that point faces the viewer cleanly
 const locationToAngles = (lat: number, lon: number): [number, number] => [
   Math.PI * 1.5 - (lon * Math.PI) / 180,
   Math.min(0.65, Math.max(-0.4, (lat * Math.PI) / 180 - 0.08)),
 ];
 
 const MARKET_MARKERS: Marker[] = [
-  { location: [19.076, 72.8777], size: 0.085, color: [0.96, 0.82, 0.36], id: 'mumbai' },
+  { location: [19.076, 72.8777], size: 0.09, color: [0.96, 0.82, 0.36], id: 'mumbai' },
   { location: [28.6139, 77.209], size: 0.075, color: [0.96, 0.82, 0.36], id: 'delhi' },
   { location: [23.1645, 72.6369], size: 0.055, color: [0.77, 0.61, 0.22], id: 'gift' },
   { location: [12.9716, 77.5946], size: 0.045, color: [0.45, 0.86, 0.66], id: 'bengaluru' },
@@ -120,19 +121,19 @@ export const IndiaMarketGlobe: React.FC = () => {
         phi: currentRef.current[0],
         theta: currentRef.current[1],
         dark: 1,
-        diffuse: 1.35,
-        scale: 1.04,
-        mapSamples: 14000,
-        mapBrightness: 7.2,
+        diffuse: 1.4,
+        scale: 1.06,
+        mapSamples: 16000,
+        mapBrightness: 7.5,
         mapBaseBrightness: 0.08,
         baseColor: [0.055, 0.22, 0.16],
         markerColor: [0.96, 0.82, 0.36],
         glowColor: [0.58, 0.48, 0.22],
         arcColor: [0.85, 0.68, 0.26],
-        arcWidth: 0.55,
+        arcWidth: 0.6,
         arcHeight: 0.28,
         markerElevation: 0.04,
-        opacity: 0.96,
+        opacity: 0.98,
         markers: MARKET_MARKERS,
         arcs: BASE_ARCS.map((arc) => ({ ...arc, progress: 1 })),
       });
@@ -161,7 +162,6 @@ export const IndiaMarketGlobe: React.FC = () => {
     const renderFrame = () => {
       if (globe && visibleRef.current && document.visibilityState === 'visible') {
         if (!reducedMotion && pointerDownXRef.current === null) {
-          // Gentle continuous rotation centered around India with subtle arc pulse
           autoSweepRef.current += 0.0022;
           arcTick = (arcTick + 0.007) % 1;
         }
@@ -211,22 +211,7 @@ export const IndiaMarketGlobe: React.FC = () => {
   const activeHub = HUB_PRESETS.find((h) => h.id === activeHubId) ?? HUB_PRESETS[0];
 
   return (
-    <div className="globe-stage">
-      <div className="globe-hud-top">
-        <div>
-          <div className="mono" style={{ fontSize: 11, color: '#E8C97A', fontWeight: 600 }}>
-            INDIA MARKET COVERAGE
-          </div>
-          <div style={{ fontSize: 14, fontWeight: 700, color: '#FFFFFF', marginTop: 2 }}>
-            {activeHub.label}
-          </div>
-        </div>
-        <span className="globe-live-badge mono">
-          <span className="globe-pulse-dot" aria-hidden="true" />
-          NSE · BSE · MCX
-        </span>
-      </div>
-
+    <div className="globe-unboxed">
       <div
         ref={containerRef}
         className="globe-canvas-wrap"
@@ -247,7 +232,7 @@ export const IndiaMarketGlobe: React.FC = () => {
         onPointerCancel={() => {
           pointerDownXRef.current = null;
         }}
-        aria-label="Interactive 3D globe highlighting Indian market exchanges in Mumbai, Delhi, GIFT City, and global commodity hubs"
+        aria-label="Interactive 3D globe centered on India linking Mumbai NSE/BSE, Delhi SEBI HQ, and global commodity exchanges"
       >
         {webglReady ? (
           <canvas
@@ -261,10 +246,10 @@ export const IndiaMarketGlobe: React.FC = () => {
           />
         ) : (
           <div className="globe-fallback">
-            <svg viewBox="0 0 240 240" width="220" height="220" aria-hidden="true">
-              <circle cx="120" cy="120" r="98" fill="#0B3326" stroke="#C59B38" strokeWidth="1.5" strokeOpacity="0.65" />
-              <ellipse cx="120" cy="120" rx="98" ry="38" fill="none" stroke="#BFD0C6" strokeWidth="0.8" strokeOpacity="0.28" />
-              <ellipse cx="120" cy="120" rx="44" ry="98" fill="none" stroke="#BFD0C6" strokeWidth="0.8" strokeOpacity="0.28" />
+            <svg viewBox="0 0 240 240" width="240" height="240" aria-hidden="true">
+              <circle cx="120" cy="120" r="102" fill="#0B3326" stroke="#C59B38" strokeWidth="1.5" strokeOpacity="0.65" />
+              <ellipse cx="120" cy="120" rx="102" ry="40" fill="none" stroke="#BFD0C6" strokeWidth="0.8" strokeOpacity="0.28" />
+              <ellipse cx="120" cy="120" rx="46" ry="102" fill="none" stroke="#BFD0C6" strokeWidth="0.8" strokeOpacity="0.28" />
               <path d="M108 118 Q132 76 164 98" fill="none" stroke="#C59B38" strokeWidth="1.6" />
               <path d="M108 118 Q72 86 58 104" fill="none" stroke="#45DB9F" strokeWidth="1.4" />
               <circle cx="108" cy="118" r="5" fill="#C59B38" />
@@ -274,22 +259,31 @@ export const IndiaMarketGlobe: React.FC = () => {
         )}
       </div>
 
-      <div className="globe-hud-bottom">
-        <div className="mono" style={{ fontSize: 11.5, color: '#BFD0C6', marginBottom: 10 }}>
-          {activeHub.subtitle}
-        </div>
-        <div className="globe-hub-pills" role="group" aria-label="Focus Exchange Coordinates">
-          {HUB_PRESETS.map((hub) => (
+      <div className="globe-nav-bar" role="group" aria-label="Focus Exchange Coordinates">
+        {HUB_PRESETS.map((hub) => {
+          const isActive = hub.id === activeHubId;
+          return (
             <button
               key={hub.id}
               type="button"
               onClick={() => setActiveHubId(hub.id)}
-              className={`globe-hub-pill ${hub.id === activeHubId ? 'globe-hub-pill--active' : ''}`}
+              className={`globe-hub-tab ${isActive ? 'globe-hub-tab--active' : ''}`}
             >
-              {hub.label}
+              <span>{hub.label}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="globe-hub-underline"
+                  transition={{ duration: 0.22, ease: MARKET_EASE }}
+                  className="globe-hub-indicator"
+                />
+              )}
             </button>
-          ))}
-        </div>
+          );
+        })}
+      </div>
+
+      <div className="mono" style={{ fontSize: 11.5, color: '#BFD0C6', marginTop: 8, textAlign: 'center' }}>
+        {activeHub.subtitle}
       </div>
     </div>
   );

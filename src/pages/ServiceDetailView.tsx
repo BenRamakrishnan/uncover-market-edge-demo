@@ -58,7 +58,7 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                 sizes="(max-width: 900px) 100vw, 62vw"
                 width={1344}
                 height={756}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 data-source="commissioned"
                 data-subject={service.slug}
@@ -86,7 +86,7 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                   <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--accent-forest)' }}>
                     {service.categoryLabel}
                   </div>
-                  <h1 className="display-serif" style={{ fontSize: 'clamp(1.9rem, 3vw, 2.5rem)', fontWeight: 600, margin: 0, lineHeight: 1.15 }}>
+                  <h1 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.4rem)', fontWeight: 700, letterSpacing: '-0.025em', margin: 0, lineHeight: 1.15 }}>
                     {service.title}
                   </h1>
                 </div>

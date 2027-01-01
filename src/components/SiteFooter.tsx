@@ -21,7 +21,7 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
                 />
               </div>
               <div>
-                <div className="display-serif" style={{ fontSize: 22, fontWeight: 600, color: '#FFFFFF', lineHeight: 1.15 }}>
+                <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.025em', color: '#FFFFFF', lineHeight: 1.15 }}>
                   UncoverMarket<span style={{ color: 'var(--accent-brass-bright)' }}>Edge</span> Research
                 </div>
                 <div className="mono" style={{ fontSize: 11, color: 'var(--accent-brass-bright)', marginTop: 4 }}>

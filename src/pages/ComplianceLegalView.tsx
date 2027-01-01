@@ -66,7 +66,7 @@ export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) 
                     SEBI Research Analyst Investor Charter (Standard Format)
                   </span>
                 </div>
-                <h2 className="display-serif" style={{ fontSize: 28, fontWeight: 500, margin: '0 0 14px' }}>
+                <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', margin: '0 0 14px' }}>
                   Vision, Mission &amp; Investor Responsibilities
                 </h2>
                 <div style={{ display: 'grid', gap: 14, fontSize: 14.5, color: 'var(--ink-secondary)', lineHeight: 1.7 }}>
@@ -195,7 +195,7 @@ export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) 
 
           {activeTab === 'disclosure' && (
             <div className="ledger-card" style={{ padding: 30, display: 'grid', gap: 18 }}>
-              <h2 className="display-serif" style={{ fontSize: 28, margin: 0 }}>Regulatory &amp; Conflict Disclosures</h2>
+              <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', margin: 0 }}>Regulatory &amp; Conflict Disclosures</h2>
               <div>
                 <h3 style={{ fontSize: 16.5, margin: '0 0 6px' }}>1. Regulatory Status</h3>
                 <p style={{ margin: 0, fontSize: 14.5, color: 'var(--ink-secondary)', lineHeight: 1.7 }}>
@@ -219,7 +219,7 @@ export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) 
 
           {activeTab === 'disclaimer' && (
             <div className="ledger-card" style={{ padding: 30, display: 'grid', gap: 16 }}>
-              <h2 className="display-serif" style={{ fontSize: 28, margin: 0 }}>Statutory SEBI Disclaimer</h2>
+              <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', margin: 0 }}>Statutory SEBI Disclaimer</h2>
               <p style={{ margin: 0, fontSize: 15, color: 'var(--ink-secondary)', lineHeight: 1.7 }}>
                 {FIRM_IDENTITY.disclaimers.topbar} {FIRM_IDENTITY.disclaimers.sidebar}
               </p>
@@ -231,7 +231,7 @@ export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) 
 
           {activeTab === 'privacy-policy' && (
             <div className="ledger-card" style={{ padding: 30, display: 'grid', gap: 14 }}>
-              <h2 className="display-serif" style={{ fontSize: 28, margin: 0 }}>Privacy Policy</h2>
+              <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', margin: 0 }}>Privacy Policy</h2>
               <p style={{ margin: 0, fontSize: 14.5, color: 'var(--ink-secondary)', lineHeight: 1.7 }}>
                 {FIRM_IDENTITY.legalEntityName} respects client confidentiality. Personal identification, PAN, and contact details collected during KYC onboarding or subscription inquiries will never be sold or rented to third parties without explicit consent and are used solely to deliver subscribed research services and statutory compliance reporting.
               </p>
@@ -243,7 +243,7 @@ export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) 
 
           {activeTab === 'terms-conditions' && (
             <div className="ledger-card" style={{ padding: 30, display: 'grid', gap: 14 }}>
-              <h2 className="display-serif" style={{ fontSize: 28, margin: 0 }}>Terms &amp; Conditions</h2>
+              <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', margin: 0 }}>Terms &amp; Conditions</h2>
               <p style={{ margin: 0, fontSize: 14.5, color: 'var(--ink-secondary)', lineHeight: 1.7 }}>
                 Access to research services of {FIRM_IDENTITY.brandName} ({FIRM_IDENTITY.sebiEntityName}) is governed by applicable Indian law and SEBI (Research Analysts) Regulations, 2014. While reasonable care is exercised in preparing research intelligence, market conditions fluctuate rapidly and no warranty of timeliness or profit is implied.
               </p>
@@ -255,7 +255,7 @@ export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) 
 
           {activeTab === 'refund-policy' && (
             <div className="ledger-card" style={{ padding: 30, display: 'grid', gap: 14 }}>
-              <h2 className="display-serif" style={{ fontSize: 28, margin: 0 }}>Refund &amp; Cancellation Policy</h2>
+              <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', margin: 0 }}>Refund &amp; Cancellation Policy</h2>
               <div style={{ padding: 16, background: 'var(--sem-very-high-bg)', border: '1px solid rgba(154,41,28,0.25)', borderRadius: 4, color: 'var(--sem-very-high)', fontWeight: 600, fontSize: 14.5 }}>
                 All sales are final. There will be NO refunds or cancellations once a subscription is activated.
               </div>

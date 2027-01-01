@@ -13,10 +13,10 @@ interface RevealProps {
 export const RevealBlock: React.FC<RevealProps> = ({ children, delay = 0, className, style }) => {
   return (
     <motion.div
-      initial={{ opacity: 0.01, y: 14 }}
+      initial={{ opacity: 1, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.42, delay, ease: MARKET_EASE }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.38, delay, ease: MARKET_EASE }}
       className={className}
       style={style}
     >
@@ -34,14 +34,14 @@ interface StaggerGridProps {
 export const StaggerGrid: React.FC<StaggerGridProps> = ({ children, className, style }) => {
   return (
     <motion.div
-      initial="hidden"
+      initial="visible"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.06 }}
+      viewport={{ once: true, amount: 0.05 }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.055,
+            staggerChildren: 0.05,
           },
         },
       }}
@@ -61,11 +61,11 @@ export const StaggerItem: React.FC<{ children: React.ReactNode; className?: stri
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0.01, y: 12 },
+        hidden: { opacity: 1, y: 8 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.36, ease: MARKET_EASE },
+          transition: { duration: 0.32, ease: MARKET_EASE },
         },
       }}
       className={className}

@@ -32,7 +32,7 @@ export const MentorshipView: React.FC<Props> = ({ onSelectPlan }) => {
               sizes="(max-width: 900px) 100vw, 48vw"
               width={1344}
               height={756}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               data-source="commissioned"
               data-subject="mentorship-advisory-room"

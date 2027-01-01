@@ -33,7 +33,7 @@ export const AboutView: React.FC<Props> = ({ onNavigate }) => {
               sizes="(max-width: 900px) 100vw, 48vw"
               width={1344}
               height={756}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               data-source="commissioned"
               data-subject="institutional-research-desk"
@@ -49,7 +49,7 @@ export const AboutView: React.FC<Props> = ({ onNavigate }) => {
             <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--accent-forest)' }}>
               Principal &amp; Research Analyst Record
             </div>
-            <h2 className="display-serif" style={{ fontSize: 28, fontWeight: 600, margin: '8px 0 6px' }}>
+            <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.02em', margin: '8px 0 6px' }}>
               {FIRM_IDENTITY.proprietorAndAnalyst}
             </h2>
             <div style={{ fontSize: 14, color: 'var(--ink-muted)', marginBottom: 18 }}>
@@ -133,7 +133,7 @@ export const AboutView: React.FC<Props> = ({ onNavigate }) => {
             }}
           >
             <div>
-              <h3 className="display-serif" style={{ fontSize: 28, fontWeight: 600, margin: 0 }}>
+              <h3 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', margin: 0 }}>
                 Ready to Start Your Research Journey?
               </h3>
               <p style={{ margin: '6px 0 0', color: 'var(--ink-on-dark-muted)', fontSize: 14.5 }}>

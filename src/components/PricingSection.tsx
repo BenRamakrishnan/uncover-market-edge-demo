@@ -149,8 +149,8 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
           style={{ '--tier-cols': plans.length } as React.CSSProperties}
         >
           <div className="ftmo-labels-col" aria-hidden="true">
-            <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink-muted)' }}>
-              PLAN PARAMETERS
+            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-muted)' }}>
+              Plan Parameters
             </div>
             <div className="ftmo-metric-label">
               <ShieldAlert size={15} style={{ color: 'var(--accent-forest)' }} />
@@ -193,15 +193,14 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
                 <div className="ftmo-tier-head">
                   {isFeatured && (
                     <span
-                      className="mono"
                       style={{
-                        fontSize: 10.5,
+                        fontSize: 11.5,
                         fontWeight: 700,
                         color: 'var(--accent-brass-bright)',
                         marginBottom: 4,
                       }}
                     >
-                      POPULAR DESK
+                      Popular Desk
                     </span>
                   )}
                   <div style={{ fontWeight: 700, fontSize: 15.5, lineHeight: 1.25 }}>
