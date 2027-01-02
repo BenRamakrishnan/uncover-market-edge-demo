@@ -38,7 +38,7 @@ export const BankDetailsView: React.FC<Props> = ({ onNavigate }) => {
       </section>
 
       <section className="band band--white">
-        <div className="container split-2">
+        <div className="container split-2 split-2--top">
           <div>
             <div
               className="ledger-card"
@@ -111,7 +111,7 @@ export const BankDetailsView: React.FC<Props> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div className="sticky-side-col" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             <div className="ledger-card" style={{ padding: 26, background: 'var(--bg-paper)' }}>
               <div className="mono" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--accent-forest)', marginBottom: 8 }}>
                 Transfer Timings &amp; Confirmation

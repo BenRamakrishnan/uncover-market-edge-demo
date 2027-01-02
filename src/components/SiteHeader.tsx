@@ -129,35 +129,37 @@ export const SiteHeader: React.FC<Props> = ({ currentPath, onNavigate }) => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.16, ease: MARKET_EASE }}
-                    className="nav-dropdown"
+                    className="nav-dropdown nav-dropdown--services"
                     role="menu"
                   >
-                    <div style={{ padding: '6px 10px 8px', borderBottom: '1px solid var(--rule)', marginBottom: 4 }}>
+                    <div style={{ padding: '4px 10px 8px', borderBottom: '1px solid var(--rule)', marginBottom: 6 }}>
                       <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink-muted)' }}>
                         Eight Covered Market Segments
                       </div>
                     </div>
-                    {SERVICES.map((svc) => (
-                      <button
-                        key={svc.slug}
-                        type="button"
-                        onClick={() => go(`/services/${svc.slug}`)}
-                        className="nav-dropdown-item"
-                        role="menuitem"
-                      >
-                        <span style={{ color: 'var(--accent-forest)', marginTop: 2 }}>
-                          <ServiceIcon name={svc.iconName} size={17} />
-                        </span>
-                        <span>
-                          <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
-                            {svc.title}
+                    <div className="nav-dropdown-grid">
+                      {SERVICES.map((svc) => (
+                        <button
+                          key={svc.slug}
+                          type="button"
+                          onClick={() => go(`/services/${svc.slug}`)}
+                          className="nav-dropdown-item"
+                          role="menuitem"
+                        >
+                          <span style={{ color: 'var(--accent-forest)', marginTop: 2, flexShrink: 0 }}>
+                            <ServiceIcon name={svc.iconName} size={17} />
                           </span>
-                          <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-muted)' }}>
-                            {svc.categoryLabel} · Risk: {svc.riskLevel}
+                          <span>
+                            <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
+                              {svc.title}
+                            </span>
+                            <span style={{ display: 'block', fontSize: 11.5, color: 'var(--ink-muted)' }}>
+                              {svc.categoryLabel} · Risk: {svc.riskLevel}
+                            </span>
                           </span>
-                        </span>
-                      </button>
-                    ))}
+                        </button>
+                      ))}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

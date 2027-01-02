@@ -111,45 +111,119 @@ export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) 
                 </p>
               </div>
 
-              <div className="data-table-wrap">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Sr.</th>
-                      <th>Received From</th>
-                      <th>Pending Last Month</th>
-                      <th>Received</th>
-                      <th>Resolved*</th>
-                      <th>Total Pending#</th>
-                      <th>Pending &gt; 3 Months</th>
-                      <th>Avg Resolution (Days)^</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {COMPLAINT_BOARD_TEMPLATE.map((row, idx) => (
-                      <tr key={row.source}>
-                        <td className="mono">{idx + 1}</td>
-                        <td style={{ fontWeight: 500 }}>{row.source}</td>
-                        <td className="mono">{row.pendingPrev}</td>
-                        <td className="mono">{row.received}</td>
-                        <td className="mono">{row.resolved}</td>
-                        <td className="mono">{row.totalPending}</td>
-                        <td className="mono">{row.pendingOver3M}</td>
-                        <td className="mono">{row.avgDays}</td>
+              <div>
+                <div className="data-table-wrap complaint-table-desktop">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Sr.</th>
+                        <th>Received From</th>
+                        <th>Pending Last Month</th>
+                        <th>Received</th>
+                        <th>Resolved*</th>
+                        <th>Total Pending#</th>
+                        <th>Pending &gt; 3 Months</th>
+                        <th>Avg Resolution (Days)^</th>
                       </tr>
-                    ))}
-                    <tr style={{ background: 'var(--bg-paper)', fontWeight: 600 }}>
-                      <td />
-                      <td>Grand Total</td>
-                      <td className="mono">0</td>
-                      <td className="mono">0</td>
-                      <td className="mono">0</td>
-                      <td className="mono">0</td>
-                      <td className="mono">0</td>
-                      <td className="mono">0</td>
-                    </tr>
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {COMPLAINT_BOARD_TEMPLATE.map((row, idx) => (
+                        <tr key={row.source}>
+                          <td className="mono">{idx + 1}</td>
+                          <td style={{ fontWeight: 500 }}>{row.source}</td>
+                          <td className="mono">{row.pendingPrev}</td>
+                          <td className="mono">{row.received}</td>
+                          <td className="mono">{row.resolved}</td>
+                          <td className="mono">{row.totalPending}</td>
+                          <td className="mono">{row.pendingOver3M}</td>
+                          <td className="mono">{row.avgDays}</td>
+                        </tr>
+                      ))}
+                      <tr style={{ background: 'var(--bg-paper)', fontWeight: 600 }}>
+                        <td />
+                        <td>Grand Total</td>
+                        <td className="mono">0</td>
+                        <td className="mono">0</td>
+                        <td className="mono">0</td>
+                        <td className="mono">0</td>
+                        <td className="mono">0</td>
+                        <td className="mono">0</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="complaint-cards-mobile" aria-label="Monthly Complaint Summary Cards">
+                  {COMPLAINT_BOARD_TEMPLATE.map((row, idx) => (
+                    <div key={row.source} className="complaint-mobile-card">
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                        <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--ink-primary)' }}>{row.source}</div>
+                        <span className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>#{idx + 1}</span>
+                      </div>
+                      <div className="complaint-mobile-metrics">
+                        <div>
+                          <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Pending Last Month</div>
+                          <div className="mono" style={{ fontSize: 14, fontWeight: 600 }}>{row.pendingPrev}</div>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Received</div>
+                          <div className="mono" style={{ fontSize: 14, fontWeight: 600 }}>{row.received}</div>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Resolved*</div>
+                          <div className="mono" style={{ fontSize: 14, fontWeight: 600 }}>{row.resolved}</div>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Total Pending#</div>
+                          <div className="mono" style={{ fontSize: 14, fontWeight: 600 }}>{row.totalPending}</div>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Pending &gt; 3 Months</div>
+                          <div className="mono" style={{ fontSize: 14, fontWeight: 600 }}>{row.pendingOver3M}</div>
+                        </div>
+                        <div>
+                          <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Avg Resolution (Days)^</div>
+                          <div className="mono" style={{ fontSize: 14, fontWeight: 600 }}>{row.avgDays}</div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                  <div className="complaint-mobile-card complaint-mobile-card--total">
+                    <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--ink-primary)' }}>Grand Total</div>
+                    <div className="complaint-mobile-metrics">
+                      <div>
+                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Pending Last Month</div>
+                        <div className="mono" style={{ fontSize: 14, fontWeight: 700 }}>0</div>
+                      </div>
+                      <div>
+                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Received</div>
+                        <div className="mono" style={{ fontSize: 14, fontWeight: 700 }}>0</div>
+                      </div>
+                      <div>
+                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Resolved*</div>
+                        <div className="mono" style={{ fontSize: 14, fontWeight: 700 }}>0</div>
+                      </div>
+                      <div>
+                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Total Pending#</div>
+                        <div className="mono" style={{ fontSize: 14, fontWeight: 700 }}>0</div>
+                      </div>
+                      <div>
+                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Pending &gt; 3 Months</div>
+                        <div className="mono" style={{ fontSize: 14, fontWeight: 700 }}>0</div>
+                      </div>
+                      <div>
+                        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Avg Resolution (Days)^</div>
+                        <div className="mono" style={{ fontSize: 14, fontWeight: 700 }}>0</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="complaint-footnotes">
+                  <div><strong>*</strong> Includes complaints of previous months resolved in the current month.</div>
+                  <div><strong>#</strong> Includes total complaints pending as on the last day of the month.</div>
+                  <div><strong>^</strong> Average resolution time is the total time taken to resolve each complaint (in days) during the current month.</div>
+                </div>
               </div>
 
               <div className="ledger-card" style={{ padding: 24 }}>

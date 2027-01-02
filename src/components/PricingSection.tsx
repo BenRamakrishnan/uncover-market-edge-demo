@@ -118,11 +118,10 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
 
       {/* Reference-Inspired Clean White Pricing Cards */}
       <div
-        className="pricing-cards-grid"
-        style={
+        className={
           plans.length > 4
-            ? { gridTemplateColumns: 'repeat(auto-fit, minmax(225px, 1fr))' }
-            : undefined
+            ? 'pricing-cards-grid pricing-cards-grid--premium'
+            : 'pricing-cards-grid'
         }
       >
         {plans.map((row) => {
@@ -135,13 +134,15 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
               {isPopular && <span className="popular-pill">MOST POPULAR</span>}
 
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                  <h3 style={{ fontSize: 16.5, fontWeight: 700, margin: 0, color: 'var(--ink-primary)', lineHeight: 1.25 }}>
-                    {row.service}
-                  </h3>
-                </div>
-                <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 3 }}>
-                  {row.subtitle}
+                <div className="pricing-card-head">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                    <h3 style={{ fontSize: 16.5, fontWeight: 700, margin: 0, color: 'var(--ink-primary)', lineHeight: 1.25 }}>
+                      {row.service}
+                    </h3>
+                  </div>
+                  <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 3 }}>
+                    {row.subtitle}
+                  </div>
                 </div>
 
                 <div style={{ marginTop: 18, paddingBottom: 14, borderBottom: '1px solid var(--rule)' }}>

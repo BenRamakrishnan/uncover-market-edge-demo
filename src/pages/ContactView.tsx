@@ -44,7 +44,7 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
       </section>
 
       <section className="band band--white">
-        <div className="container split-2">
+        <div className="container split-2 split-2--top">
           <div className="ledger-card" style={{ padding: 30 }}>
             {sent ? (
               <div>

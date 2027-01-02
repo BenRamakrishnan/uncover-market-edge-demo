@@ -45,9 +45,9 @@ export const ConsentView: React.FC = () => {
       </section>
 
       <section className="band band--white">
-        <div className="container split-2">
+        <div className="container split-2 split-2--top consent-split">
           {/* Embedded Terms & Conditions */}
-          <div className="ledger-card" style={{ padding: 28, background: 'var(--bg-paper)' }}>
+          <div id="statutory-terms" className="ledger-card consent-terms-col" style={{ padding: 28, background: 'var(--bg-paper)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
               <ShieldCheck size={18} style={{ color: 'var(--accent-forest)' }} />
               <span className="mono" style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: '0.09em', color: 'var(--accent-forest)' }}>
@@ -72,7 +72,7 @@ export const ConsentView: React.FC = () => {
           </div>
 
           {/* Interactive Digital Consent Form */}
-          <div className="ledger-card" style={{ padding: 30 }}>
+          <div className="ledger-card consent-form-col" style={{ padding: 30 }}>
             {submittedRef ? (
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--sem-gain)', fontWeight: 700, fontSize: 18 }}>
@@ -98,9 +98,28 @@ export const ConsentView: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                  <FileCheck2 size={18} style={{ color: 'var(--accent-forest)' }} />
-                  <h2 style={{ fontSize: 19, fontWeight: 600, margin: 0 }}>Digital KYC &amp; Consent Execution</h2>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 4 }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                    <FileCheck2 size={18} style={{ color: 'var(--accent-forest)', flexShrink: 0, marginTop: 4 }} />
+                    <h2 style={{ fontSize: 19, fontWeight: 600, margin: 0, lineHeight: 1.25 }}>Digital KYC &amp; Consent Execution</h2>
+                  </div>
+                  <button
+                    type="button"
+                    className="mobile-only-inline"
+                    onClick={() => document.getElementById('statutory-terms')?.scrollIntoView({ behavior: 'smooth' })}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      padding: 0,
+                      width: 'fit-content',
+                      fontSize: 12.5,
+                      fontWeight: 600,
+                      color: 'var(--accent-forest)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Read statutory terms ↓
+                  </button>
                 </div>
 
                 {error && (
