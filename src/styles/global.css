@@ -81,6 +81,34 @@ html {
   .live-pulse-dot {
     animation: none !important;
   }
+  .photo-frame img,
+  .service-photo-card,
+  .strength-card,
+  .pricing-card,
+  .btn,
+  .arrow-nudge {
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease !important;
+    transform: none !important;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-forest);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(13, 68, 51, 0.25);
+}
+
+.skip-link:focus {
+  top: 12px;
 }
 
 ::selection {
@@ -539,7 +567,7 @@ p {
 }
 
 .brand-emblem {
-  width: 40px;
+  width: auto;
   height: 40px;
   object-fit: contain;
   margin-left: -2px;
@@ -560,12 +588,12 @@ p {
 }
 
 .brand-title span {
-  color: var(--accent-brass);
+  color: var(--accent-brass-text);
 }
 
 .brand-subtitle {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink-muted);
   margin-top: 2px;
 }
@@ -1115,7 +1143,7 @@ p {
   border-radius: var(--radius-pill);
   background: var(--accent-forest);
   color: #FFFFFF;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
   white-space: nowrap;
@@ -1260,8 +1288,11 @@ p {
 }
 
 .footer-link {
-  display: block;
-  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 0;
   font-size: 13.5px;
   color: var(--ink-secondary);
   background: transparent;
@@ -1339,11 +1370,11 @@ p {
 }
 
 .demo-notice-banner {
-  padding: 11px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(156, 116, 32, 0.30);
-  background: var(--accent-brass-soft);
-  color: #5A4311;
+  padding: 10px 0 12px;
+  border: none;
+  border-bottom: 1px solid rgba(156, 116, 32, 0.25);
+  background: transparent;
+  color: var(--accent-brass-note);
   font-size: 13px;
   line-height: 1.5;
   display: flex;
@@ -1457,20 +1488,23 @@ p {
     gap: 10px;
   }
   .brand-emblem {
-    width: 36px;
+    width: auto;
     height: 36px;
   }
   .brand-title {
     font-size: 16.5px;
   }
   .brand-subtitle {
-    font-size: 9.5px;
+    font-size: 11px;
+  }
+  .footer-link {
+    min-height: 44px;
   }
   .header-actions .btn--primary {
     display: none;
   }
   .top-statutory-bar {
-    font-size: 11px;
+    font-size: 12px;
   }
   .top-statutory-inner {
     gap: 4px 10px;

@@ -7,6 +7,7 @@ colors:
   heritage-forest-deep: "#072219"
   heritage-forest-soft: "#EAF2EE"
   bullion-brass: "#966F1D"
+  bullion-brass-text: "#7F5D14"
   bullion-brass-bright: "#C59B38"
   bullion-brass-soft: "#FBF6EA"
   brass-deep-ink: "#6B4D0C"

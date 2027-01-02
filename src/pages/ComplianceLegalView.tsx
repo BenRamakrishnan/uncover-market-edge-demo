@@ -103,10 +103,10 @@ export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) 
           {activeTab === 'complaint-board' && (
             <div style={{ display: 'grid', gap: 24 }}>
               <div className="ledger-card" style={{ padding: 24, background: 'var(--accent-brass-soft)', borderColor: 'rgba(156,116,32,0.35)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 14, color: '#6B4D0C' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 14, color: 'var(--accent-brass-deep)' }}>
                   <AlertTriangle size={16} /> Statutory Monthly Disclosure Template (SEBI RA Format)
                 </div>
-                <p style={{ margin: '6px 0 0', fontSize: 13.5, color: '#5A4311' }}>
+                <p style={{ margin: '6px 0 0', fontSize: 13.5, color: 'var(--accent-brass-note)' }}>
                   Per SEBI guidelines, Research Analysts publish updated monthly investor complaint metrics latest by the 7th of each succeeding month. Baseline zero-state template shown below for live RA verification before deployment.
                 </p>
               </div>
@@ -273,7 +273,7 @@ export const ComplianceLegalView: React.FC<Props> = ({ activeTab, onNavigate }) 
               <div>
                 <h3 style={{ fontSize: 16.5, margin: '0 0 6px' }}>1. Regulatory Status</h3>
                 <p style={{ margin: 0, fontSize: 14.5, color: 'var(--ink-secondary)', lineHeight: 1.7 }}>
-                  {FIRM_IDENTITY.brandName} ({FIRM_IDENTITY.sebiEntityName}, Prop. {FIRM_IDENTITY.proprietorAndAnalyst}) is a SEBI-registered Research Analyst holding Registration No. <strong className="mono">{FIRM_IDENTITY.sebiRegNo}</strong> and BSE Enlistment No. <strong className="mono">{FIRM_IDENTITY.bseEnlistmentNo}</strong>, operating in compliance with SEBI (Research Analysts) Regulations, 2014.
+                  {FIRM_IDENTITY.brandName} ({FIRM_IDENTITY.sebiEntityName}, Prop. {FIRM_IDENTITY.proprietorAndAnalyst}) is a SEBI-registered Research Analyst holding Registration No. <strong className="mono">{FIRM_IDENTITY.sebiRegNo}</strong> and BSE Enlistment No. <strong className="mono">{FIRM_IDENTITY.bseEnlistmentNo}</strong>, operating in compliance with SEBI (Research Analysts) Regulations, 2014. The brand portal operates under {FIRM_IDENTITY.legalEntityName}, while statutory research registration and banking remain under the registered entity {FIRM_IDENTITY.sebiEntityName}.
                 </p>
               </div>
               <div>

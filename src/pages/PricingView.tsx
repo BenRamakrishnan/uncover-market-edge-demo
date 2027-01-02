@@ -34,7 +34,12 @@ export const PricingView: React.FC<Props> = ({ initialTier, onNavigate, onSelect
 
       <section className="band band--white">
         <div className="container">
-          <PricingSection initialTier={initialTier} onSelectPlan={onSelectPlan} />
+          <h2 className="sr-only">Subscription Tier Comparison</h2>
+          <PricingSection
+            initialTier={initialTier}
+            onTierChange={(next) => onNavigate(`/pricing/${next}`)}
+            onSelectPlan={onSelectPlan}
+          />
 
           <div
             className="ledger-card"

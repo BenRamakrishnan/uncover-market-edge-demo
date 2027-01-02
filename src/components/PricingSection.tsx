@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Info } from 'lucide-react';
 import { REGULAR_PLANS, PREMIUM_PLANS, FIRM_IDENTITY } from '../data/firmData';
@@ -6,6 +6,7 @@ import { MARKET_EASE } from './MotionPrimitives';
 
 interface Props {
   initialTier?: 'regular' | 'premium';
+  onTierChange?: (next: 'regular' | 'premium') => void;
   onSelectPlan: (serviceName: string, tier: 'Regular' | 'Premium') => void;
 }
 
@@ -15,11 +16,20 @@ const formatINR = (amount: number | null, includeGstEstimate: boolean): string =
   return `₹${finalAmount.toLocaleString('en-IN')}`;
 };
 
-export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSelectPlan }) => {
+export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onTierChange, onSelectPlan }) => {
   const [tier, setTier] = useState<'regular' | 'premium'>(initialTier);
   const [showGstEstimate, setShowGstEstimate] = useState(false);
 
+  useEffect(() => {
+    setTier(initialTier);
+  }, [initialTier]);
+
   const plans = tier === 'regular' ? REGULAR_PLANS : PREMIUM_PLANS;
+
+  const handleTierSwitch = (next: 'regular' | 'premium') => {
+    setTier(next);
+    onTierChange?.(next);
+  };
 
   return (
     <div>
@@ -59,7 +69,7 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setTier(item.id)}
+                onClick={() => handleTierSwitch(item.id)}
                 style={{
                   position: 'relative',
                   padding: '9px 18px',
@@ -154,21 +164,21 @@ export const PricingSection: React.FC<Props> = ({ initialTier = 'regular', onSel
                       {!showGstEstimate ? '* / mo' : ' / mo'}
                     </span>
                   </div>
-                  <div style={{ fontSize: 11.5, color: 'var(--ink-muted)', marginTop: 4 }}>
+                  <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 4 }}>
                     {showGstEstimate ? 'Estimated monthly total incl. 18% GST' : 'Base fee per month (+GST applicable)'}
                   </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 12, paddingBottom: 14, borderBottom: '1px solid var(--rule)' }}>
                   <div>
-                    <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>Quarterly</div>
+                    <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Quarterly</div>
                     <div className="mono" style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
                       {formatINR(row.quarterly, showGstEstimate)}
                       {!showGstEstimate && row.quarterly !== null ? '*' : ''}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>Half Yearly</div>
+                    <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Half Yearly</div>
                     <div className="mono" style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
                       {formatINR(row.halfYearly, showGstEstimate)}
                       {!showGstEstimate && row.halfYearly !== null ? '*' : ''}

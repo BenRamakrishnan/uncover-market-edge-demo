@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckCircle2, Phone, ShieldCheck, AlertTriangle } from 'lucide-react';
-import { SERVICES, FIRM_IDENTITY } from '../data/firmData';
+import { SERVICES, SERVICE_PHOTOS, FIRM_IDENTITY } from '../data/firmData';
 import { ServiceIcon } from '../components/ServiceIcon';
 
 interface Props {
@@ -9,55 +9,9 @@ interface Props {
   onSelectPlan: (serviceName: string, tier: 'Regular' | 'Premium') => void;
 }
 
-const getSegmentPhoto = (slug: string) => {
-  const photos: Record<string, { src: string; srcSet: string; alt: string }> = {
-    'stock-cash': {
-      src: './assets/images/svc-stock-cash.webp',
-      srcSet: './assets/images/svc-stock-cash-800.webp 800w, ./assets/images/svc-stock-cash.webp 1280w',
-      alt: 'National Stock Exchange building exterior in Bandra-Kurla Complex Mumbai',
-    },
-    futures: {
-      src: './assets/images/svc-futures.webp',
-      srcSet: './assets/images/svc-futures-800.webp 800w, ./assets/images/svc-futures.webp 1280w',
-      alt: 'Multi-screen institutional derivatives desk displaying live index and equity futures',
-    },
-    options: {
-      src: './assets/images/svc-options.webp',
-      srcSet: './assets/images/svc-options-800.webp 800w, ./assets/images/svc-options.webp 1280w',
-      alt: 'Structured research journal and setup plan for options Greeks and expiry strategies',
-    },
-    commodity: {
-      src: './assets/images/svc-commodity.webp',
-      srcSet: './assets/images/svc-commodity-800.webp 800w, ./assets/images/svc-commodity.webp 1280w',
-      alt: 'Golden wheat grain harvest representing MCX and NCDEX commodity research',
-    },
-    bullions: {
-      src: './assets/images/svc-bullions.webp',
-      srcSet: './assets/images/svc-bullions-800.webp 800w, ./assets/images/svc-bullions.webp 1280w',
-      alt: 'Stacked investment-grade gold bullion bars representing precious metals advisory',
-    },
-    'base-metals': {
-      src: './assets/images/svc-base-metals.webp',
-      srcSet: './assets/images/svc-base-metals-800.webp 800w, ./assets/images/svc-base-metals.webp 1280w',
-      alt: 'Industrial metal smelting and refining facility representing base metals research',
-    },
-    energy: {
-      src: './assets/images/svc-energy.webp',
-      srcSet: './assets/images/svc-energy-800.webp 800w, ./assets/images/svc-energy.webp 1280w',
-      alt: 'Refinery towers and energy storage facility for Crude Oil and Natural Gas research',
-    },
-    hni: {
-      src: './assets/images/svc-hni.webp',
-      srcSet: './assets/images/svc-hni-800.webp 800w, ./assets/images/svc-hni.webp 1280w',
-      alt: 'Sunlit architectural boardroom for dedicated HNI wealth advisory consultations',
-    },
-  };
-  return photos[slug] ?? photos['stock-cash'];
-};
-
 export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectPlan }) => {
   const service = SERVICES.find((s) => s.slug === slug) ?? SERVICES[0];
-  const photo = getSegmentPhoto(service.slug);
+  const photo = SERVICE_PHOTOS[service.slug] ?? SERVICE_PHOTOS['stock-cash'];
 
   return (
     <section className="band" style={{ padding: '44px 0 72px' }}>
@@ -134,7 +88,7 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                 padding: 16,
                 background: 'var(--bg-paper)',
                 border: '1px solid var(--rule)',
-                borderRadius: 6,
+                borderRadius: 8,
               }}
             >
               <div>
@@ -167,7 +121,7 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
                       gap: 9,
                       padding: '11px 14px',
                       border: '1px solid var(--rule)',
-                      borderRadius: 6,
+                      borderRadius: 8,
                       background: 'var(--bg-surface)',
                       fontSize: 14,
                       fontWeight: 500,
@@ -183,10 +137,40 @@ export const ServiceDetailView: React.FC<Props> = ({ slug, onNavigate, onSelectP
             <div
               style={{
                 marginTop: 26,
+                padding: 18,
+                background: 'var(--bg-paper)',
+                border: '1px solid var(--rule)',
+                borderRadius: 8,
+              }}
+            >
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
+                <h2 style={{ fontSize: 15.5, fontWeight: 700, margin: 0, color: 'var(--ink-primary)' }}>
+                  Sample Alert Format (Illustrative Template)
+                </h2>
+                <span className="mono" style={{ fontSize: 11, fontWeight: 600, color: 'var(--accent-brass-text)' }}>
+                  Non-Recommendatory Structure
+                </span>
+              </div>
+              <div className="mono" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '8px 16px', fontSize: 12.5, color: 'var(--ink-secondary)' }}>
+                <div><strong style={{ color: 'var(--ink-primary)' }}>Segment:</strong> {service.shortTitle}</div>
+                <div><strong style={{ color: 'var(--ink-primary)' }}>Instrument:</strong> [SYMBOL — Illustrative]</div>
+                <div><strong style={{ color: 'var(--ink-primary)' }}>Entry / SL:</strong> Defined Range · Fixed SL</div>
+                <div><strong style={{ color: 'var(--ink-primary)' }}>Targets:</strong> T1 / T2 Levels</div>
+                <div><strong style={{ color: 'var(--ink-primary)' }}>Risk Rating:</strong> {service.riskLevel}</div>
+                <div><strong style={{ color: 'var(--ink-primary)' }}>Rationale:</strong> Technical / Macro Note</div>
+              </div>
+              <p style={{ margin: '10px 0 0', fontSize: 12, color: 'var(--ink-muted)', lineHeight: 1.5 }}>
+                {FIRM_IDENTITY.disclaimers.illustration}
+              </p>
+            </div>
+
+            <div
+              style={{
+                marginTop: 20,
                 padding: '14px 16px',
                 background: 'var(--sem-very-high-bg)',
                 border: '1px solid rgba(150, 38, 26, 0.25)',
-                borderRadius: 6,
+                borderRadius: 8,
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: 10,

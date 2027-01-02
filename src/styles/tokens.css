@@ -13,6 +13,9 @@
   --accent-forest: #0D4433;
   --accent-forest-hover: #082D22;
   --accent-brass: #966F1D;
+  --accent-brass-text: #7F5D14;
+  --accent-brass-deep: #6B4D0C;
+  --accent-brass-note: #5A4311;
   --accent-brass-bright: #C59B38;
   --accent-brass-soft: #FBF6EA;
 
@@ -29,6 +32,7 @@
   --sem-high: #964412;
   --sem-high-bg: #FDF2EA;
   --sem-very-high: #96261A;
+  --sem-very-high-dark: #611910;
   --sem-very-high-bg: #FCECE9;
 
   /* Crisp Hairline Borders & Ambient Elevation */

@@ -604,3 +604,46 @@ export const COMPLAINT_BOARD_TEMPLATE = [
   { source: 'SEBI (SCORES)', pendingPrev: 0, received: 0, resolved: 0, totalPending: 0, pendingOver3M: 0, avgDays: 0 },
   { source: 'Other Sources (if any)', pendingPrev: 0, received: 0, resolved: 0, totalPending: 0, pendingOver3M: 0, avgDays: 0 },
 ];
+
+export const SERVICE_PHOTOS: Record<string, { src: string; srcSet: string; alt: string }> = {
+  'stock-cash': {
+    src: './assets/images/svc-stock-cash.webp',
+    srcSet: './assets/images/svc-stock-cash-800.webp 800w, ./assets/images/svc-stock-cash.webp 1280w',
+    alt: 'National Stock Exchange building exterior in Bandra-Kurla Complex Mumbai',
+  },
+  futures: {
+    src: './assets/images/svc-futures.webp',
+    srcSet: './assets/images/svc-futures-800.webp 800w, ./assets/images/svc-futures.webp 1280w',
+    alt: 'Multi-screen institutional trading desk analyzing live market quotes and futures order books',
+  },
+  options: {
+    src: './assets/images/svc-options.webp',
+    srcSet: './assets/images/svc-options-800.webp 800w, ./assets/images/svc-options.webp 1280w',
+    alt: 'Analyst notebook and structured setup journal for defined-risk options trading',
+  },
+  commodity: {
+    src: './assets/images/svc-commodity.webp',
+    srcSet: './assets/images/svc-commodity-800.webp 800w, ./assets/images/svc-commodity.webp 1280w',
+    alt: 'Golden wheat grain harvest representing MCX and NCDEX commodity markets',
+  },
+  bullions: {
+    src: './assets/images/svc-bullions.webp',
+    srcSet: './assets/images/svc-bullions-800.webp 800w, ./assets/images/svc-bullions.webp 1280w',
+    alt: 'Stacked investment-grade gold bullion bars for precious metals research',
+  },
+  'base-metals': {
+    src: './assets/images/svc-base-metals.webp',
+    srcSet: './assets/images/svc-base-metals-800.webp 800w, ./assets/images/svc-base-metals.webp 1280w',
+    alt: 'Industrial metal electrolysis smelting facility for copper and aluminium supply research',
+  },
+  energy: {
+    src: './assets/images/svc-energy.webp',
+    srcSet: './assets/images/svc-energy-800.webp 800w, ./assets/images/svc-energy.webp 1280w',
+    alt: 'Refinery towers and energy infrastructure along coastal port facility',
+  },
+  hni: {
+    src: './assets/images/svc-hni.webp',
+    srcSet: './assets/images/svc-hni-800.webp 800w, ./assets/images/svc-hni.webp 1280w',
+    alt: 'Bright modern conference room for private High-Net-Worth portfolio reviews',
+  },
+};

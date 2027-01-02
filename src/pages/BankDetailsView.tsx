@@ -73,7 +73,7 @@ export const BankDetailsView: React.FC<Props> = ({ onNavigate }) => {
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--sem-very-high)', fontWeight: 700, fontSize: 14.5, marginBottom: 6 }}>
                 <AlertTriangle size={17} /> Fraud Protection Notice
               </div>
-              <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: '#611910' }}>
+              <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: 'var(--sem-very-high-dark)' }}>
                 {BANK_DETAILS.notice}
               </p>
             </div>

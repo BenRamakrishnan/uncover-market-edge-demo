@@ -22,7 +22,7 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
               </div>
               <div>
                 <div style={{ fontSize: 18, fontWeight: 700, letterSpacing: '-0.025em', color: 'var(--ink-primary)', lineHeight: 1.15 }}>
-                  UncoverMarket<span style={{ color: 'var(--accent-brass)' }}>Edge</span> Research
+                  UncoverMarket<span style={{ color: 'var(--accent-brass-text)' }}>Edge</span> Research
                 </div>
                 <div className="mono" style={{ fontSize: 11, color: 'var(--accent-forest)', marginTop: 3 }}>
                   SEBI Reg. No.: {FIRM_IDENTITY.sebiRegNo} · BSE {FIRM_IDENTITY.bseEnlistmentNo}
@@ -164,15 +164,15 @@ export const SiteFooter: React.FC<Props> = ({ onNavigate }) => {
             paddingTop: 20,
             borderTop: '1px solid var(--rule)',
             textAlign: 'center',
-            fontSize: 11.5,
+            fontSize: 12,
             color: 'var(--ink-muted)',
-            lineHeight: 1.6,
+            lineHeight: 1.65,
           }}
         >
-          <div style={{ maxWidth: '105ch', margin: '0 auto 6px' }}>
+          <div style={{ maxWidth: 460, margin: '0 auto 6px' }}>
             SEBI Registration No.: <span className="mono">{FIRM_IDENTITY.sebiRegNo}</span> | BSE Enlistment No.: <span className="mono">{FIRM_IDENTITY.bseEnlistmentNo}</span> | Registered Name: {FIRM_IDENTITY.sebiEntityName} (Prop. {FIRM_IDENTITY.proprietorAndAnalyst}) | {FIRM_IDENTITY.disclaimers.topbar}
           </div>
-          <div style={{ maxWidth: '105ch', margin: '0 auto' }}>
+          <div style={{ maxWidth: 460, margin: '0 auto' }}>
             {FIRM_IDENTITY.disclaimers.sidebar} · © 2026 {FIRM_IDENTITY.legalEntityName}. All rights reserved.
           </div>
         </div>

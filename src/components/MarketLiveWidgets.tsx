@@ -171,7 +171,7 @@ export const TradingViewMarketChart: React.FC = () => {
       </div>
 
       <div className="hero-chart-foot">
-        <span>Covered Equities, Futures, Options &amp; MCX Commodities</span>
+        <span>Live benchmark stream via BSE / TVC · Coverage spans NSE &amp; MCX segments</span>
         <span className="mono" style={{ color: 'var(--accent-forest)', fontWeight: 600 }}>
           SEBI INH000026859
         </span>

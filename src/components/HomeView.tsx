@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { FIRM_IDENTITY, SERVICES, CORE_STRENGTHS, WHY_CHOOSE_US } from '../data/firmData';
+import { FIRM_IDENTITY, SERVICES, SERVICE_PHOTOS, CORE_STRENGTHS, WHY_CHOOSE_US } from '../data/firmData';
 import { TradingViewTickerTape, TradingViewMarketChart } from './MarketLiveWidgets';
 import { PricingSection } from './PricingSection';
 import { MARKET_EASE, RevealBlock, StaggerGrid, StaggerItem } from './MotionPrimitives';
@@ -10,49 +10,6 @@ interface Props {
   onNavigate: (path: string) => void;
   onSelectPlan: (serviceName: string, tier: 'Regular' | 'Premium') => void;
 }
-
-const SERVICE_PHOTOS: Record<string, { src: string; srcSet: string; alt: string }> = {
-  'stock-cash': {
-    src: './assets/images/svc-stock-cash.webp',
-    srcSet: './assets/images/svc-stock-cash-800.webp 800w, ./assets/images/svc-stock-cash.webp 1280w',
-    alt: 'National Stock Exchange building exterior in Bandra-Kurla Complex Mumbai',
-  },
-  futures: {
-    src: './assets/images/svc-futures.webp',
-    srcSet: './assets/images/svc-futures-800.webp 800w, ./assets/images/svc-futures.webp 1280w',
-    alt: 'Multi-screen institutional trading desk analyzing live market quotes and futures order books',
-  },
-  options: {
-    src: './assets/images/svc-options.webp',
-    srcSet: './assets/images/svc-options-800.webp 800w, ./assets/images/svc-options.webp 1280w',
-    alt: 'Analyst notebook and structured setup journal for defined-risk options trading',
-  },
-  commodity: {
-    src: './assets/images/svc-commodity.webp',
-    srcSet: './assets/images/svc-commodity-800.webp 800w, ./assets/images/svc-commodity.webp 1280w',
-    alt: 'Golden wheat grain harvest representing MCX and NCDEX commodity markets',
-  },
-  bullions: {
-    src: './assets/images/svc-bullions.webp',
-    srcSet: './assets/images/svc-bullions-800.webp 800w, ./assets/images/svc-bullions.webp 1280w',
-    alt: 'Stacked investment-grade gold bullion bars for precious metals research',
-  },
-  'base-metals': {
-    src: './assets/images/svc-base-metals.webp',
-    srcSet: './assets/images/svc-base-metals-800.webp 800w, ./assets/images/svc-base-metals.webp 1280w',
-    alt: 'Industrial metal electrolysis smelting facility for copper and aluminium supply research',
-  },
-  energy: {
-    src: './assets/images/svc-energy.webp',
-    srcSet: './assets/images/svc-energy-800.webp 800w, ./assets/images/svc-energy.webp 1280w',
-    alt: 'Refinery towers and energy infrastructure along coastal port facility',
-  },
-  hni: {
-    src: './assets/images/svc-hni.webp',
-    srcSet: './assets/images/svc-hni-800.webp 800w, ./assets/images/svc-hni.webp 1280w',
-    alt: 'Bright modern conference room for private High-Net-Worth portfolio reviews',
-  },
-};
 
 export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
   const [serviceFilter, setServiceFilter] = useState<'all' | 'equities' | 'commodities' | 'hni'>('all');
@@ -177,8 +134,8 @@ export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
                 sizes="(max-width: 900px) 100vw, 48vw"
                 width={1280}
                 height={800}
-                loading="eager"
-                decoding="sync"
+                loading="lazy"
+                decoding="async"
                 data-source="stand-in"
                 data-subject="institutional-research-workspace"
                 alt="Bright institutional research office with long worktables and collaborative seating"
@@ -232,8 +189,8 @@ export const HomeView: React.FC<Props> = ({ onNavigate, onSelectPlan }) => {
                       sizes="(max-width: 600px) 100vw, (max-width: 1120px) 48vw, 24vw"
                       width={1280}
                       height={800}
-                      loading="eager"
-                      decoding="sync"
+                      loading="lazy"
+                      decoding="async"
                       data-source="editorial"
                       data-subject={svc.slug}
                       alt={photo.alt}
