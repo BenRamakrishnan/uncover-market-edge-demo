@@ -7,12 +7,33 @@ interface Props {
 }
 
 export const BankDetailsView: React.FC<Props> = ({ onNavigate }) => {
-  const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [copyStatus, setCopyStatus] = useState<{ key: string; state: 'ok' | 'error'; label: string } | null>(null);
 
-  const copyText = (key: string, value: string) => {
-    navigator.clipboard?.writeText(value);
-    setCopiedField(key);
-    setTimeout(() => setCopiedField(null), 1800);
+  const copyText = async (key: string, label: string, value: string) => {
+    let copied = false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+    } catch {
+      copied = false;
+    }
+
+    setCopyStatus({ key, state: copied ? 'ok' : 'error', label });
+    window.setTimeout(() => {
+      setCopyStatus((cur) => (cur?.key === key ? null : cur));
+    }, 2400);
   };
 
   const rows = [
@@ -92,12 +113,14 @@ export const BankDetailsView: React.FC<Props> = ({ onNavigate }) => {
                       <button
                         type="button"
                         className="btn btn--outline btn--sm"
-                        onClick={() => copyText(row.key, row.value)}
+                        onClick={() => copyText(row.key, row.label, row.value)}
                       >
-                        {copiedField === row.key ? (
+                        {copyStatus?.key === row.key && copyStatus.state === 'ok' ? (
                           <>
                             <Check size={13} style={{ color: 'var(--sem-gain)' }} /> Copied
                           </>
+                        ) : copyStatus?.key === row.key && copyStatus.state === 'error' ? (
+                          <span style={{ color: 'var(--sem-very-high)' }}>Select manually</span>
                         ) : (
                           <>
                             <Copy size={13} /> Copy
@@ -107,6 +130,13 @@ export const BankDetailsView: React.FC<Props> = ({ onNavigate }) => {
                     )}
                   </div>
                 ))}
+              </div>
+              <div className="sr-only" aria-live="polite">
+                {copyStatus?.state === 'ok'
+                  ? `Copied ${copyStatus.label} to clipboard.`
+                  : copyStatus?.state === 'error'
+                    ? `Copy failed for ${copyStatus.label}; please select and copy manually.`
+                    : ''}
               </div>
             </div>
           </div>

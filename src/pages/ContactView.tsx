@@ -1,11 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Mail, MapPin, Clock, CheckCircle2, ChevronDown, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, CheckCircle2, ChevronDown, Send, Info } from 'lucide-react';
 import { FIRM_IDENTITY, SERVICES, FAQS } from '../data/firmData';
 
 interface Props {
   preselectedService?: string;
   preselectedTier?: 'Regular' | 'Premium';
 }
+
+type ContactErrors = Partial<Record<'firstName' | 'lastName' | 'email' | 'phone' | 'serviceInterest' | 'message' | 'ackRisk', string>>;
+
+const CONTACT_FIELD_IDS: Record<keyof ContactErrors, string> = {
+  firstName: 'c-fname',
+  lastName: 'c-lname',
+  email: 'c-email',
+  phone: 'c-phone',
+  serviceInterest: 'c-service',
+  message: 'c-msg',
+  ackRisk: 'c-risk',
+};
 
 export const ContactView: React.FC<Props> = ({ preselectedService = '', preselectedTier = 'Regular' }) => {
   const [firstName, setFirstName] = useState('');
@@ -16,6 +28,7 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
   const [preferredPlan, setPreferredPlan] = useState<'Regular' | 'Premium'>(preselectedTier);
   const [message, setMessage] = useState('');
   const [ackRisk, setAckRisk] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<ContactErrors>({});
   const [sent, setSent] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -24,9 +37,34 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
     if (preselectedTier) setPreferredPlan(preselectedTier);
   }, [preselectedService, preselectedTier]);
 
+  const clearFieldError = (field: keyof ContactErrors) => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ackRisk) return;
+    const errs: ContactErrors = {};
+    if (firstName.trim().length < 2) errs.firstName = 'Enter your first name.';
+    if (lastName.trim().length < 1) errs.lastName = 'Enter your last name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = 'Enter a valid email address.';
+    if (phone.replace(/\D/g, '').length < 10) errs.phone = 'Enter a valid phone number (at least 10 digits).';
+    if (!serviceInterest) errs.serviceInterest = 'Select a service of interest.';
+    if (message.trim().length < 10) errs.message = 'Share at least 10 characters about your requirement.';
+    if (!ackRisk) errs.ackRisk = 'Please acknowledge the SEBI market risk disclosure before sending.';
+
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs);
+      const firstKey = (Object.keys(CONTACT_FIELD_IDS) as (keyof ContactErrors)[]).find((k) => errs[k]);
+      if (firstKey) document.getElementById(CONTACT_FIELD_IDS[firstKey])?.focus();
+      return;
+    }
+
+    setFieldErrors({});
     setSent(true);
   };
 
@@ -63,8 +101,19 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <h2 style={{ fontSize: 20, fontWeight: 600, margin: '0 0 4px' }}>Send Us a Message</h2>
+              <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 600, margin: '0 0 2px' }}>Send Us a Message</h2>
+
+                <div className="demo-notice-banner" role="note">
+                  <Info size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>
+                    <strong>Demo Preview:</strong> Messages are validated locally and not sent to a server. Call{' '}
+                    <a href={FIRM_IDENTITY.phoneHref} className="mono" style={{ fontWeight: 600, color: 'inherit' }}>
+                      {FIRM_IDENTITY.phoneDisplay}
+                    </a>{' '}
+                    for live enquiries.
+                  </span>
+                </div>
 
                 <div className="field-grid-2">
                   <div className="form-field">
@@ -72,24 +121,40 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
                     <input
                       id="c-fname"
                       type="text"
-                      required
-                      className="form-input"
+                      autoComplete="given-name"
+                      aria-invalid={!!fieldErrors.firstName}
+                      aria-describedby={fieldErrors.firstName ? 'c-fname-err' : undefined}
+                      className={`form-input ${fieldErrors.firstName ? 'form-input--error' : ''}`}
                       placeholder="Rahul"
                       value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
+                      onChange={(e) => {
+                        setFirstName(e.target.value);
+                        clearFieldError('firstName');
+                      }}
                     />
+                    {fieldErrors.firstName && (
+                      <span id="c-fname-err" className="form-error" role="alert">{fieldErrors.firstName}</span>
+                    )}
                   </div>
                   <div className="form-field">
                     <label className="form-label" htmlFor="c-lname">Last Name *</label>
                     <input
                       id="c-lname"
                       type="text"
-                      required
-                      className="form-input"
+                      autoComplete="family-name"
+                      aria-invalid={!!fieldErrors.lastName}
+                      aria-describedby={fieldErrors.lastName ? 'c-lname-err' : undefined}
+                      className={`form-input ${fieldErrors.lastName ? 'form-input--error' : ''}`}
                       placeholder="Sharma"
                       value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
+                      onChange={(e) => {
+                        setLastName(e.target.value);
+                        clearFieldError('lastName');
+                      }}
                     />
+                    {fieldErrors.lastName && (
+                      <span id="c-lname-err" className="form-error" role="alert">{fieldErrors.lastName}</span>
+                    )}
                   </div>
                 </div>
 
@@ -99,24 +164,40 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
                     <input
                       id="c-email"
                       type="email"
-                      required
-                      className="form-input"
+                      autoComplete="email"
+                      aria-invalid={!!fieldErrors.email}
+                      aria-describedby={fieldErrors.email ? 'c-email-err' : undefined}
+                      className={`form-input ${fieldErrors.email ? 'form-input--error' : ''}`}
                       placeholder="rahul@example.com"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        clearFieldError('email');
+                      }}
                     />
+                    {fieldErrors.email && (
+                      <span id="c-email-err" className="form-error" role="alert">{fieldErrors.email}</span>
+                    )}
                   </div>
                   <div className="form-field">
                     <label className="form-label" htmlFor="c-phone">Phone Number *</label>
                     <input
                       id="c-phone"
                       type="tel"
-                      required
-                      className="form-input"
+                      autoComplete="tel"
+                      aria-invalid={!!fieldErrors.phone}
+                      aria-describedby={fieldErrors.phone ? 'c-phone-err' : undefined}
+                      className={`form-input ${fieldErrors.phone ? 'form-input--error' : ''}`}
                       placeholder="+91 98765 43210"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        clearFieldError('phone');
+                      }}
                     />
+                    {fieldErrors.phone && (
+                      <span id="c-phone-err" className="form-error" role="alert">{fieldErrors.phone}</span>
+                    )}
                   </div>
                 </div>
 
@@ -124,10 +205,14 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
                   <label className="form-label" htmlFor="c-service">Service of Interest *</label>
                   <select
                     id="c-service"
-                    required
-                    className="form-input"
+                    aria-invalid={!!fieldErrors.serviceInterest}
+                    aria-describedby={fieldErrors.serviceInterest ? 'c-service-err' : undefined}
+                    className={`form-input ${fieldErrors.serviceInterest ? 'form-input--error' : ''}`}
                     value={serviceInterest}
-                    onChange={(e) => setServiceInterest(e.target.value)}
+                    onChange={(e) => {
+                      setServiceInterest(e.target.value);
+                      clearFieldError('serviceInterest');
+                    }}
                   >
                     <option value="">Select a service…</option>
                     {SERVICES.map((svc) => (
@@ -139,19 +224,21 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
                     <option value="Dynamic Service">Dynamic Service (BTST / STBT / Swing)</option>
                     <option value="General Inquiry">General Inquiry</option>
                   </select>
+                  {fieldErrors.serviceInterest && (
+                    <span id="c-service-err" className="form-error" role="alert">{fieldErrors.serviceInterest}</span>
+                  )}
                 </div>
 
                 <div className="form-field">
                   <span className="form-label">Preferred Plan</span>
-                  <div style={{ display: 'flex', gap: 18 }}>
+                  <div style={{ display: 'flex', gap: 20 }}>
                     {(['Regular', 'Premium'] as const).map((tier) => (
-                      <label key={tier} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 14, cursor: 'pointer' }}>
+                      <label key={tier} className="radio-row">
                         <input
                           type="radio"
                           name="preferredPlan"
                           checked={preferredPlan === tier}
                           onChange={() => setPreferredPlan(tier)}
-                          style={{ accentColor: 'var(--bg-forest)' }}
                         />
                         <span>{tier}</span>
                       </label>
@@ -170,26 +257,42 @@ export const ContactView: React.FC<Props> = ({ preselectedService = '', preselec
                     id="c-msg"
                     rows={4}
                     maxLength={500}
-                    required
-                    className="form-input"
+                    aria-invalid={!!fieldErrors.message}
+                    aria-describedby={fieldErrors.message ? 'c-msg-err' : undefined}
+                    className={`form-input ${fieldErrors.message ? 'form-input--error' : ''}`}
                     placeholder="Share your trading horizon, preferred market segment, or query…"
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      clearFieldError('message');
+                    }}
                   />
+                  {fieldErrors.message && (
+                    <span id="c-msg-err" className="form-error" role="alert">{fieldErrors.message}</span>
+                  )}
                 </div>
 
-                <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 13, color: 'var(--ink-secondary)', cursor: 'pointer' }}>
-                  <input
-                    type="checkbox"
-                    required
-                    checked={ackRisk}
-                    onChange={(e) => setAckRisk(e.target.checked)}
-                    style={{ marginTop: 3, accentColor: 'var(--bg-forest)' }}
-                  />
-                  <span>
-                    I understand that investments in securities markets are subject to market risks and I have read all related documents carefully.
-                  </span>
-                </label>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                  <label className="check-row" htmlFor="c-risk">
+                    <input
+                      id="c-risk"
+                      type="checkbox"
+                      checked={ackRisk}
+                      aria-invalid={!!fieldErrors.ackRisk}
+                      aria-describedby={fieldErrors.ackRisk ? 'c-risk-err' : undefined}
+                      onChange={(e) => {
+                        setAckRisk(e.target.checked);
+                        clearFieldError('ackRisk');
+                      }}
+                    />
+                    <span>
+                      I understand that investments in securities markets are subject to market risks and I have read all related documents carefully.
+                    </span>
+                  </label>
+                  {fieldErrors.ackRisk && (
+                    <span id="c-risk-err" className="form-error" role="alert">{fieldErrors.ackRisk}</span>
+                  )}
+                </div>
 
                 <button type="submit" className="btn btn--primary">
                   <Send size={15} /> Send Message

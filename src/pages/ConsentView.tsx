@@ -1,6 +1,19 @@
 import React, { useState } from 'react';
-import { ShieldCheck, CheckCircle2, FileCheck2 } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, FileCheck2, Info } from 'lucide-react';
 import { FIRM_IDENTITY } from '../data/firmData';
+
+type FieldErrors = Partial<Record<'fullName' | 'dob' | 'pan' | 'phone' | 'email' | 'signature' | 'acceptTerms' | 'acceptKyc', string>>;
+
+const FIELD_IDS: Record<keyof FieldErrors, string> = {
+  fullName: 'consent-name',
+  dob: 'consent-dob',
+  pan: 'consent-pan',
+  phone: 'consent-phone',
+  email: 'consent-email',
+  signature: 'consent-sign',
+  acceptTerms: 'consent-terms',
+  acceptKyc: 'consent-kyc',
+};
 
 export const ConsentView: React.FC = () => {
   const [fullName, setFullName] = useState('');
@@ -11,21 +24,64 @@ export const ConsentView: React.FC = () => {
   const [signature, setSignature] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [acceptKyc, setAcceptKyc] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  const clearFieldError = (field: keyof FieldErrors) => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const errs: FieldErrors = {};
+    const nameTrim = fullName.trim();
     const panTrim = pan.trim().toUpperCase();
+    const digits = phone.replace(/\D/g, '');
+    const emailTrim = email.trim();
+    const sigTrim = signature.trim();
+
+    if (nameTrim.length < 2) {
+      errs.fullName = 'Enter your full name as printed on Aadhaar.';
+    }
+    if (!dob) {
+      errs.dob = 'Select your date of birth.';
+    } else if (dob > new Date().toISOString().slice(0, 10)) {
+      errs.dob = 'Date of birth cannot be in the future.';
+    }
     if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(panTrim)) {
-      setError('Please enter a valid 10-character PAN number (e.g., ABCDE1234F).');
+      errs.pan = 'Enter a valid 10-character PAN (e.g., ABCDE1234F).';
+    }
+    if (digits.length < 10) {
+      errs.phone = 'Enter a valid mobile / WhatsApp number (at least 10 digits).';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrim)) {
+      errs.email = 'Enter a valid email address (e.g., name@example.com).';
+    }
+    if (sigTrim.length < 2) {
+      errs.signature = 'Type your full legal name to sign.';
+    } else if (nameTrim.length >= 2 && sigTrim.toLowerCase() !== nameTrim.toLowerCase()) {
+      errs.signature = 'Digital signature must match the Full Name entered above.';
+    }
+    if (!acceptTerms) {
+      errs.acceptTerms = 'Please accept the Terms & Conditions and SEBI risk disclosures.';
+    }
+    if (!acceptKyc) {
+      errs.acceptKyc = 'Please provide explicit consent to initiate research services and KYC.';
+    }
+
+    if (Object.keys(errs).length > 0) {
+      setFieldErrors(errs);
+      const firstKey = (Object.keys(FIELD_IDS) as (keyof FieldErrors)[]).find((k) => errs[k]);
+      if (firstKey) document.getElementById(FIELD_IDS[firstKey])?.focus();
       return;
     }
-    if (!acceptTerms || !acceptKyc) {
-      setError('Both Terms & Conditions acceptance and KYC consent checkboxes are required.');
-      return;
-    }
-    setError(null);
+
+    setFieldErrors({});
     const refId = `UME-KYC-${Date.now().toString().slice(-6)}`;
     setSubmittedRef(refId);
   };
@@ -81,7 +137,7 @@ export const ConsentView: React.FC = () => {
                 <p style={{ marginTop: 12, fontSize: 14.5, color: 'var(--ink-secondary)', lineHeight: 1.65 }}>
                   Thank you, <strong>{fullName}</strong>. In a live production deployment, your signed consent and KYC initiation payload would now be routed securely to the RA compliance vault.
                 </p>
-                <div className="mono" style={{ padding: 14, background: 'var(--bg-paper)', border: '1px solid var(--rule)', borderRadius: 4, fontSize: 12.5, marginTop: 14 }}>
+                <div className="mono" style={{ padding: 14, background: 'var(--bg-paper)', border: '1px solid var(--rule)', borderRadius: 8, fontSize: 12.5, marginTop: 14 }}>
                   <div>Reference ID: {submittedRef}</div>
                   <div>PAN Verified Format: {pan.toUpperCase()}</div>
                   <div>Digital Signatory: {signature}</div>
@@ -97,7 +153,7 @@ export const ConsentView: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 4 }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
                     <FileCheck2 size={18} style={{ color: 'var(--accent-forest)', flexShrink: 0, marginTop: 4 }} />
@@ -122,11 +178,12 @@ export const ConsentView: React.FC = () => {
                   </button>
                 </div>
 
-                {error && (
-                  <div style={{ padding: '10px 14px', background: 'var(--sem-very-high-bg)', color: 'var(--sem-very-high)', fontSize: 13.5, borderRadius: 4 }}>
-                    {error}
-                  </div>
-                )}
+                <div className="demo-notice-banner" role="note">
+                  <Info size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>
+                    <strong>Demo Preview Only:</strong> Do not enter real sensitive documents. Form entries stay in your browser and are not transmitted to SEBI or any server.
+                  </span>
+                </div>
 
                 <div className="form-field">
                   <label className="form-label" htmlFor="consent-name">
@@ -135,12 +192,22 @@ export const ConsentView: React.FC = () => {
                   <input
                     id="consent-name"
                     type="text"
-                    required
-                    className="form-input"
+                    autoComplete="name"
+                    aria-invalid={!!fieldErrors.fullName}
+                    aria-describedby={fieldErrors.fullName ? 'consent-name-err' : undefined}
+                    className={`form-input ${fieldErrors.fullName ? 'form-input--error' : ''}`}
                     placeholder="Rahul Sharma"
                     value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
+                    onChange={(e) => {
+                      setFullName(e.target.value);
+                      clearFieldError('fullName');
+                    }}
                   />
+                  {fieldErrors.fullName && (
+                    <span id="consent-name-err" className="form-error" role="alert">
+                      {fieldErrors.fullName}
+                    </span>
+                  )}
                 </div>
 
                 <div className="field-grid-2">
@@ -151,11 +218,21 @@ export const ConsentView: React.FC = () => {
                     <input
                       id="consent-dob"
                       type="date"
-                      required
-                      className="form-input"
+                      autoComplete="bday"
+                      aria-invalid={!!fieldErrors.dob}
+                      aria-describedby={fieldErrors.dob ? 'consent-dob-err' : undefined}
+                      className={`form-input ${fieldErrors.dob ? 'form-input--error' : ''}`}
                       value={dob}
-                      onChange={(e) => setDob(e.target.value)}
+                      onChange={(e) => {
+                        setDob(e.target.value);
+                        clearFieldError('dob');
+                      }}
                     />
+                    {fieldErrors.dob && (
+                      <span id="consent-dob-err" className="form-error" role="alert">
+                        {fieldErrors.dob}
+                      </span>
+                    )}
                   </div>
                   <div className="form-field">
                     <label className="form-label" htmlFor="consent-pan">
@@ -164,13 +241,27 @@ export const ConsentView: React.FC = () => {
                     <input
                       id="consent-pan"
                       type="text"
-                      required
                       maxLength={10}
-                      className="form-input mono"
+                      autoComplete="off"
+                      aria-invalid={!!fieldErrors.pan}
+                      aria-describedby={fieldErrors.pan ? 'consent-pan-err' : 'consent-pan-hint'}
+                      className={`form-input mono ${fieldErrors.pan ? 'form-input--error' : ''}`}
                       placeholder="ABCDE1234F"
                       value={pan}
-                      onChange={(e) => setPan(e.target.value.toUpperCase())}
+                      onChange={(e) => {
+                        setPan(e.target.value.toUpperCase());
+                        clearFieldError('pan');
+                      }}
                     />
+                    {fieldErrors.pan ? (
+                      <span id="consent-pan-err" className="form-error" role="alert">
+                        {fieldErrors.pan}
+                      </span>
+                    ) : (
+                      <span id="consent-pan-hint" className="form-hint">
+                        Format: 5 letters, 4 digits, 1 letter
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -182,12 +273,22 @@ export const ConsentView: React.FC = () => {
                     <input
                       id="consent-phone"
                       type="tel"
-                      required
-                      className="form-input"
+                      autoComplete="tel"
+                      aria-invalid={!!fieldErrors.phone}
+                      aria-describedby={fieldErrors.phone ? 'consent-phone-err' : undefined}
+                      className={`form-input ${fieldErrors.phone ? 'form-input--error' : ''}`}
                       placeholder="+91 98765 43210"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        clearFieldError('phone');
+                      }}
                     />
+                    {fieldErrors.phone && (
+                      <span id="consent-phone-err" className="form-error" role="alert">
+                        {fieldErrors.phone}
+                      </span>
+                    )}
                   </div>
                   <div className="form-field">
                     <label className="form-label" htmlFor="consent-email">
@@ -196,12 +297,22 @@ export const ConsentView: React.FC = () => {
                     <input
                       id="consent-email"
                       type="email"
-                      required
-                      className="form-input"
+                      autoComplete="email"
+                      aria-invalid={!!fieldErrors.email}
+                      aria-describedby={fieldErrors.email ? 'consent-email-err' : undefined}
+                      className={`form-input ${fieldErrors.email ? 'form-input--error' : ''}`}
                       placeholder="rahul@example.com"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        clearFieldError('email');
+                      }}
                     />
+                    {fieldErrors.email && (
+                      <span id="consent-email-err" className="form-error" role="alert">
+                        {fieldErrors.email}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -212,34 +323,67 @@ export const ConsentView: React.FC = () => {
                   <input
                     id="consent-sign"
                     type="text"
-                    required
-                    className="form-input display-serif"
+                    aria-invalid={!!fieldErrors.signature}
+                    aria-describedby={fieldErrors.signature ? 'consent-sign-err' : undefined}
+                    className={`form-input display-serif ${fieldErrors.signature ? 'form-input--error' : ''}`}
                     style={{ fontSize: 18 }}
                     placeholder="Type full legal name as digital signature"
                     value={signature}
-                    onChange={(e) => setSignature(e.target.value)}
+                    onChange={(e) => {
+                      setSignature(e.target.value);
+                      clearFieldError('signature');
+                    }}
                   />
+                  {fieldErrors.signature && (
+                    <span id="consent-sign-err" className="form-error" role="alert">
+                      {fieldErrors.signature}
+                    </span>
+                  )}
                 </div>
 
-                <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 13.5, cursor: 'pointer' }}>
-                  <input
-                    type="checkbox"
-                    checked={acceptTerms}
-                    onChange={(e) => setAcceptTerms(e.target.checked)}
-                    style={{ marginTop: 3, accentColor: 'var(--bg-forest)' }}
-                  />
-                  <span>I accept the Terms and Conditions and acknowledge SEBI market risk disclosures.</span>
-                </label>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                  <label className="check-row" htmlFor="consent-terms">
+                    <input
+                      id="consent-terms"
+                      type="checkbox"
+                      checked={acceptTerms}
+                      aria-invalid={!!fieldErrors.acceptTerms}
+                      aria-describedby={fieldErrors.acceptTerms ? 'consent-terms-err' : undefined}
+                      onChange={(e) => {
+                        setAcceptTerms(e.target.checked);
+                        clearFieldError('acceptTerms');
+                      }}
+                    />
+                    <span>I accept the Terms and Conditions and acknowledge SEBI market risk disclosures.</span>
+                  </label>
+                  {fieldErrors.acceptTerms && (
+                    <span id="consent-terms-err" className="form-error" role="alert">
+                      {fieldErrors.acceptTerms}
+                    </span>
+                  )}
+                </div>
 
-                <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 13.5, cursor: 'pointer' }}>
-                  <input
-                    type="checkbox"
-                    checked={acceptKyc}
-                    onChange={(e) => setAcceptKyc(e.target.checked)}
-                    style={{ marginTop: 3, accentColor: 'var(--bg-forest)' }}
-                  />
-                  <span>I provide my explicit consent to initiate research services and fetch my KYC details.</span>
-                </label>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                  <label className="check-row" htmlFor="consent-kyc">
+                    <input
+                      id="consent-kyc"
+                      type="checkbox"
+                      checked={acceptKyc}
+                      aria-invalid={!!fieldErrors.acceptKyc}
+                      aria-describedby={fieldErrors.acceptKyc ? 'consent-kyc-err' : undefined}
+                      onChange={(e) => {
+                        setAcceptKyc(e.target.checked);
+                        clearFieldError('acceptKyc');
+                      }}
+                    />
+                    <span>I provide my explicit consent to initiate research services and fetch my KYC details.</span>
+                  </label>
+                  {fieldErrors.acceptKyc && (
+                    <span id="consent-kyc-err" className="form-error" role="alert">
+                      {fieldErrors.acceptKyc}
+                    </span>
+                  )}
+                </div>
 
                 <button type="submit" className="btn btn--primary" style={{ marginTop: 4 }}>
                   Submit Client Consent
